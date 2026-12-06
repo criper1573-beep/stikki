@@ -1,0 +1,14 @@
+Stikki
+Copyright (c) 2026 the Stikki authors
+
+This project is not Desk Bot and does not use the Desk Bot brand.
+The window flags, mouse monitors, sleep and lock observers, and the
+display-link fallback are techniques studied from Desk Bot, which is
+published under the MIT license:
+
+  Desk Bot
+  Copyright (c) 2026 The Wood Lab
+  https://github.com/gabrieltwood-cloud/desk-bot
+
+Rive and the Rive Apple runtime are used under their own license:
+https://github.com/rive-app/rive-ios

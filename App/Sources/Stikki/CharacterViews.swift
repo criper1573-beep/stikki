@@ -1,0 +1,477 @@
+import AppKit
+import CoreGraphics
+import Foundation
+import ImageIO
+import Metal
+import MetalKit
+import QuartzCore
+import RiveRuntime
+import StikkiCore
+
+/// Hosts either a legacy Rive view or a GIF/APNG and answers hit tests.
+/// The legacy `RiveViewModel` is what still exposes `lookX` / `hover` / `click`.
+/// The newer concurrency runtime does not set classic state-machine inputs.
+final class StickerCanvas: NSView {
+    var onDrop: (([URL]) -> Void)?
+    private var surface: CharacterSurface?
+    private let fallback = NSTextField(labelWithString: "")
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.clear.cgColor
+        layer?.isOpaque = false
+        registerForDraggedTypes([.fileURL])
+        fallback.alignment = .center
+        fallback.textColor = .secondaryLabelColor
+        fallback.isHidden = true
+        addSubview(fallback)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func load(_ source: CharacterSource) {
+        surface?.removeFromSuperview()
+        surface = nil
+        fallback.isHidden = true
+        switch source.kind {
+        case .builtinRive:
+            guard let url = AppResources.dotRiv(), let data = try? Data(contentsOf: url) else {
+                showFallback("Нет Dot.riv")
+                return
+            }
+            installRive(data)
+        case .riveFile:
+            guard let path = source.path, let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else {
+                showFallback("Нет файла .riv")
+                return
+            }
+            installRive(data)
+        case .gif:
+            let view = GifCharacterView(frame: bounds)
+            view.idle.load(source.path)
+            view.hover.load(source.hoverPath)
+            view.click.load(source.clickPath)
+            if view.idle.frames.isEmpty {
+                showFallback("GIF не открылся")
+                return
+            }
+            install(view)
+        }
+    }
+
+    func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
+        surface?.apply(look: look, hovering: hovering, mood: mood, click: click)
+    }
+
+    func setAnimating(_ animating: Bool, fps: Double) {
+        surface?.setAnimating(animating, framesPerSecond: fps)
+    }
+
+    func advance(dt: Double) {
+        surface?.advance(dt: dt)
+    }
+
+    func accepts(local: NSPoint) -> Bool {
+        let center = LookPoint(x: bounds.midX, y: bounds.midY)
+        let radius = min(bounds.width, bounds.height) * 0.42
+        let inside = HitTest.circle(
+            point: LookPoint(x: local.x, y: local.y),
+            center: center,
+            radius: radius
+        )
+        guard inside else { return false }
+        return surface?.isOpaque(at: local) ?? true
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        accepts(local: point) ? self : nil
+    }
+
+    override func layout() {
+        super.layout()
+        surface?.frame = bounds
+        fallback.frame = bounds.insetBy(dx: 8, dy: bounds.height * 0.4)
+    }
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation { .copy }
+
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        guard let urls = sender.draggingPasteboard.readObjects(forClasses: [NSURL.self]) as? [NSURL], !urls.isEmpty else {
+            return false
+        }
+        onDrop?(urls.map { $0 as URL })
+        return true
+    }
+
+    private func installRive(_ data: Data) {
+        do {
+            let view = try RiveCharacterView(frame: bounds, data: data)
+            install(view)
+        } catch {
+            showFallback("Rive не открылся")
+        }
+    }
+
+    private func install(_ view: CharacterSurface) {
+        view.frame = bounds
+        view.autoresizingMask = [.width, .height]
+        addSubview(view)
+        surface = view
+    }
+
+    private func showFallback(_ text: String) {
+        fallback.stringValue = text
+        fallback.isHidden = false
+    }
+}
+
+private protocol CharacterSurface: NSView {
+    func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool)
+    func setAnimating(_ animating: Bool, framesPerSecond: Double)
+    func isOpaque(at local: NSPoint) -> Bool
+    func advance(dt: Double)
+}
+
+private extension CharacterSurface {
+    func advance(dt: Double) {}
+}
+
+private final class RiveCharacterView: NSView, CharacterSurface {
+    private let viewModel: RiveViewModel
+    private let riveView: RiveView
+
+    init(frame: NSRect, data: Data) throws {
+        let file = try RiveFile(data: data, loadCdn: false)
+        let model = RiveModel(riveFile: file)
+        viewModel = RiveViewModel(
+            model,
+            stateMachineName: RiveStandard.stateMachineName,
+            fit: .contain,
+            alignment: .center,
+            autoPlay: true,
+            artboardName: RiveStandard.artboardName
+        )
+        riveView = viewModel.createRiveView()
+        super.init(frame: frame)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.clear.cgColor
+        if let metal = riveView as? MTKView {
+            metal.clearColor = MTLClearColorMake(0, 0, 0, 0)
+            metal.layer?.isOpaque = false
+            metal.layer?.backgroundColor = NSColor.clear.cgColor
+        }
+        riveView.frame = bounds
+        riveView.autoresizingMask = [.width, .height]
+        addSubview(riveView)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
+        viewModel.setInput("lookX", value: look.x)
+        viewModel.setInput("lookY", value: look.y)
+        viewModel.setInput("hover", value: hovering)
+        viewModel.setInput("mood", value: Double(mood.rawValue))
+        if click { viewModel.triggerInput("click") }
+    }
+
+    private var playing = false
+    private var appliedRate: Float = -1
+
+    func setAnimating(_ animating: Bool, framesPerSecond: Double) {
+        if animating {
+            let rate = Float(max(1, framesPerSecond))
+            if appliedRate != rate {
+                appliedRate = rate
+                viewModel.setPreferredFrameRateRange(
+                    preferredFrameRateRange: CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
+                )
+            }
+            if !playing {
+                viewModel.play()
+                playing = true
+            }
+        } else if playing {
+            viewModel.pause()
+            playing = false
+        }
+    }
+
+    func isOpaque(at local: NSPoint) -> Bool { true }
+}
+
+private final class GifCharacterView: NSView, CharacterSurface {
+    let idle = GifSequence()
+    let hover = GifSequence()
+    let click = GifSequence()
+    private var tilt: CGFloat = 0
+    private var hovering = false
+    private var clickLeft: Double = 0
+    private var gridCache: [Int: AlphaGrid] = [:]
+
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.clear.cgColor
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
+        _ = mood
+        tilt = CGFloat(GifPose.tiltDegrees(lookX: look.x))
+        self.hovering = hovering
+        if click, !self.click.frames.isEmpty {
+            clickLeft = self.click.duration
+            self.click.reset()
+        }
+        needsDisplay = true
+    }
+
+    func setAnimating(_ animating: Bool, framesPerSecond: Double) {
+        _ = framesPerSecond
+        if !animating { needsDisplay = false }
+    }
+
+    func advance(dt: Double) {
+        if clickLeft > 0 {
+            click.advance(dt)
+            clickLeft = max(0, clickLeft - dt)
+        } else if hovering, !hover.frames.isEmpty {
+            hover.advance(dt)
+        } else {
+            idle.advance(dt)
+        }
+        needsDisplay = true
+    }
+
+    func isOpaque(at local: NSPoint) -> Bool {
+        guard let image = currentImage(), let grid = grid(for: image) else { return true }
+        let dx = local.x - bounds.midX
+        let dy = local.y - bounds.midY
+        let radians = -tilt * .pi / 180
+        let cosR = cos(radians)
+        let sinR = sin(radians)
+        let x = bounds.midX + dx * cosR - dy * sinR
+        let y = bounds.midY + dx * sinR + dy * cosR
+        guard bounds.width > 0, bounds.height > 0 else { return true }
+        return grid.isOpaque(nx: x / bounds.width, ny: y / bounds.height)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard let image = currentImage() else { return }
+        guard let context = NSGraphicsContext.current?.cgContext else { return }
+        context.saveGState()
+        context.translateBy(x: bounds.midX, y: bounds.midY)
+        context.rotate(by: tilt * .pi / 180)
+        context.translateBy(x: -bounds.midX, y: -bounds.midY)
+        context.draw(image, in: bounds)
+        context.restoreGState()
+    }
+
+    private func currentImage() -> CGImage? {
+        if clickLeft > 0, let image = click.current { return image }
+        if hovering, let image = hover.current { return image }
+        return idle.current
+    }
+
+    private func grid(for image: CGImage) -> AlphaGrid? {
+        let key = Int(bitPattern: Unmanaged.passUnretained(image).toOpaque())
+        if let cached = gridCache[key] { return cached }
+        guard let made = AlphaGrid.make(image) else { return nil }
+        gridCache[key] = made
+        return made
+    }
+}
+
+private struct AlphaGrid {
+    var width: Int
+    var height: Int
+    var alpha: [UInt8]
+
+    func isOpaque(nx: CGFloat, ny: CGFloat) -> Bool {
+        guard width > 0, height > 0, nx >= 0, ny >= 0, nx <= 1, ny <= 1 else { return false }
+        let px = min(width - 1, max(0, Int(nx * CGFloat(width))))
+        let py = min(height - 1, max(0, Int(ny * CGFloat(height))))
+        guard px >= 0, py >= 0 else { return false }
+        return alpha[py * width + px] > 16
+    }
+
+    static func make(_ image: CGImage) -> AlphaGrid? {
+        let width = image.width
+        let height = image.height
+        guard width > 0, height > 0, width < 8_000, height < 8_000 else { return nil }
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let drew = pixels.withUnsafeMutableBytes { raw -> Bool in
+            guard let context = CGContext(
+                data: raw.baseAddress,
+                width: width,
+                height: height,
+                bitsPerComponent: 8,
+                bytesPerRow: width * 4,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue
+            ) else { return false }
+            context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        guard drew else { return nil }
+        var alpha = [UInt8](repeating: 0, count: width * height)
+        for index in 0..<(width * height) {
+            alpha[index] = pixels[index * 4 + 3]
+        }
+        return AlphaGrid(width: width, height: height, alpha: alpha)
+    }
+}
+
+final class GifSequence {
+    struct Frame {
+        var image: CGImage
+        var duration: Double
+    }
+
+    private(set) var frames: [Frame] = []
+    private var index = 0
+    private var accumulator = 0.0
+
+    var current: CGImage? { frames.isEmpty ? nil : frames[index].image }
+    var duration: Double { frames.reduce(0) { $0 + $1.duration } }
+
+    func load(_ path: String?) {
+        frames = []
+        index = 0
+        accumulator = 0
+        guard let path else { return }
+        let url = URL(fileURLWithPath: path)
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return }
+        let count = CGImageSourceGetCount(source)
+        frames = (0..<count).compactMap { item in
+            guard let image = CGImageSourceCreateImageAtIndex(source, item, nil) else { return nil }
+            return Frame(image: image, duration: GifSequence.delay(source, index: item))
+        }
+    }
+
+    func reset() {
+        index = 0
+        accumulator = 0
+    }
+
+    func advance(_ dt: Double) {
+        guard frames.count > 1, dt > 0 else { return }
+        accumulator += dt
+        var guardrail = 0
+        while accumulator >= frames[index].duration, guardrail < 32 {
+            accumulator -= frames[index].duration
+            index = (index + 1) % frames.count
+            guardrail += 1
+        }
+    }
+
+    private static func delay(_ source: CGImageSource, index: Int) -> Double {
+        guard let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any] else {
+            return 0.08
+        }
+        if let gif = properties[kCGImagePropertyGIFDictionary] as? [CFString: Any] {
+            let value = (gif[kCGImagePropertyGIFUnclampedDelayTime] as? Double)
+                ?? (gif[kCGImagePropertyGIFDelayTime] as? Double)
+                ?? 0.08
+            return value < 0.02 ? 0.1 : value
+        }
+        if let png = properties[kCGImagePropertyPNGDictionary] as? [CFString: Any] {
+            let value = (png[kCGImagePropertyAPNGUnclampedDelayTime] as? Double)
+                ?? (png[kCGImagePropertyAPNGDelayTime] as? Double)
+                ?? 0.08
+            return value < 0.02 ? 0.1 : value
+        }
+        return 0.08
+    }
+}
+
+/// One display link for every sticker. Hidden, sleeping, and locked states stop it.
+/// `NSView.displayLink` is the macOS 14 path. The CVDisplayLink branch stays in the binary
+/// for the fallback the prototype asked for; the app uses the view link.
+final class FrameDriver: NSObject {
+    var onFrame: (() -> Void)?
+    private(set) var isRunning = false
+    private(set) weak var host: NSView?
+    private var link: CADisplayLink?
+    private var cvLink: CVDisplayLink?
+    private var framesPerSecond: Double = 60
+    private var lastFire: CFTimeInterval = 0
+    private var throttle = false
+    private let useViewLink = true
+
+    func setFramesPerSecond(_ fps: Double) {
+        framesPerSecond = max(1, fps)
+        let rate = Float(framesPerSecond)
+        link?.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
+    }
+
+    func attach(to view: NSView) {
+        stop()
+        host = view
+        if useViewLink {
+            startViewLink(on: view)
+        } else {
+            startCVLink()
+        }
+        isRunning = link != nil || cvLink != nil
+    }
+
+    func stop() {
+        link?.invalidate()
+        link = nil
+        if let cvLink {
+            CVDisplayLinkStop(cvLink)
+            self.cvLink = nil
+        }
+        isRunning = false
+        throttle = false
+    }
+
+    private func startViewLink(on view: NSView) {
+        let link = view.displayLink(target: self, selector: #selector(step))
+        let rate = Float(framesPerSecond)
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
+        link.add(to: .main, forMode: .common)
+        self.link = link
+        throttle = false
+    }
+
+    private func startCVLink() {
+        var link: CVDisplayLink?
+        guard CVDisplayLinkCreateWithActiveCGDisplays(&link) == kCVReturnSuccess, let link else { return }
+        let pointer = Unmanaged.passUnretained(self).toOpaque()
+        CVDisplayLinkSetOutputCallback(link, frameDriverOutput, pointer)
+        CVDisplayLinkStart(link)
+        cvLink = link
+        throttle = true
+    }
+
+    @objc private func step() {
+        if throttle {
+            let now = CACurrentMediaTime()
+            let interval = 1 / max(framesPerSecond, 1)
+            if now - lastFire < interval * 0.85 { return }
+            lastFire = now
+        }
+        onFrame?()
+    }
+}
+
+private func frameDriverOutput(
+    _ displayLink: CVDisplayLink,
+    _ inNow: UnsafePointer<CVTimeStamp>,
+    _ inOutputTime: UnsafePointer<CVTimeStamp>,
+    _ flagsIn: CVOptionFlags,
+    _ flagsOut: UnsafeMutablePointer<CVOptionFlags>,
+    _ userInfo: UnsafeMutableRawPointer?
+) -> CVReturn {
+    guard let userInfo else { return kCVReturnSuccess }
+    let driver = Unmanaged<FrameDriver>.fromOpaque(userInfo).takeUnretainedValue()
+    DispatchQueue.main.async {
+        driver.step()
+    }
+    return kCVReturnSuccess
+}

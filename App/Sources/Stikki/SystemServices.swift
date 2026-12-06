@@ -1,0 +1,153 @@
+import AppKit
+import CoreGraphics
+import Foundation
+import IOKit.ps
+import ServiceManagement
+import StikkiCore
+
+enum SystemIdle {
+    /// `kCGAnyInputEventType` (~0): any input, not a keyboard subscription.
+    static func seconds() -> Double {
+        let anyInput = CGEventType(rawValue: UInt32.max)
+        return CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
+    }
+}
+
+enum PowerSource {
+    static func isOnBattery() -> Bool {
+        guard let snapshot = IOPSCopyPowerSourcesInfo()?.takeRetainedValue() else { return false }
+        guard let sources = IOPSCopyPowerSourcesList(snapshot)?.takeRetainedValue() as? [CFTypeRef] else { return false }
+        for source in sources {
+            guard let description = IOPSGetPowerSourceDescription(snapshot, source)?.takeUnretainedValue() as NSDictionary? else {
+                continue
+            }
+            let state = description[kIOPSPowerSourceStateKey] as? String
+            if state == (kIOPSBatteryPowerValue as String) {
+                return true
+            }
+        }
+        return false
+    }
+}
+
+enum LoginItem {
+    static var isEnabled: Bool {
+        SMAppService.mainApp.status == .enabled
+    }
+
+    /// Called only from the settings checkbox. Launch does not register.
+    static func setEnabled(_ enabled: Bool) throws -> SMAppService.Status {
+        if enabled {
+            try SMAppService.mainApp.register()
+        } else {
+            try SMAppService.mainApp.unregister()
+        }
+        return SMAppService.mainApp.status
+    }
+}
+
+enum AppLaunch {
+    static func open(_ sticker: StickerRecord) {
+        if let bundleID = sticker.bundleIdentifier {
+            let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+            if let application = running.first(where: { !$0.isTerminated }) {
+                application.activate(options: [.activateAllWindows])
+                return
+            }
+        }
+        guard let url = resolve(sticker) else { return }
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = true
+        NSWorkspace.shared.openApplication(at: url, configuration: configuration) { _, _ in }
+    }
+
+    static func resolve(_ sticker: StickerRecord) -> URL? {
+        if let base64 = sticker.bookmarkBase64, let data = Data(base64Encoded: base64) {
+            var stale = false
+            if let url = try? URL(
+                resolvingBookmarkData: data,
+                options: [.withSecurityScope],
+                relativeTo: nil,
+                bookmarkDataIsStale: &stale
+            ) {
+                _ = url.startAccessingSecurityScopedResource()
+                return url
+            }
+        }
+        if let path = sticker.appPath {
+            let url = URL(fileURLWithPath: path)
+            if FileManager.default.fileExists(atPath: url.path) { return url }
+        }
+        return nil
+    }
+
+    static func bookmark(for url: URL) -> String? {
+        let data = try? url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil)
+        return data?.base64EncodedString()
+    }
+}
+
+enum AppResources {
+    static func dotRiv() -> URL? {
+        if let url = Bundle.main.url(forResource: "Dot", withExtension: "riv") { return url }
+        if let url = Bundle.main.url(forResource: "Dot", withExtension: "riv", subdirectory: "Resources") { return url }
+        if let url = Bundle.module.url(forResource: "Dot", withExtension: "riv", subdirectory: "Resources") { return url }
+        return Bundle.module.url(forResource: "Dot", withExtension: "riv")
+    }
+
+    static func charactersDirectory() -> URL {
+        let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Stikki", isDirectory: true)
+        let characters = root.appendingPathComponent("characters", isDirectory: true)
+        try? FileManager.default.createDirectory(at: characters, withIntermediateDirectories: true)
+        return characters
+    }
+
+    static func supportDirectory() -> URL {
+        let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Stikki", isDirectory: true)
+        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        return root
+    }
+}
+
+enum ApplicationCatalog {
+    struct Row: Equatable {
+        var name: String
+        var bundleIdentifier: String?
+        var url: URL
+    }
+
+    static func installed() -> [Row] {
+        let fileManager = FileManager.default
+        let roots = [
+            URL(fileURLWithPath: "/Applications", isDirectory: true),
+            fileManager.homeDirectoryForCurrentUser.appendingPathComponent("Applications", isDirectory: true),
+        ]
+        var rows: [Row] = []
+        for root in roots {
+            let items = (try? fileManager.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
+            for url in items where url.pathExtension == "app" {
+                rows.append(describe(url))
+            }
+        }
+        return rows.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    static func running() -> [Row] {
+        NSWorkspace.shared.runningApplications.compactMap { application in
+            guard application.activationPolicy == .regular, let url = application.bundleURL else { return nil }
+            return Row(name: application.localizedName ?? url.deletingPathExtension().lastPathComponent, bundleIdentifier: application.bundleIdentifier, url: url)
+        }
+        .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    static func describe(_ url: URL) -> Row {
+        let plistURL = url.appendingPathComponent("Contents/Info.plist")
+        let plist = NSDictionary(contentsOf: plistURL)
+        let bundleID = plist?["CFBundleIdentifier"] as? String
+        let display = (plist?["CFBundleDisplayName"] as? String) ?? (plist?["CFBundleName"] as? String)
+        let name = display ?? url.deletingPathExtension().lastPathComponent
+        return Row(name: name, bundleIdentifier: bundleID, url: url)
+    }
+}
