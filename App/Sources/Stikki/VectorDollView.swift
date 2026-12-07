@@ -1,0 +1,354 @@
+import AppKit
+import WebKit
+import StikkiCore
+
+/// SVG doll in a transparent web view. Motion numbers come from StikkiCore; WebKit only draws.
+final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
+    private let character: String
+    private let directory: URL
+    private let webView: WKWebView
+    private let bridge = DollBridge()
+    private var pageReady = false
+    private var animating = true
+    private var look = LookVector(x: 0, y: 0)
+    private var hovering = false
+    private var hoverBegan: CFTimeInterval?
+    private var mood: Mood = .idle
+    private var clickStarted: CFTimeInterval?
+    private var blinkClock: BlinkClock
+    private var front = "layerA"
+    private var incoming: String?
+    private var fadeStarted: CFTimeInterval = 0
+    private var shownURL: URL?
+    private var eye = EyeBox.zero
+    private var measuredSize = CGSize.zero
+
+    init(frame: NSRect, character: String, directory: URL) {
+        self.character = character
+        self.directory = directory
+        let controller = WKUserContentController()
+        let configuration = WKWebViewConfiguration()
+        configuration.userContentController = controller
+        webView = WKWebView(frame: frame, configuration: configuration)
+        blinkClock = BlinkClock(now: CACurrentMediaTime(), unit: Double.random(in: 0...1))
+        super.init(frame: frame)
+        bridge.owner = self
+        controller.add(bridge, name: "doll")
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.clear.cgColor
+        webView.wantsLayer = true
+        webView.layer?.backgroundColor = NSColor.clear.cgColor
+        webView.underPageBackgroundColor = .clear
+        webView.navigationDelegate = self
+        webView.allowsMagnification = false
+        webView.allowsBackForwardNavigationGestures = false
+        webView.frame = bounds
+        webView.autoresizingMask = [.width, .height]
+        addSubview(webView)
+        webView.loadHTMLString(VectorDollPage.html, baseURL: directory)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
+        self.look = look
+        self.hovering = hovering
+        self.mood = mood
+        if click { clickStarted = CACurrentMediaTime() }
+    }
+
+    func setAnimating(_ animating: Bool, framesPerSecond: Double) {
+        _ = framesPerSecond
+        self.animating = animating
+    }
+
+    func isOpaque(at local: NSPoint) -> Bool { bounds.contains(local) }
+
+    func advance(dt: Double) {
+        _ = dt
+        guard animating, pageReady else { return }
+        let now = CACurrentMediaTime()
+        syncMood(now: now)
+        if hovering {
+            if hoverBegan == nil { hoverBegan = now }
+        } else {
+            hoverBegan = nil
+        }
+        let clickProgress = progress(from: clickStarted, duration: DollMotion.clickDuration, now: now)
+        if let start = clickStarted, now - start >= DollMotion.clickDuration { clickStarted = nil }
+        let blink = blinkClock.amount(at: now, unit: { Double.random(in: 0...1) })
+        let shift = PupilMath.shift(
+            look: look,
+            eyeWidth: eye.eyeWidth,
+            eyeHeight: eye.eyeHeight,
+            pupilWidth: eye.pupilWidth,
+            pupilHeight: eye.pupilHeight
+        )
+        let scale = DollMotion.characterScale(hovering: hovering, clickProgress: clickProgress)
+        let elapsedHop = hoverBegan.map { now - $0 } ?? -1
+        let lift = DollMotion.hoverLiftFraction(elapsed: elapsedHop) * bounds.height
+        let breath = DollMotion.breathScale(time: now)
+        let (visible, opacity) = fade(now: now)
+        let script = """
+        if (window.stikki) {
+          window.stikki.show('\(visible)', \(Self.num(opacity)));
+          window.stikki.apply({
+            pupilX: \(Self.num(shift.x)),
+            pupilY: \(Self.num(-shift.y)),
+            sx: \(Self.num(scale.x)),
+            sy: \(Self.num(scale.y)),
+            lift: \(Self.num(lift)),
+            breath: \(Self.num(breath)),
+            blink: \(Self.num(blink))
+          });
+        }
+        """
+        webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        pageReady = true
+        shownURL = nil
+        syncMood(now: CACurrentMediaTime())
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction,
+        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+        decisionHandler(navigationAction.navigationType == .other ? .allow : .cancel)
+    }
+
+    override func layout() {
+        super.layout()
+        webView.frame = bounds
+        guard pageReady, bounds.width > 1, bounds.size != measuredSize else { return }
+        measuredSize = bounds.size
+        webView.evaluateJavaScript("window.stikki&&window.stikki.remeasure()", completionHandler: nil)
+    }
+
+    fileprivate func updateMeasures(_ body: Any) {
+        guard let dict = body as? [String: Any] else { return }
+        let sample = EyeBox(
+            eyeWidth: Self.number(dict["eyeW"]),
+            eyeHeight: Self.number(dict["eyeH"]),
+            pupilWidth: Self.number(dict["pupilW"]),
+            pupilHeight: Self.number(dict["pupilH"])
+        )
+        if sample.eyeWidth > 1, sample.eyeHeight > 1 {
+            eye = sample
+        }
+    }
+
+    private func syncMood(now: CFTimeInterval) {
+        guard let url = DollFiles.resolve(
+            directory: directory,
+            character: character,
+            mood: mood,
+            fileExists: { FileManager.default.fileExists(atPath: $0.path) }
+        ) else { return }
+        if url == shownURL { return }
+        guard let svg = try? String(contentsOf: url, encoding: .utf8) else { return }
+        if shownURL == nil {
+            push(svg, into: "layerA")
+            front = "layerA"
+            incoming = nil
+            shownURL = url
+            webView.evaluateJavaScript("window.stikki&&window.stikki.show('layerA', 1)", completionHandler: nil)
+            return
+        }
+        let target = front == "layerA" ? "layerB" : "layerA"
+        push(svg, into: target)
+        incoming = target
+        fadeStarted = now
+        shownURL = url
+    }
+
+    private func push(_ svg: String, into layer: String) {
+        let literal = Self.jsString(svg)
+        webView.evaluateJavaScript("window.stikki&&window.stikki.setLayer('\(layer)', \(literal))", completionHandler: nil)
+    }
+
+    private func fade(now: CFTimeInterval) -> (String, Double) {
+        guard let incoming else { return (front, 1) }
+        let opacity = DollMotion.incomingOpacity(elapsed: now - fadeStarted)
+        if opacity >= 1 {
+            front = incoming
+            self.incoming = nil
+            return (front, 1)
+        }
+        return (incoming, opacity)
+    }
+
+    private func progress(from start: CFTimeInterval?, duration: Double, now: CFTimeInterval) -> Double {
+        guard let start, duration > 0 else { return 0 }
+        let value = (now - start) / duration
+        if value <= 0 { return 0 }
+        if value >= 1 { return 1 }
+        return value
+    }
+
+    private static func num(_ value: Double) -> String {
+        let safe = value.isFinite ? value : 0
+        return String(format: "%.5f", locale: Locale(identifier: "en_US_POSIX"), safe)
+    }
+
+    private static func number(_ value: Any?) -> Double {
+        if let number = value as? NSNumber { return number.doubleValue }
+        if let number = value as? Double { return number }
+        return 0
+    }
+
+    private static func jsString(_ text: String) -> String {
+        guard let data = try? JSONEncoder().encode(text), let literal = String(data: data, encoding: .utf8) else {
+            return "\"\""
+        }
+        return literal
+    }
+}
+
+private struct EyeBox {
+    var eyeWidth: Double
+    var eyeHeight: Double
+    var pupilWidth: Double
+    var pupilHeight: Double
+    static let zero = EyeBox(eyeWidth: 0, eyeHeight: 0, pupilWidth: 0, pupilHeight: 0)
+}
+
+private final class DollBridge: NSObject, WKScriptMessageHandler {
+    weak var owner: VectorDollView?
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        owner?.updateMeasures(message.body)
+    }
+}
+
+private enum VectorDollPage {
+    static let html = """
+    <!doctype html>
+    <html>
+    <head>
+    <meta charset="utf-8">
+    <style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+    #stage { position: absolute; inset: 0; }
+    .layer { position: absolute; inset: 0; opacity: 0; }
+    .layer svg { width: 100%; height: 100%; display: block; }
+    </style>
+    </head>
+    <body>
+    <div id="stage">
+      <div id="layerA" class="layer"></div>
+      <div id="layerB" class="layer"></div>
+    </div>
+    <script>
+    (function () {
+      function layer(id) { return document.getElementById(id); }
+      function svgRoot(id) {
+        var node = layer(id);
+        return node ? node.querySelector('svg') : null;
+      }
+      function byId(root, id) {
+        if (!root) return null;
+        return root.querySelector('#' + id);
+      }
+      function clearMotion(root) {
+        if (!root) return;
+        ['character','body','eyes','pupilL','pupilR','lidLTop','lidLBottom','lidRTop','lidRBottom'].forEach(function (id) {
+          var node = byId(root, id);
+          if (node) node.style.transform = 'none';
+        });
+      }
+      function measure(which) {
+        var root = svgRoot(which);
+        clearMotion(root);
+        var eye = byId(root, 'eyeL') || byId(root, 'eyeR');
+        var pupil = byId(root, 'pupilL') || byId(root, 'pupilR');
+        var payload = { layer: which, eyeW: 0, eyeH: 0, pupilW: 0, pupilH: 0 };
+        if (eye && pupil) {
+          var e = eye.getBoundingClientRect();
+          var p = pupil.getBoundingClientRect();
+          payload.eyeW = e.width;
+          payload.eyeH = e.height;
+          payload.pupilW = p.width;
+          payload.pupilH = p.height;
+        }
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.doll) {
+          window.webkit.messageHandlers.doll.postMessage(payload);
+        }
+      }
+      function placePupil(root, id, x, y) {
+        var pupil = byId(root, id);
+        if (!pupil) return;
+        pupil.style.transformBox = 'fill-box';
+        pupil.style.transformOrigin = 'center';
+        pupil.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      }
+      function applyTo(root, state) {
+        if (!root) return;
+        var character = byId(root, 'character');
+        if (character) {
+          character.style.transformBox = 'fill-box';
+          character.style.transformOrigin = 'center bottom';
+          character.style.transform = 'translateY(' + (-state.lift) + 'px) scale(' + state.sx + ',' + state.sy + ')';
+        }
+        var body = byId(root, 'body');
+        if (body) {
+          body.style.transformBox = 'fill-box';
+          body.style.transformOrigin = 'center bottom';
+          body.style.transform = 'scale(' + state.breath + ')';
+        }
+        var blink = state.blink || 0;
+        var hasLids = byId(root, 'lidLTop') || byId(root, 'lidRTop');
+        if (hasLids) {
+          var eye = byId(root, 'eyeL') || byId(root, 'eyeR');
+          var travel = blink * (eye ? eye.getBoundingClientRect().height : 16) * 0.45;
+          [['lidLTop', travel], ['lidRTop', travel], ['lidLBottom', -travel], ['lidRBottom', -travel]].forEach(function (pair) {
+            var lid = byId(root, pair[0]);
+            if (!lid) return;
+            lid.style.transformBox = 'fill-box';
+            lid.style.transformOrigin = 'center';
+            lid.style.transform = 'translateY(' + pair[1] + 'px)';
+          });
+        } else {
+          var eyes = byId(root, 'eyes');
+          if (eyes) {
+            eyes.style.transformBox = 'fill-box';
+            eyes.style.transformOrigin = 'center';
+            eyes.style.transform = 'scaleY(' + (1 - blink * 0.92) + ')';
+          }
+        }
+        placePupil(root, 'pupilL', state.pupilX, state.pupilY);
+        placePupil(root, 'pupilR', state.pupilX, state.pupilY);
+      }
+      window.stikki = {
+        setLayer: function (which, svg) {
+          var node = layer(which);
+          if (!node) return;
+          node.innerHTML = svg;
+          measure(which);
+        },
+        remeasure: function () {
+          measure('layerA');
+          measure('layerB');
+        },
+        show: function (front, opacity) {
+          var a = layer('layerA');
+          var b = layer('layerB');
+          var incoming = front === 'layerB' ? b : a;
+          var other = front === 'layerB' ? a : b;
+          if (incoming) incoming.style.opacity = String(opacity);
+          if (other) other.style.opacity = String(1 - opacity);
+        },
+        apply: function (state) {
+          applyTo(svgRoot('layerA'), state);
+          applyTo(svgRoot('layerB'), state);
+        }
+      };
+    })();
+    </script>
+    </body>
+    </html>
+    """
+}

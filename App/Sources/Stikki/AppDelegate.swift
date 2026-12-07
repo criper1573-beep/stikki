@@ -20,7 +20,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var localMonitor: Any?
     private var housekeeping: Timer?
     private var picker: AppPickerController!
+    private var characterPicker: CharacterPickerController!
     private var settings: SettingsController!
+    private var pendingCharacter: CharacterSource = .builtin
     private var pressedID: String?
     private var pressStart = NSPoint.zero
     private var pressLast = NSPoint.zero
@@ -41,6 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         statusItem.menu = menu
         picker = AppPickerController()
+        characterPicker = CharacterPickerController()
         settings = SettingsController()
         settings.onLogin = { [weak self] enabled in self?.setLogin(enabled) ?? "Настройки ещё не готовы." }
         settings.onPauseOnBattery = { [weak self] enabled in self?.setFlag { $0.pauseOnBattery = enabled } }
@@ -180,13 +183,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func openStore() -> ConfigStore {
         let directory = AppResources.supportDirectory()
-        if let store = try? ConfigStore(directory: directory) { return store }
+        let unlimited = AppResources.devUnlimited
+        if let store = try? ConfigStore(directory: directory, devUnlimited: unlimited) { return store }
         let broken = directory.appendingPathComponent("config.json")
         let aside = directory.appendingPathComponent("config-broken-\(Int(Date().timeIntervalSince1970)).json")
         try? FileManager.default.moveItem(at: broken, to: aside)
-        if let store = try? ConfigStore(directory: directory) { return store }
+        if let store = try? ConfigStore(directory: directory, devUnlimited: unlimited) { return store }
         let fallback = FileManager.default.temporaryDirectory.appendingPathComponent("Stikki", isDirectory: true)
-        return try! ConfigStore(directory: fallback)
+        return try! ConfigStore(directory: fallback, devUnlimited: unlimited)
     }
 
     private func install(_ record: StickerRecord, placeAt: Int?) {
@@ -357,7 +361,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             bundleIdentifier: row.bundleIdentifier,
             bookmarkBase64: AppLaunch.bookmark(for: row.url),
             appPath: row.url.path,
-            displayName: row.name
+            displayName: row.name,
+            character: pendingCharacter
         )
         do {
             try store.add(record)
@@ -374,9 +379,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if alert { Alerts.show(text: "В прототипе не больше восьми стикеров.") }
             return false
         }
-        if !StickerLimits.canAdd(current: store.config.stickers.count, isPro: store.isPro) {
+        store.devUnlimited = AppResources.devUnlimited
+        if !StickerLimits.canAdd(current: store.config.stickers.count, isPro: store.isPro, devUnlimited: store.devUnlimited) {
             if alert {
-                Alerts.show(text: "Бесплатная версия держит три стикера. Технический потолок прототипа — восемь.")
+                Alerts.show(text: "Бесплатная версия держит три стикера. Для сегодняшнего прогона всех шести: defaults write app.stikki.mac devUnlimited -bool true и перезапуск. Технический потолок — восемь.")
             }
             return false
         }
@@ -429,7 +435,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func copyIntoCharacters(_ url: URL) -> URL? {
-        let destination = AppResources.charactersDirectory().appendingPathComponent(UUID().uuidString + "-" + url.lastPathComponent)
+        let destination = AppResources.importsDirectory().appendingPathComponent(UUID().uuidString + "-" + url.lastPathComponent)
         do {
             try FileManager.default.copyItem(at: url, to: destination)
             return destination
@@ -439,10 +445,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    func dollNames() -> [String] {
+        DollDiscovery.characters(in: AppResources.dollsDirectory()).map(\.name)
+    }
+
     @objc private func newSticker() {
         guard canAdd(alert: true) else { return }
-        picker.onPick = { [weak self] row in self?.create(row) }
-        picker.show()
+        characterPicker.onPick = { [weak self] source in
+            guard let self else { return }
+            self.pendingCharacter = source
+            self.picker.onPick = { [weak self] row in self?.create(row) }
+            self.picker.show()
+        }
+        characterPicker.show(characterOptions())
+    }
+
+    private func characterOptions() -> [CharacterOption] {
+        var options = [CharacterOption(title: "Dot", source: .builtin)]
+        options += dollNames().map { CharacterOption(title: $0, source: .vectorDoll(named: $0)) }
+        return options
     }
 
     @objc private func showAll() {

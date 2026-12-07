@@ -266,3 +266,78 @@ private final class DropContent: NSView {
         return true
     }
 }
+
+struct CharacterOption: Equatable {
+    var title: String
+    var source: CharacterSource
+}
+
+final class CharacterPickerController: NSObject, NSTableViewDataSource, NSTableViewDelegate {
+    var onPick: ((CharacterSource) -> Void)?
+    private let window: NSWindow
+    private let table = NSTableView()
+    private var rows: [CharacterOption] = []
+
+    override init() {
+        window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 420, height: 420),
+            styleMask: [.titled, .closable],
+            backing: .buffered,
+            defer: false
+        )
+        super.init()
+        window.title = "Персонаж"
+        window.isReleasedWhenClosed = false
+        window.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 2)
+        let content = FlippedBox(frame: NSRect(x: 0, y: 0, width: 420, height: 420))
+        window.contentView = content
+        let hint = NSTextField(wrappingLabelWithString: "Сначала персонаж, потом приложение. Dot — встроенный Rive. Остальные — папки в Application Support/Stikki/Characters.")
+        hint.frame = NSRect(x: 20, y: 16, width: 380, height: 48)
+        content.addSubview(hint)
+        let scroll = NSScrollView(frame: NSRect(x: 20, y: 72, width: 380, height: 270))
+        let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("character"))
+        column.width = 360
+        table.addTableColumn(column)
+        table.headerView = nil
+        table.rowHeight = 26
+        table.dataSource = self
+        table.delegate = self
+        table.target = self
+        table.doubleAction = #selector(choose)
+        scroll.documentView = table
+        scroll.hasVerticalScroller = true
+        content.addSubview(scroll)
+        let choose = NSButton(title: "Дальше", target: self, action: #selector(self.choose))
+        choose.frame = NSRect(x: 280, y: 360, width: 120, height: 32)
+        content.addSubview(choose)
+    }
+
+    func show(_ options: [CharacterOption]) {
+        rows = options
+        table.reloadData()
+        window.center()
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    func numberOfRows(in tableView: NSTableView) -> Int { rows.count }
+
+    func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
+        let identifier = NSUserInterfaceItemIdentifier("character-cell")
+        let cell = tableView.makeView(withIdentifier: identifier, owner: self) as? NSTextField ?? NSTextField(labelWithString: "")
+        cell.identifier = identifier
+        cell.stringValue = rows[row].title
+        return cell
+    }
+
+    @objc private func choose() {
+        let row = table.selectedRow
+        guard row >= 0, row < rows.count else {
+            Alerts.show(text: "Выберите персонажа.")
+            return
+        }
+        let source = rows[row].source
+        window.orderOut(nil)
+        onPick?(source)
+    }
+}

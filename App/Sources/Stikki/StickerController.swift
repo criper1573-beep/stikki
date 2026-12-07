@@ -185,7 +185,17 @@ final class StickerController: NSObject {
         menu.addItem(.separator())
         let character = NSMenuItem(title: "Персонаж", action: nil, keyEquivalent: "")
         let characterMenu = NSMenu()
-        characterMenu.addItem(item("Встроенный Rive", #selector(useBuiltin)))
+        let dot = item("Dot", #selector(useBuiltin))
+        dot.state = record.character.kind == .builtinRive ? .on : .off
+        characterMenu.addItem(dot)
+        for name in owner?.dollNames() ?? [] {
+            let entry = NSMenuItem(title: name, action: #selector(useDoll(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = name
+            entry.state = record.character.kind == .vectorDoll && record.character.path == name ? .on : .off
+            characterMenu.addItem(entry)
+        }
+        characterMenu.addItem(.separator())
         characterMenu.addItem(item("Импорт .riv…", #selector(importRivAction)))
         characterMenu.addItem(item("Импорт GIF…", #selector(importGifAction)))
         characterMenu.addItem(item("GIF наведения…", #selector(importHoverAction)))
@@ -238,6 +248,12 @@ final class StickerController: NSObject {
     @objc private func rebindAction() { owner?.beginRebind(self) }
     @objc private func useBuiltin() {
         record.character = .builtin
+        canvas.load(record.character)
+        persist()
+    }
+    @objc private func useDoll(_ sender: NSMenuItem) {
+        guard let name = sender.representedObject as? String else { return }
+        record.character = .vectorDoll(named: name)
         canvas.load(record.character)
         persist()
     }

@@ -95,12 +95,22 @@ enum AppResources {
         return Bundle.module.url(forResource: "Dot", withExtension: "riv")
     }
 
-    static func charactersDirectory() -> URL {
-        let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Stikki", isDirectory: true)
-        let characters = root.appendingPathComponent("characters", isDirectory: true)
-        try? FileManager.default.createDirectory(at: characters, withIntermediateDirectories: true)
-        return characters
+    /// Imported `.riv` and GIF files. Separate from `Characters` so a case-insensitive disk does not mix them.
+    static func importsDirectory() -> URL {
+        let directory = supportDirectory().appendingPathComponent("Imports", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory
+    }
+
+    /// `~/Library/Application Support/Stikki/Characters/<name>/<name>_idle.svg`
+    static func dollsDirectory() -> URL {
+        let directory = supportDirectory().appendingPathComponent("Characters", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory
+    }
+
+    static var devUnlimited: Bool {
+        UserDefaults.standard.bool(forKey: "devUnlimited")
     }
 
     static func supportDirectory() -> URL {

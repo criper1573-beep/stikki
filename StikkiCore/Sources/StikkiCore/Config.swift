@@ -6,12 +6,12 @@ public enum StickerLimits {
     /// Technical cap of this prototype, including a future paid build.
     public static let maxStickers = 8
 
-    public static func maximum(isPro: Bool) -> Int {
-        isPro ? maxStickers : maxFreeStickers
+    public static func maximum(isPro: Bool, devUnlimited: Bool = false) -> Int {
+        (isPro || devUnlimited) ? maxStickers : maxFreeStickers
     }
 
-    public static func canAdd(current: Int, isPro: Bool) -> Bool {
-        current < maximum(isPro: isPro)
+    public static func canAdd(current: Int, isPro: Bool, devUnlimited: Bool = false) -> Bool {
+        current < maximum(isPro: isPro, devUnlimited: devUnlimited)
     }
 }
 
@@ -20,10 +20,12 @@ public struct CharacterSource: Codable, Equatable {
         case builtinRive
         case riveFile
         case gif
+        /// Folder name under Application Support/Stikki/Characters, not an absolute path.
+        case vectorDoll
     }
 
     public var kind: Kind
-    /// Path of an imported `.riv` or the idle GIF/APNG. Unused for `builtinRive`.
+    /// Path of an imported `.riv` or GIF, or the vector-doll folder name. Unused for `builtinRive`.
     public var path: String?
     public var hoverPath: String?
     public var clickPath: String?
@@ -36,6 +38,10 @@ public struct CharacterSource: Codable, Equatable {
     }
 
     public static let builtin = CharacterSource(kind: .builtinRive)
+
+    public static func vectorDoll(named name: String) -> CharacterSource {
+        CharacterSource(kind: .vectorDoll, path: name)
+    }
 }
 
 public struct StickerRecord: Codable, Equatable, Identifiable {
@@ -124,10 +130,13 @@ public enum ConfigError: Error, Equatable {
 public final class ConfigStore {
     public let fileURL: URL
     public var isPro: Bool
+    /// `defaults write app.stikki.mac devUnlimited -bool true` lifts the free cap of 3 up to the technical cap.
+    public var devUnlimited: Bool
     public private(set) var config: StikkiConfig
 
-    public init(directory: URL, isPro: Bool = false) throws {
+    public init(directory: URL, isPro: Bool = false, devUnlimited: Bool = false) throws {
         self.isPro = isPro
+        self.devUnlimited = devUnlimited
         self.fileURL = directory.appendingPathComponent("config.json")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         if FileManager.default.fileExists(atPath: fileURL.path) {
@@ -149,8 +158,8 @@ public final class ConfigStore {
         if config.stickers.count >= StickerLimits.maxStickers {
             throw ConfigError.technicalLimitReached(StickerLimits.maxStickers)
         }
-        if !StickerLimits.canAdd(current: config.stickers.count, isPro: isPro) {
-            throw ConfigError.freeLimitReached(StickerLimits.maximum(isPro: false))
+        if !StickerLimits.canAdd(current: config.stickers.count, isPro: isPro, devUnlimited: devUnlimited) {
+            throw ConfigError.freeLimitReached(StickerLimits.maxFreeStickers)
         }
         config.stickers.append(sticker)
         try write()

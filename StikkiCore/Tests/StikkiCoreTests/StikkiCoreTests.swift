@@ -270,6 +270,123 @@ final class ConfigTests: XCTestCase {
     }
 }
 
+final class VectorDollTests: XCTestCase {
+    func testMoodFileFallsBackToIdle() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
+        try Data().write(to: root.appendingPathComponent("mochi_idle.svg"))
+        try Data().write(to: root.appendingPathComponent("mochi_happy.svg"))
+        let happy = DollFiles.resolve(directory: root, character: "mochi", mood: .happy, fileExists: exists)
+        XCTAssertEqual(happy?.lastPathComponent, "mochi_happy.svg")
+        let bored = DollFiles.resolve(directory: root, character: "mochi", mood: .bored, fileExists: exists)
+        XCTAssertEqual(bored?.lastPathComponent, "mochi_idle.svg")
+        let alert = DollFiles.resolve(directory: root, character: "mochi", mood: .alert, fileExists: exists)
+        XCTAssertEqual(alert?.lastPathComponent, "mochi_idle.svg")
+        let missing = DollFiles.resolve(directory: root, character: "nope", mood: .idle, fileExists: exists)
+        XCTAssertNil(missing)
+    }
+
+    func testDiscoveryFindsOnlyCompleteFolders() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("sprout"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("boxy"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("empty"), withIntermediateDirectories: true)
+        try Data().write(to: root.appendingPathComponent("sprout/sprout_idle.svg"))
+        try Data().write(to: root.appendingPathComponent("boxy/boxy_idle.svg"))
+        try Data("nope".utf8).write(to: root.appendingPathComponent("note.txt"))
+        let names = DollDiscovery.characters(in: root).map(\.name)
+        XCTAssertEqual(names, ["boxy", "sprout"])
+    }
+
+    func testPupilStaysInsideTheEye() {
+        let wide = PupilMath.shift(
+            look: LookVector(x: 1, y: -1),
+            eyeWidth: 100,
+            eyeHeight: 80,
+            pupilWidth: 30,
+            pupilHeight: 30
+        )
+        XCTAssertEqual(wide.x, 6, accuracy: 1e-9)
+        XCTAssertEqual(wide.y, -4.8, accuracy: 1e-9)
+        let tight = PupilMath.shift(
+            look: LookVector(x: 5, y: 1),
+            eyeWidth: 100,
+            eyeHeight: 100,
+            pupilWidth: 96,
+            pupilHeight: 96
+        )
+        XCTAssertEqual(tight.x, 2, accuracy: 1e-9)
+        XCTAssertEqual(tight.y, 2, accuracy: 1e-9)
+        XCTAssertLessThanOrEqual(abs(tight.x), (100 - 96) / 2)
+        let center = PupilMath.shift(look: LookVector(x: 0, y: 0), eyeWidth: 100, eyeHeight: 40, pupilWidth: 10, pupilHeight: 10)
+        XCTAssertEqual(center.x, 0)
+        XCTAssertEqual(center.y, 0)
+    }
+
+    func testBlinkGapAndCloseAmount() {
+        XCTAssertEqual(BlinkClock.gap(0), 3, accuracy: 1e-9)
+        XCTAssertEqual(BlinkClock.gap(1), 6, accuracy: 1e-9)
+        XCTAssertEqual(BlinkClock.gap(0.5), 4.5, accuracy: 1e-9)
+        var clock = BlinkClock(now: 0, unit: 0)
+        XCTAssertEqual(clock.blinkStart, 3, accuracy: 1e-9)
+        XCTAssertEqual(clock.amount(at: 1, unit: { 0 }), 0)
+        let peak = clock.blinkStart + BlinkClock.closedDuration / 2
+        XCTAssertEqual(clock.amount(at: peak, unit: { 0 }), 1, accuracy: 1e-9)
+        let after = clock.blinkStart + BlinkClock.closedDuration
+        XCTAssertEqual(clock.amount(at: after, unit: { 1 }), 0)
+        XCTAssertEqual(clock.blinkStart, after + 6, accuracy: 1e-9)
+        XCTAssertGreaterThanOrEqual(clock.blinkStart - after, BlinkClock.minimumGap)
+    }
+
+    func testBreathHoverSquashAndFadeStayInRange() {
+        for step in 0..<20 {
+            let scale = DollMotion.breathScale(time: Double(step) * 0.2)
+            XCTAssertGreaterThanOrEqual(scale, 1)
+            XCTAssertLessThanOrEqual(scale, 1.02)
+        }
+        XCTAssertEqual(DollMotion.breathScale(time: 2.8 * 0.25), 1.02, accuracy: 1e-9)
+        let rest = DollMotion.characterScale(hovering: false, clickProgress: 0)
+        XCTAssertEqual(rest.x, 1, accuracy: 1e-9)
+        XCTAssertEqual(rest.y, 1, accuracy: 1e-9)
+        let hover = DollMotion.characterScale(hovering: true, clickProgress: 0)
+        XCTAssertEqual(hover.x, DollMotion.hoverScale, accuracy: 1e-9)
+        let squash = DollMotion.characterScale(hovering: false, clickProgress: 0.5)
+        XCTAssertGreaterThan(squash.x, 1)
+        XCTAssertLessThan(squash.y, 1)
+        let done = DollMotion.characterScale(hovering: false, clickProgress: 1)
+        XCTAssertEqual(done.x, 1, accuracy: 1e-9)
+        XCTAssertEqual(DollMotion.hoverLiftFraction(elapsed: 0), 0)
+        XCTAssertEqual(DollMotion.hoverLiftFraction(elapsed: DollMotion.hopDuration / 2), DollMotion.hopFraction, accuracy: 1e-9)
+        XCTAssertEqual(DollMotion.hoverLiftFraction(elapsed: 2), 0)
+        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0), 0)
+        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0.075), 0.5, accuracy: 1e-9)
+        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0.15), 1, accuracy: 1e-9)
+    }
+
+    func testDevUnlimitedFitsSixStickers() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let store = try ConfigStore(directory: directory, devUnlimited: true)
+        for index in 0..<6 {
+            try store.add(StickerRecord(
+                id: "doll-\(index)",
+                bundleIdentifier: "example.app.\(index)",
+                bookmarkBase64: nil,
+                appPath: nil,
+                displayName: "App \(index)",
+                character: .vectorDoll(named: "mochi")
+            ))
+        }
+        XCTAssertEqual(store.config.stickers.count, 6)
+        XCTAssertEqual(store.config.stickers[0].character.kind, .vectorDoll)
+        try store.add(StickerRecord(id: "7", bundleIdentifier: nil, bookmarkBase64: nil, appPath: nil, displayName: "7"))
+        try store.add(StickerRecord(id: "8", bundleIdentifier: nil, bookmarkBase64: nil, appPath: nil, displayName: "8"))
+        XCTAssertThrowsError(try store.add(StickerRecord(id: "9", bundleIdentifier: nil, bookmarkBase64: nil, appPath: nil, displayName: "9"))) { error in
+            XCTAssertEqual(error as? ConfigError, .technicalLimitReached(8))
+        }
+    }
+}
+
 final class EnergyTests: XCTestCase {
     func testBatterySlowsDownAndDoesNotUse120() {
         let policy = EnergyPolicy.tickPolicy(

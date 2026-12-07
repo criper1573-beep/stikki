@@ -14,6 +14,7 @@ import StikkiCore
 final class StickerCanvas: NSView {
     var onDrop: (([URL]) -> Void)?
     private var surface: CharacterSurface?
+    private var hitRect = false
     private let fallback = NSTextField(labelWithString: "")
 
     override init(frame frameRect: NSRect) {
@@ -34,6 +35,7 @@ final class StickerCanvas: NSView {
         surface?.removeFromSuperview()
         surface = nil
         fallback.isHidden = true
+        hitRect = false
         switch source.kind {
         case .builtinRive:
             guard let url = AppResources.dotRiv(), let data = try? Data(contentsOf: url) else {
@@ -57,6 +59,20 @@ final class StickerCanvas: NSView {
                 return
             }
             install(view)
+        case .vectorDoll:
+            hitRect = true
+            let name = source.path ?? ""
+            let directory = AppResources.dollsDirectory().appendingPathComponent(name, isDirectory: true)
+            guard DollFiles.resolve(
+                directory: directory,
+                character: name,
+                mood: .idle,
+                fileExists: { FileManager.default.fileExists(atPath: $0.path) }
+            ) != nil else {
+                showFallback("Нет \(name)_idle.svg")
+                return
+            }
+            install(VectorDollView(frame: bounds, character: name, directory: directory))
         }
     }
 
@@ -73,6 +89,7 @@ final class StickerCanvas: NSView {
     }
 
     func accepts(local: NSPoint) -> Bool {
+        if hitRect { return bounds.contains(local) }
         let center = LookPoint(x: bounds.midX, y: bounds.midY)
         let radius = min(bounds.width, bounds.height) * 0.42
         let inside = HitTest.circle(
@@ -126,14 +143,14 @@ final class StickerCanvas: NSView {
     }
 }
 
-private protocol CharacterSurface: NSView {
+protocol CharacterSurface: NSView {
     func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool)
     func setAnimating(_ animating: Bool, framesPerSecond: Double)
     func isOpaque(at local: NSPoint) -> Bool
     func advance(dt: Double)
 }
 
-private extension CharacterSurface {
+extension CharacterSurface {
     func advance(dt: Double) {}
 }
 
