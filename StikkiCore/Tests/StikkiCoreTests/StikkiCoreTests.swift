@@ -360,8 +360,11 @@ final class VectorDollTests: XCTestCase {
         XCTAssertEqual(DollMotion.hoverLiftFraction(elapsed: DollMotion.hopDuration / 2), DollMotion.hopFraction, accuracy: 1e-9)
         XCTAssertEqual(DollMotion.hoverLiftFraction(elapsed: 2), 0)
         XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0), 0)
-        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0.075), 0.5, accuracy: 1e-9)
-        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0.15), 1, accuracy: 1e-9)
+        XCTAssertEqual(DollMotion.fadeDuration, 0.25, accuracy: 1e-9)
+        XCTAssertGreaterThanOrEqual(DollMotion.fadeDuration, 0.2)
+        XCTAssertLessThanOrEqual(DollMotion.fadeDuration, 0.3)
+        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0.125), 0.5, accuracy: 1e-9)
+        XCTAssertEqual(DollMotion.incomingOpacity(elapsed: 0.25), 1, accuracy: 1e-9)
     }
 
     func testDevUnlimitedFitsSixStickers() throws {

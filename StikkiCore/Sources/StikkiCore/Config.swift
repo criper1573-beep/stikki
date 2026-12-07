@@ -1,13 +1,43 @@
 import Foundation
 
+public enum LaunchTargetKind: String, Codable, Equatable {
+    case application
+    case folder
+    case file
+    case link
+}
+
+public enum StickerSize: String, Codable, CaseIterable, Equatable {
+    case s
+    case m
+    case l
+
+    public var side: Double {
+        switch self {
+        case .s: return 120
+        case .m: return 180
+        case .l: return 240
+        }
+    }
+
+    public static func nearest(_ side: Double) -> StickerSize {
+        let options: [(StickerSize, Double)] = [(.s, 120), (.m, 180), (.l, 240)]
+        return options.min { abs($0.1 - side) < abs($1.1 - side) }?.0 ?? .m
+    }
+}
+
 public enum StickerLimits {
     /// Product cap of the free build.
     public static let maxFreeStickers = 3
-    /// Technical cap of this prototype, including a future paid build.
+    /// Technical cap of `devUnlimited`. Pro does not use this ceiling.
     public static let maxStickers = 8
+    /// Safety rail so a bug cannot create millions of windows. Not a product limit.
+    public static let proCeiling = 10_000
 
     public static func maximum(isPro: Bool, devUnlimited: Bool = false) -> Int {
-        (isPro || devUnlimited) ? maxStickers : maxFreeStickers
+        if isPro { return proCeiling }
+        if devUnlimited { return maxStickers }
+        return maxFreeStickers
     }
 
     public static func canAdd(current: Int, isPro: Bool, devUnlimited: Bool = false) -> Bool {
@@ -20,7 +50,7 @@ public struct CharacterSource: Codable, Equatable {
         case builtinRive
         case riveFile
         case gif
-        /// Folder name under Application Support/Stikki/Characters, not an absolute path.
+        /// Folder name under a pack or Application Support/Stikki/Characters.
         case vectorDoll
     }
 
@@ -29,18 +59,43 @@ public struct CharacterSource: Codable, Equatable {
     public var path: String?
     public var hoverPath: String?
     public var clickPath: String?
+    /// Pack id when `kind` is `vectorDoll` and the folder lives in a pack. Nil for the legacy Characters folder.
+    public var packID: String?
 
-    public init(kind: Kind, path: String? = nil, hoverPath: String? = nil, clickPath: String? = nil) {
+    public init(kind: Kind, path: String? = nil, hoverPath: String? = nil, clickPath: String? = nil, packID: String? = nil) {
         self.kind = kind
         self.path = path
         self.hoverPath = hoverPath
         self.clickPath = clickPath
+        self.packID = packID
     }
 
     public static let builtin = CharacterSource(kind: .builtinRive)
 
-    public static func vectorDoll(named name: String) -> CharacterSource {
-        CharacterSource(kind: .vectorDoll, path: name)
+    public static func vectorDoll(named name: String, pack: String? = nil) -> CharacterSource {
+        CharacterSource(kind: .vectorDoll, path: name, packID: pack)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case kind, path, hoverPath, clickPath, packID
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        kind = try container.decode(Kind.self, forKey: .kind)
+        path = try container.decodeIfPresent(String.self, forKey: .path)
+        hoverPath = try container.decodeIfPresent(String.self, forKey: .hoverPath)
+        clickPath = try container.decodeIfPresent(String.self, forKey: .clickPath)
+        packID = try container.decodeIfPresent(String.self, forKey: .packID)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(kind, forKey: .kind)
+        try container.encodeIfPresent(path, forKey: .path)
+        try container.encodeIfPresent(hoverPath, forKey: .hoverPath)
+        try container.encodeIfPresent(clickPath, forKey: .clickPath)
+        try container.encodeIfPresent(packID, forKey: .packID)
     }
 }
 
@@ -56,6 +111,13 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
     public var stayOnTop: Bool
     public var hiddenUntil: Date?
     public var lastOpenedAt: Date?
+    public var targetKind: LaunchTargetKind
+    public var linkURL: String?
+    public var pinned: Bool
+    /// Nil means “pick from the category”. `none` skips the flight.
+    public var openingAnimation: String?
+    public var lastWindowX: Double?
+    public var lastWindowY: Double?
 
     public init(
         id: String,
@@ -68,7 +130,13 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         side: Double = 180,
         stayOnTop: Bool = false,
         hiddenUntil: Date? = nil,
-        lastOpenedAt: Date? = nil
+        lastOpenedAt: Date? = nil,
+        targetKind: LaunchTargetKind = .application,
+        linkURL: String? = nil,
+        pinned: Bool = false,
+        openingAnimation: String? = nil,
+        lastWindowX: Double? = nil,
+        lastWindowY: Double? = nil
     ) {
         self.id = id
         self.bundleIdentifier = bundleIdentifier
@@ -81,11 +149,64 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         self.stayOnTop = stayOnTop
         self.hiddenUntil = hiddenUntil
         self.lastOpenedAt = lastOpenedAt
+        self.targetKind = targetKind
+        self.linkURL = linkURL
+        self.pinned = pinned
+        self.openingAnimation = openingAnimation
+        self.lastWindowX = lastWindowX
+        self.lastWindowY = lastWindowY
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, bundleIdentifier, bookmarkBase64, appPath, displayName, character, placement, side, stayOnTop
+        case hiddenUntil, lastOpenedAt, targetKind, linkURL, pinned, openingAnimation, lastWindowX, lastWindowY
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        bundleIdentifier = try container.decodeIfPresent(String.self, forKey: .bundleIdentifier)
+        bookmarkBase64 = try container.decodeIfPresent(String.self, forKey: .bookmarkBase64)
+        appPath = try container.decodeIfPresent(String.self, forKey: .appPath)
+        displayName = try container.decodeIfPresent(String.self, forKey: .displayName) ?? ""
+        character = try container.decodeIfPresent(CharacterSource.self, forKey: .character) ?? .builtin
+        placement = try container.decodeIfPresent(SavedPlacement.self, forKey: .placement)
+        side = try container.decodeIfPresent(Double.self, forKey: .side) ?? 180
+        stayOnTop = try container.decodeIfPresent(Bool.self, forKey: .stayOnTop) ?? false
+        hiddenUntil = try container.decodeIfPresent(Date.self, forKey: .hiddenUntil)
+        lastOpenedAt = try container.decodeIfPresent(Date.self, forKey: .lastOpenedAt)
+        targetKind = try container.decodeIfPresent(LaunchTargetKind.self, forKey: .targetKind) ?? .application
+        linkURL = try container.decodeIfPresent(String.self, forKey: .linkURL)
+        pinned = try container.decodeIfPresent(Bool.self, forKey: .pinned) ?? false
+        openingAnimation = try container.decodeIfPresent(String.self, forKey: .openingAnimation)
+        lastWindowX = try container.decodeIfPresent(Double.self, forKey: .lastWindowX)
+        lastWindowY = try container.decodeIfPresent(Double.self, forKey: .lastWindowY)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(bundleIdentifier, forKey: .bundleIdentifier)
+        try container.encodeIfPresent(bookmarkBase64, forKey: .bookmarkBase64)
+        try container.encodeIfPresent(appPath, forKey: .appPath)
+        try container.encode(displayName, forKey: .displayName)
+        try container.encode(character, forKey: .character)
+        try container.encodeIfPresent(placement, forKey: .placement)
+        try container.encode(side, forKey: .side)
+        try container.encode(stayOnTop, forKey: .stayOnTop)
+        try container.encodeIfPresent(hiddenUntil, forKey: .hiddenUntil)
+        try container.encodeIfPresent(lastOpenedAt, forKey: .lastOpenedAt)
+        try container.encode(targetKind, forKey: .targetKind)
+        try container.encodeIfPresent(linkURL, forKey: .linkURL)
+        try container.encode(pinned, forKey: .pinned)
+        try container.encodeIfPresent(openingAnimation, forKey: .openingAnimation)
+        try container.encodeIfPresent(lastWindowX, forKey: .lastWindowX)
+        try container.encodeIfPresent(lastWindowY, forKey: .lastWindowY)
     }
 }
 
 public struct StikkiConfig: Codable, Equatable {
-    public static let currentVersion = 1
+    public static let currentVersion = 2
 
     public var version: Int
     public var launchAtLogin: Bool
@@ -96,17 +217,39 @@ public struct StikkiConfig: Codable, Equatable {
     public var neglectedAfterSeconds: Double
     public var happyAfterLaunchSeconds: Double
     public var stickers: [StickerRecord]
+    public var openingAnimationsEnabled: Bool
+    public var characterChatEnabled: Bool
+    public var hotkeyKeyCode: Int
+    public var hotkeyModifiers: Int
+    public var pauseOnLowPower: Bool
+    public var pauseOnCall: Bool
+    public var badgesEnabled: Bool
+    public var didCompleteOnboarding: Bool
+    public var animationsPaused: Bool
+    public var defaultSide: Double
+    public var defaultStayOnTop: Bool
 
     public init(
         version: Int = StikkiConfig.currentVersion,
         launchAtLogin: Bool = false,
         pauseOnBattery: Bool = false,
-        pauseInFullScreen: Bool = false,
+        pauseInFullScreen: Bool = true,
         boredAfterSeconds: Double = 120,
         sleepyAfterSeconds: Double = 600,
         neglectedAfterSeconds: Double = 7_200,
         happyAfterLaunchSeconds: Double = 8,
-        stickers: [StickerRecord] = []
+        stickers: [StickerRecord] = [],
+        openingAnimationsEnabled: Bool = true,
+        characterChatEnabled: Bool = true,
+        hotkeyKeyCode: Int = 1,
+        hotkeyModifiers: Int = 2304,
+        pauseOnLowPower: Bool = true,
+        pauseOnCall: Bool = true,
+        badgesEnabled: Bool = false,
+        didCompleteOnboarding: Bool = false,
+        animationsPaused: Bool = false,
+        defaultSide: Double = 180,
+        defaultStayOnTop: Bool = false
     ) {
         self.version = version
         self.launchAtLogin = launchAtLogin
@@ -117,6 +260,73 @@ public struct StikkiConfig: Codable, Equatable {
         self.neglectedAfterSeconds = neglectedAfterSeconds
         self.happyAfterLaunchSeconds = happyAfterLaunchSeconds
         self.stickers = stickers
+        self.openingAnimationsEnabled = openingAnimationsEnabled
+        self.characterChatEnabled = characterChatEnabled
+        self.hotkeyKeyCode = hotkeyKeyCode
+        self.hotkeyModifiers = hotkeyModifiers
+        self.pauseOnLowPower = pauseOnLowPower
+        self.pauseOnCall = pauseOnCall
+        self.badgesEnabled = badgesEnabled
+        self.didCompleteOnboarding = didCompleteOnboarding
+        self.animationsPaused = animationsPaused
+        self.defaultSide = defaultSide
+        self.defaultStayOnTop = defaultStayOnTop
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case version, launchAtLogin, pauseOnBattery, pauseInFullScreen
+        case boredAfterSeconds, sleepyAfterSeconds, neglectedAfterSeconds, happyAfterLaunchSeconds, stickers
+        case openingAnimationsEnabled, characterChatEnabled, hotkeyKeyCode, hotkeyModifiers
+        case pauseOnLowPower, pauseOnCall, badgesEnabled, didCompleteOnboarding, animationsPaused, defaultSide, defaultStayOnTop
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let fresh = StikkiConfig()
+        version = try container.decodeIfPresent(Int.self, forKey: .version) ?? fresh.version
+        launchAtLogin = try container.decodeIfPresent(Bool.self, forKey: .launchAtLogin) ?? fresh.launchAtLogin
+        pauseOnBattery = try container.decodeIfPresent(Bool.self, forKey: .pauseOnBattery) ?? fresh.pauseOnBattery
+        pauseInFullScreen = try container.decodeIfPresent(Bool.self, forKey: .pauseInFullScreen) ?? false
+        boredAfterSeconds = try container.decodeIfPresent(Double.self, forKey: .boredAfterSeconds) ?? fresh.boredAfterSeconds
+        sleepyAfterSeconds = try container.decodeIfPresent(Double.self, forKey: .sleepyAfterSeconds) ?? fresh.sleepyAfterSeconds
+        neglectedAfterSeconds = try container.decodeIfPresent(Double.self, forKey: .neglectedAfterSeconds) ?? fresh.neglectedAfterSeconds
+        happyAfterLaunchSeconds = try container.decodeIfPresent(Double.self, forKey: .happyAfterLaunchSeconds) ?? fresh.happyAfterLaunchSeconds
+        stickers = try container.decodeIfPresent([StickerRecord].self, forKey: .stickers) ?? []
+        openingAnimationsEnabled = try container.decodeIfPresent(Bool.self, forKey: .openingAnimationsEnabled) ?? fresh.openingAnimationsEnabled
+        characterChatEnabled = try container.decodeIfPresent(Bool.self, forKey: .characterChatEnabled) ?? fresh.characterChatEnabled
+        hotkeyKeyCode = try container.decodeIfPresent(Int.self, forKey: .hotkeyKeyCode) ?? fresh.hotkeyKeyCode
+        hotkeyModifiers = try container.decodeIfPresent(Int.self, forKey: .hotkeyModifiers) ?? fresh.hotkeyModifiers
+        pauseOnLowPower = try container.decodeIfPresent(Bool.self, forKey: .pauseOnLowPower) ?? fresh.pauseOnLowPower
+        pauseOnCall = try container.decodeIfPresent(Bool.self, forKey: .pauseOnCall) ?? fresh.pauseOnCall
+        badgesEnabled = try container.decodeIfPresent(Bool.self, forKey: .badgesEnabled) ?? fresh.badgesEnabled
+        didCompleteOnboarding = try container.decodeIfPresent(Bool.self, forKey: .didCompleteOnboarding) ?? !stickers.isEmpty
+        animationsPaused = try container.decodeIfPresent(Bool.self, forKey: .animationsPaused) ?? fresh.animationsPaused
+        defaultSide = try container.decodeIfPresent(Double.self, forKey: .defaultSide) ?? fresh.defaultSide
+        defaultStayOnTop = try container.decodeIfPresent(Bool.self, forKey: .defaultStayOnTop) ?? fresh.defaultStayOnTop
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(version, forKey: .version)
+        try container.encode(launchAtLogin, forKey: .launchAtLogin)
+        try container.encode(pauseOnBattery, forKey: .pauseOnBattery)
+        try container.encode(pauseInFullScreen, forKey: .pauseInFullScreen)
+        try container.encode(boredAfterSeconds, forKey: .boredAfterSeconds)
+        try container.encode(sleepyAfterSeconds, forKey: .sleepyAfterSeconds)
+        try container.encode(neglectedAfterSeconds, forKey: .neglectedAfterSeconds)
+        try container.encode(happyAfterLaunchSeconds, forKey: .happyAfterLaunchSeconds)
+        try container.encode(stickers, forKey: .stickers)
+        try container.encode(openingAnimationsEnabled, forKey: .openingAnimationsEnabled)
+        try container.encode(characterChatEnabled, forKey: .characterChatEnabled)
+        try container.encode(hotkeyKeyCode, forKey: .hotkeyKeyCode)
+        try container.encode(hotkeyModifiers, forKey: .hotkeyModifiers)
+        try container.encode(pauseOnLowPower, forKey: .pauseOnLowPower)
+        try container.encode(pauseOnCall, forKey: .pauseOnCall)
+        try container.encode(badgesEnabled, forKey: .badgesEnabled)
+        try container.encode(didCompleteOnboarding, forKey: .didCompleteOnboarding)
+        try container.encode(animationsPaused, forKey: .animationsPaused)
+        try container.encode(defaultSide, forKey: .defaultSide)
+        try container.encode(defaultStayOnTop, forKey: .defaultStayOnTop)
     }
 }
 
@@ -155,11 +365,12 @@ public final class ConfigStore {
     }
 
     public func add(_ sticker: StickerRecord) throws {
-        if config.stickers.count >= StickerLimits.maxStickers {
-            throw ConfigError.technicalLimitReached(StickerLimits.maxStickers)
-        }
-        if !StickerLimits.canAdd(current: config.stickers.count, isPro: isPro, devUnlimited: devUnlimited) {
-            throw ConfigError.freeLimitReached(StickerLimits.maxFreeStickers)
+        let cap = StickerLimits.maximum(isPro: isPro, devUnlimited: devUnlimited)
+        if config.stickers.count >= cap {
+            if !isPro && !devUnlimited {
+                throw ConfigError.freeLimitReached(StickerLimits.maxFreeStickers)
+            }
+            throw ConfigError.technicalLimitReached(cap)
         }
         config.stickers.append(sticker)
         try write()
@@ -192,5 +403,46 @@ public final class ConfigStore {
         encoder.dateEncodingStrategy = .iso8601
         let data = try encoder.encode(config)
         try data.write(to: fileURL, options: .atomic)
+    }
+}
+
+public struct LayoutDocument: Codable, Equatable {
+    public var version: Int
+    public var stickers: [StickerRecord]
+
+    public init(version: Int = StikkiConfig.currentVersion, stickers: [StickerRecord]) {
+        self.version = version
+        self.stickers = stickers
+    }
+}
+
+public enum LayoutTransfer {
+    public static func exportData(_ config: StikkiConfig) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        return try encoder.encode(LayoutDocument(stickers: config.stickers))
+    }
+
+    public static func decodedStickers(_ data: Data) throws -> [StickerRecord] {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode(LayoutDocument.self, from: data).stickers
+    }
+
+    /// Replaces the layout. A free account cannot import more stickers than the free cap.
+    public static func `import`(_ data: Data, into store: ConfigStore) throws -> Int {
+        let stickers = try decodedStickers(data)
+        let cap = StickerLimits.maximum(isPro: store.isPro, devUnlimited: store.devUnlimited)
+        if stickers.count > cap {
+            if !store.isPro && !store.devUnlimited {
+                throw ConfigError.freeLimitReached(StickerLimits.maxFreeStickers)
+            }
+            throw ConfigError.technicalLimitReached(cap)
+        }
+        var config = store.config
+        config.stickers = stickers
+        try store.replaceConfig(config)
+        return stickers.count
     }
 }

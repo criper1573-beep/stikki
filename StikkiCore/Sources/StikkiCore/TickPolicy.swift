@@ -13,9 +13,13 @@ public struct TickPolicy: Equatable {
 public enum EnergyPolicy {
     public static let pluggedInFramesPerSecond: Double = 60
     public static let batteryFramesPerSecond: Double = 20
+    /// The desktop clock. One shared timer, not 120 Hz, and not a timer per sticker.
+    public static let animationFramesPerSecond: Double = 30
 
     /// Sleep, lock, an opted-in full-screen pause, an opted-in battery pause, or no visible sticker stops the tick.
     /// Otherwise the battery path runs slower than the plugged-in path. The tick is never pinned to 120 Hz.
+    /// Low Power Mode and an active call are extra pauses; both default off so older call sites keep their result.
+    /// The app asks for `animationFramesPerSecond` whenever this policy is running.
     public static func tickPolicy(
         onBattery: Bool,
         pauseOnBattery: Bool,
@@ -23,9 +27,20 @@ public enum EnergyPolicy {
         screenLocked: Bool,
         likelyFullScreen: Bool,
         pauseInFullScreen: Bool,
-        anyStickerVisible: Bool
+        anyStickerVisible: Bool,
+        lowPowerMode: Bool = false,
+        pauseOnLowPower: Bool = false,
+        callActive: Bool = false,
+        pauseOnCall: Bool = false,
+        userPaused: Bool = false
     ) -> TickPolicy {
-        if sleeping || screenLocked || !anyStickerVisible {
+        if userPaused || sleeping || screenLocked || !anyStickerVisible {
+            return TickPolicy(paused: true, framesPerSecond: 0)
+        }
+        if pauseOnCall && callActive {
+            return TickPolicy(paused: true, framesPerSecond: 0)
+        }
+        if pauseOnLowPower && lowPowerMode {
             return TickPolicy(paused: true, framesPerSecond: 0)
         }
         if pauseInFullScreen && likelyFullScreen {

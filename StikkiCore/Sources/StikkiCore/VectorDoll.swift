@@ -103,6 +103,12 @@ public enum PupilMath {
             y: LookMath.clamp(look.y) * limitY
         )
     }
+
+    /// `data-max-travel` on `pupilL` / `pupilR`, in the same units as the attribute (SVG user space or scaled pixels).
+    public static func shift(look: LookVector, maxTravel: Double) -> PupilShift {
+        let limit = maxTravel.isFinite ? max(0, maxTravel) : 0
+        return PupilShift(x: LookMath.clamp(look.x) * limit, y: LookMath.clamp(look.y) * limit)
+    }
 }
 
 public struct BlinkClock: Equatable {
@@ -143,7 +149,8 @@ public struct BlinkClock: Equatable {
 public enum DollMotion {
     public static let breathMin: Double = 1
     public static let breathMax: Double = 1.02
-    public static let fadeDuration: Double = 0.15
+    /// Crossfade between mood SVGs. The look vector is applied to both layers, so the pupils do not reset.
+    public static let fadeDuration: Double = 0.25
     public static let hoverScale: Double = 1.045
     public static let squashX: Double = 1.12
     public static let squashY: Double = 0.88
