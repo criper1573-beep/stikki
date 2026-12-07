@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>study — alert</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.921 0.988) translate(-256 -405)">
+    <g id="parts">
+      <path id="folderBack" d="M112 128 H214 Q228 128 236 140 L250 158 H400 Q418 158 418 176 V392 Q418 408 402 408 H110 Q94 408 94 392 V146 Q94 128 112 128 Z" fill="#F6B272" stroke="#3E2F2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="folderInner" d="M104 176 H408 V226 H104 Z" fill="#D48C4A"/>
+      <path id="folderSheet" d="M140 168 H372 Q380 168 380 176 V222 H132 V176 Q132 168 140 168 Z" fill="#FFFEFB" stroke="#3E2F2B" stroke-width="6.1" stroke-linejoin="round"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M94 214 H170 Q190 214 202 222 Q214 230 234 230 H418 V392 Q418 408 402 408 H110 Q94 408 94 392 Z" fill="#FFD0A0"/>
+      <path id="bodyShade" d="M97 376 H415 V392 Q415 405 402 405 H110 Q97 405 97 392 Z" fill="#F8C08A"/>
+      <path id="bodyShine" d="M112 250 C112 238 116 230 124 226" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".6"/>
+      <path id="bodyOutline" d="M94 214 H170 Q190 214 202 222 Q214 230 234 230 H418 V392 Q418 408 402 408 H110 Q94 408 94 392 Z" fill="none" stroke="#3E2F2B" stroke-width="11" stroke-linejoin="round"/>
+      <g id="detail"><circle id="badgeBg" cx="374" cy="146" r="42" fill="#FFFEFB" stroke="#3E2F2B" stroke-width="9.3"/><g id="badgeIcon"><path d="M 356 150 V 164 Q 374 176 392 164 V 150" fill="#7C88B8" stroke="#3E2F2B" stroke-width="5" stroke-linejoin="round"/><path d="M 340 142 L 374 127 L 408 142 L 374 157 Z" fill="#4E5A8A" stroke="#3E2F2B" stroke-width="6" stroke-linejoin="round"/><path d="M 374 142 L 398 149 V 166" fill="none" stroke="#3E2F2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="398" cy="170" r="5" fill="#FFD34D" stroke="#3E2F2B" stroke-width="3"/></g></g>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="156" cy="344" rx="21" ry="12" fill="#FF8FA3" opacity="0.35"/>
+      <ellipse id="cheekR" cx="356" cy="344" rx="21" ry="12" fill="#FF8FA3" opacity="0.35"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="196" cy="300" r="35.3" fill="#FFFFFF" stroke="#3E2F2B" stroke-width="7"/>
+      <circle id="eyeR" cx="316" cy="300" r="35.3" fill="#FFFFFF" stroke="#3E2F2B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="196 300" data-max-travel="15.4"><circle id="pupilLDot" cx="196" cy="300" r="14.4" fill="#2E2220"/><circle id="pupilLGlint" cx="191.4" cy="294.8" r="4.9" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="316 300" data-max-travel="15.4"><circle id="pupilRDot" cx="316" cy="300" r="14.4" fill="#2E2220"/><circle id="pupilRGlint" cx="311.4" cy="294.8" r="4.9" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M180.6 268.2 A35.3 35.3 0 0 1 211.4 268.2 Z" fill="#FFD0A0" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M180.6 331.8 A35.3 35.3 0 0 1 211.4 331.8 Z" fill="#FFD0A0" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M300.6 268.2 A35.3 35.3 0 0 1 331.4 268.2 Z" fill="#FFD0A0" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M300.6 331.8 A35.3 35.3 0 0 1 331.4 331.8 Z" fill="#FFD0A0" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="256" cy="352.1" rx="10.2" ry="14.3" fill="#7A2E3E" stroke="#3E2F2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(8 -6)">
+    <rect x="394" y="96" width="20" height="50" rx="10" fill="#FF5A4E" stroke="#3E2F2B" stroke-width="5"/><circle cx="404" cy="168" r="11" fill="#FF5A4E" stroke="#3E2F2B" stroke-width="5"/><path d="M372 96 L360 80 M438 124 L452 116 M364 128 L346 126" fill="none" stroke="#3E2F2B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>
