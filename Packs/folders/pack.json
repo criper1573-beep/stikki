@@ -1,0 +1,242 @@
+{
+  "id": "folders",
+  "name": "Живые папки",
+  "version": 1,
+  "author": "Stikki",
+  "free": true,
+  "tags": [
+    "папки"
+  ],
+  "characters": [
+    "docs",
+    "downloads",
+    "photos",
+    "music",
+    "video",
+    "projects",
+    "archive",
+    "work",
+    "study",
+    "money",
+    "personal",
+    "trash"
+  ],
+  "characterInfo": [
+    {
+      "id": "docs",
+      "name": "Документы",
+      "idea": "Голубая папка, из неё выглядывает лист с текстом (значок в правом верхнем углу).",
+      "colors": [
+        "#A9D4FA",
+        "#7FB8EE"
+      ],
+      "files": {
+        "idle": "docs/docs_idle.svg",
+        "happy": "docs/docs_happy.svg",
+        "bored": "docs/docs_bored.svg",
+        "sleepy": "docs/docs_sleepy.svg",
+        "alert": "docs/docs_alert.svg"
+      },
+      "preview": "docs/docs.svg",
+      "emotionsSheet": "docs/docs_emotions.png"
+    },
+    {
+      "id": "downloads",
+      "name": "Загрузки",
+      "idea": "Мятная папка со стрелкой вниз на значке.",
+      "colors": [
+        "#8FE0CF",
+        "#63C9B4"
+      ],
+      "files": {
+        "idle": "downloads/downloads_idle.svg",
+        "happy": "downloads/downloads_happy.svg",
+        "bored": "downloads/downloads_bored.svg",
+        "sleepy": "downloads/downloads_sleepy.svg",
+        "alert": "downloads/downloads_alert.svg"
+      },
+      "preview": "downloads/downloads.svg",
+      "emotionsSheet": "downloads/downloads_emotions.png"
+    },
+    {
+      "id": "photos",
+      "name": "Фото",
+      "idea": "Персиковая папка с наклонённым снимком: горы и солнце.",
+      "colors": [
+        "#FFC3A8",
+        "#F7A184"
+      ],
+      "files": {
+        "idle": "photos/photos_idle.svg",
+        "happy": "photos/photos_happy.svg",
+        "bored": "photos/photos_bored.svg",
+        "sleepy": "photos/photos_sleepy.svg",
+        "alert": "photos/photos_alert.svg"
+      },
+      "preview": "photos/photos.svg",
+      "emotionsSheet": "photos/photos_emotions.png"
+    },
+    {
+      "id": "music",
+      "name": "Музыка",
+      "idea": "Сиреневая папка с двумя нотами.",
+      "colors": [
+        "#CDB8FA",
+        "#AD90EE"
+      ],
+      "files": {
+        "idle": "music/music_idle.svg",
+        "happy": "music/music_happy.svg",
+        "bored": "music/music_bored.svg",
+        "sleepy": "music/music_sleepy.svg",
+        "alert": "music/music_alert.svg"
+      },
+      "preview": "music/music.svg",
+      "emotionsSheet": "music/music_emotions.png"
+    },
+    {
+      "id": "video",
+      "name": "Видео",
+      "idea": "Жёлтая папка с хлопушкой и кнопкой воспроизведения.",
+      "colors": [
+        "#FFE08A",
+        "#F6C85A"
+      ],
+      "files": {
+        "idle": "video/video_idle.svg",
+        "happy": "video/video_happy.svg",
+        "bored": "video/video_bored.svg",
+        "sleepy": "video/video_sleepy.svg",
+        "alert": "video/video_alert.svg"
+      },
+      "preview": "video/video.svg",
+      "emotionsSheet": "video/video_emotions.png"
+    },
+    {
+      "id": "projects",
+      "name": "Проекты",
+      "idea": "Зелёная папка с канбан-доской из трёх колонок.",
+      "colors": [
+        "#BFE39A",
+        "#98CC6E"
+      ],
+      "files": {
+        "idle": "projects/projects_idle.svg",
+        "happy": "projects/projects_happy.svg",
+        "bored": "projects/projects_bored.svg",
+        "sleepy": "projects/projects_sleepy.svg",
+        "alert": "projects/projects_alert.svg"
+      },
+      "preview": "projects/projects.svg",
+      "emotionsSheet": "projects/projects_emotions.png"
+    },
+    {
+      "id": "archive",
+      "name": "Архив",
+      "idea": "Песочная папка с архивной коробкой и крышкой.",
+      "colors": [
+        "#E9CFAB",
+        "#D6B283"
+      ],
+      "files": {
+        "idle": "archive/archive_idle.svg",
+        "happy": "archive/archive_happy.svg",
+        "bored": "archive/archive_bored.svg",
+        "sleepy": "archive/archive_sleepy.svg",
+        "alert": "archive/archive_alert.svg"
+      },
+      "preview": "archive/archive.svg",
+      "emotionsSheet": "archive/archive_emotions.png"
+    },
+    {
+      "id": "work",
+      "name": "Работа",
+      "idea": "Серо-голубая папка с портфелем.",
+      "colors": [
+        "#B9C6DE",
+        "#93A4C6"
+      ],
+      "files": {
+        "idle": "work/work_idle.svg",
+        "happy": "work/work_happy.svg",
+        "bored": "work/work_bored.svg",
+        "sleepy": "work/work_sleepy.svg",
+        "alert": "work/work_alert.svg"
+      },
+      "preview": "work/work.svg",
+      "emotionsSheet": "work/work_emotions.png"
+    },
+    {
+      "id": "study",
+      "name": "Учёба",
+      "idea": "Оранжевая папка с шапочкой выпускника.",
+      "colors": [
+        "#FFD0A0",
+        "#F6B272"
+      ],
+      "files": {
+        "idle": "study/study_idle.svg",
+        "happy": "study/study_happy.svg",
+        "bored": "study/study_bored.svg",
+        "sleepy": "study/study_sleepy.svg",
+        "alert": "study/study_alert.svg"
+      },
+      "preview": "study/study.svg",
+      "emotionsSheet": "study/study_emotions.png"
+    },
+    {
+      "id": "money",
+      "name": "Деньги",
+      "idea": "Салатовая папка с монетой и знаком рубля.",
+      "colors": [
+        "#D9E7A0",
+        "#BDD07A"
+      ],
+      "files": {
+        "idle": "money/money_idle.svg",
+        "happy": "money/money_happy.svg",
+        "bored": "money/money_bored.svg",
+        "sleepy": "money/money_sleepy.svg",
+        "alert": "money/money_alert.svg"
+      },
+      "preview": "money/money.svg",
+      "emotionsSheet": "money/money_emotions.png"
+    },
+    {
+      "id": "personal",
+      "name": "Личное",
+      "idea": "Розовая папка с сердечком.",
+      "colors": [
+        "#FFC2D4",
+        "#F79BB4"
+      ],
+      "files": {
+        "idle": "personal/personal_idle.svg",
+        "happy": "personal/personal_happy.svg",
+        "bored": "personal/personal_bored.svg",
+        "sleepy": "personal/personal_sleepy.svg",
+        "alert": "personal/personal_alert.svg"
+      },
+      "preview": "personal/personal.svg",
+      "emotionsSheet": "personal/personal_emotions.png"
+    },
+    {
+      "id": "trash",
+      "name": "Корзина",
+      "idea": "Серая папка с мусорным баком.",
+      "colors": [
+        "#D3D8DF",
+        "#B2BAC6"
+      ],
+      "files": {
+        "idle": "trash/trash_idle.svg",
+        "happy": "trash/trash_happy.svg",
+        "bored": "trash/trash_bored.svg",
+        "sleepy": "trash/trash_sleepy.svg",
+        "alert": "trash/trash_alert.svg"
+      },
+      "preview": "trash/trash.svg",
+      "emotionsSheet": "trash/trash_emotions.png"
+    }
+  ]
+}
