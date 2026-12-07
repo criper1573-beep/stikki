@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Kiko — sleepy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="123.9" ry="15.8" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(232 405) rotate(4) scale(0.978 0.902) translate(-256 -405)">
+    <g id="parts">
+      <path id="tailOutline" d="M368 374 C430 382 438 316 414 290" fill="none" stroke="#3B2415" stroke-width="54" stroke-linecap="round"/>
+      <path id="tail" d="M368 374 C430 382 438 316 414 290" fill="none" stroke="#FFAE5C" stroke-width="34" stroke-linecap="round"/>
+      <path id="earL" d="M150 206 L146 112 L238 150 Z" fill="#FFAE5C" stroke="#3B2415" stroke-width="20" stroke-linejoin="round"/>
+      <path id="earInnerL" d="M164 178 L162 136 L204 154 Z" fill="#FF9FA8" stroke="#FF9FA8" stroke-width="6" stroke-linejoin="round"/>
+      <path id="earR" d="M362 206 L366 112 L274 150 Z" fill="#FFAE5C" stroke="#3B2415" stroke-width="20" stroke-linejoin="round"/>
+      <path id="earInnerR" d="M348 178 L350 136 L308 154 Z" fill="#FF9FA8" stroke="#FF9FA8" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse id="footL" cx="196" cy="404" rx="30" ry="13" fill="#FFAE5C" stroke="#3B2415" stroke-width="16"/>
+      <ellipse id="footR" cx="316" cy="404" rx="30" ry="13" fill="#FFAE5C" stroke="#3B2415" stroke-width="16"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 134 C332 134 374 192 382 262 C390 336 378 405 256 405 C134 405 122 336 130 262 C138 192 180 134 256 134 Z" fill="#FFAE5C"/>
+      <ellipse id="muzzle" cx="256" cy="316" rx="62" ry="42" fill="#FFE3C0"/>
+      <path id="stripeC" d="M256 150 L256 178" fill="none" stroke="#E8832A" stroke-width="13" stroke-linecap="round"/>
+      <path id="stripeL" d="M214 156 L222 178" fill="none" stroke="#E8832A" stroke-width="13" stroke-linecap="round"/>
+      <path id="stripeR" d="M298 156 L290 178" fill="none" stroke="#E8832A" stroke-width="13" stroke-linecap="round"/>
+      <path id="bodyOutline" d="M256 134 C332 134 374 192 382 262 C390 336 378 405 256 405 C134 405 122 336 130 262 C138 192 180 134 256 134 Z" fill="none" stroke="#3B2415" stroke-width="20" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="160" cy="292" rx="20" ry="12" fill="#FF9FA8" opacity="0.5"/>
+      <ellipse id="cheekR" cx="352" cy="292" rx="20" ry="12" fill="#FF9FA8" opacity="0.5"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="205" cy="254" r="30" fill="#FFFFFF" stroke="#3B2415" stroke-width="10"/>
+      <circle id="eyeR" cx="307" cy="254" r="30" fill="#FFFFFF" stroke="#3B2415" stroke-width="10"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="205 254" data-max-travel="3"><circle id="pupilLDot" cx="205" cy="252.2" r="20" fill="#2B1A10"/><circle id="pupilLGlint" cx="198.6" cy="245" r="6.8" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="307 254" data-max-travel="3"><circle id="pupilRDot" cx="307" cy="252.2" r="20" fill="#2B1A10"/><circle id="pupilRGlint" cx="300.6" cy="245" r="6.8" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <circle id="lidLTop" cx="205" cy="254" r="36" fill="#FFAE5C"/><path id="lidLTopLine" d="M181.6 252.5 Q205 272.6 228.4 252.5" fill="none" stroke="#3B2415" stroke-width="11" stroke-linecap="round"/>
+      <path id="lidLBottom" d="M191.9 281 A30 30 0 0 1 218.1 281 Z" fill="#FFAE5C" stroke="#3B2415" stroke-width="10" stroke-linejoin="round" opacity="0"/>
+      <circle id="lidRTop" cx="307" cy="254" r="36" fill="#FFAE5C"/><path id="lidRTopLine" d="M283.6 252.5 Q307 272.6 330.4 252.5" fill="none" stroke="#3B2415" stroke-width="11" stroke-linecap="round"/>
+      <path id="lidRBottom" d="M293.9 281 A30 30 0 0 1 320.1 281 Z" fill="#FFAE5C" stroke="#3B2415" stroke-width="10" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="nose" d="M247 303.3 L265 303.3 L256 312.3 Z" fill="#FF8FA3" stroke="#3B2415" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="mouthShape" cx="256" cy="325.4" rx="6.8" ry="8.8" fill="#7A2E2E" stroke="#3B2415" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M384 138 h28 l-28 28 h28" fill="none" stroke="#3B2415" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M414 100 h18 l-18 18 h18" fill="none" stroke="#3B2415" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

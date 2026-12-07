@@ -1,0 +1,374 @@
+<header class="pnav">
+  <a class="pnav-back" href="../">← На сайт</a>
+  <div class="pnav-brand"><i aria-hidden="true"><b></b><b></b></i>Стикки</div>
+  <nav class="pnav-tabs" role="tablist" aria-label="Экраны прототипа">
+    <button role="tab" data-go="1"><span>1</span>Первый запуск</button>
+    <button role="tab" data-go="2"><span>2</span>Новый стикер</button>
+    <button role="tab" data-go="3"><span>3</span>Меню</button>
+    <button role="tab" data-go="4"><span>4</span>Pro</button>
+    <button role="tab" data-go="5"><span>5</span>Настройки</button>
+    <button role="tab" data-go="6"><span>6</span>Анимация открытия</button>
+  </nav>
+  <span class="pnav-note">Макет · оплата не работает</span>
+</header>
+<div class="phint" id="phint" role="region" aria-label="Как пользоваться макетом">
+  <p><b>Это интерактивный макет приложения для Mac.</b> Вкладки сверху переключают экраны, всё кликается, персонажи следят за курсором.</p>
+  <button type="button" class="phint-x" id="phintX" aria-label="Закрыть подсказку">Закрыть</button>
+</div>
+
+<div class="fit" id="fit">
+<div id="stage">
+  <div class="wall" aria-hidden="true">
+    <svg viewBox="0 0 1440 852" preserveAspectRatio="xMidYMid slice">
+      <rect width="1440" height="852" fill="#1C2126"/>
+      <circle cx="1120" cy="250" r="150" fill="#2A2C2E"/>
+      <circle cx="1120" cy="250" r="96" fill="#3A3530"/>
+      <path d="M0 560 C220 470 400 510 580 560 C780 615 930 510 1130 500 C1270 494 1370 530 1440 545 L1440 852 L0 852Z" fill="#222B30"/>
+      <path d="M0 650 C180 600 360 615 520 650 C720 700 900 610 1110 625 C1260 636 1370 670 1440 680 L1440 852 L0 852Z" fill="#26343A"/>
+      <path d="M0 760 C240 720 460 745 680 765 C920 785 1160 730 1440 745 L1440 852 L0 852Z" fill="#2B3D41"/>
+    </svg>
+  </div>
+
+  <div class="mbar">
+    <span class="mb-glyph" aria-hidden="true"></span><b>Стикки</b><span>Файл</span><span>Правка</span><span>Окно</span>
+    <span class="mb-r">
+      <button class="mb-stikki" id="mbStikki" aria-label="Меню Стикки" aria-haspopup="menu"><i></i><i></i></button>
+      <span class="mb-wifi" aria-hidden="true"></span><span class="mb-ic" aria-hidden="true"><i></i></span>
+      <span id="clock">10:45</span>
+    </span>
+  </div>
+
+  <!-- 1. ОНБОРДИНГ -->
+  <section class="scr" data-s="1" aria-label="Первый запуск">
+    <p class="scr-tip">Что попробовать здесь: подвигайте мышью, пройдите шаги справа и кликните по Mochi.</p>
+    <div class="ob-ring" id="obRing" hidden></div>
+    <button class="dst ob-mochi" id="obMochi" aria-label="Mochi">
+      <span class="stk" data-char="mochi"></span>
+      <span class="dst-l" id="obLabel" hidden>Telegram</span>
+    </button>
+    <p class="ob-hint" id="obHint">Подвигайте мышью: Mochi следит за курсором</p>
+    <div class="ob-toast" id="obToast" hidden>
+      <span class="ai ai-chat" aria-hidden="true"></span>
+      <span><b>Telegram открыт</b><span>Ещё 2 ярлыка можно добавить бесплатно</span></span>
+    </div>
+
+    <div class="hud" role="dialog" aria-labelledby="obTitle">
+      <div class="hud-k"><span id="obK">Шаг 1 из 4, до 10 с</span><span>Стикки</span></div>
+      <h2 id="obTitle">Привет! Я Mochi</h2>
+      <p class="lead" id="obLead">Стикки оживляет рабочий стол: персонажи открывают программы, папки и ссылки и реагируют на вас.</p>
+      <div class="hud-body">
+        <div data-ob="1">
+          <div class="done-box">
+            <div class="row-i"><span class="dot-ok" aria-hidden="true"></span><div><b>Я уже на столе</b><p>Ничего настраивать не нужно. Подвигайте мышью, и я посмотрю на курсор.</p></div></div>
+            <div class="row-i"><span class="dot-ok" aria-hidden="true"></span><div><b>Без разрешений</b><p>Чтобы следить за курсором, доступ к клавиатуре и «Универсальный доступ» не нужны.</p></div></div>
+          </div>
+        </div>
+        <div data-ob="2" hidden>
+          <div class="goal" role="group" aria-label="Для чего вам Стикки">
+            <button aria-pressed="true"><span class="ai ai-folder" aria-hidden="true"></span><span><b>Открывать программы, папки и ссылки</b><span class="s">Кликнул по персонажу, и всё открылось</span></span></button>
+            <button aria-pressed="false"><span class="ai ai-mail" aria-hidden="true"></span><span><b>Видеть уведомления</b><span class="s">Персонаж всплывёт, когда у программы новый значок. Включается позже</span></span></button>
+            <button aria-pressed="false"><span class="ai ai-photos" aria-hidden="true"></span><span><b>Оживить рабочий стол</b><span class="s">Просто чтобы на столе кто-то жил</span></span></button>
+          </div>
+        </div>
+        <div data-ob="3" hidden>
+          <div class="apps" role="group" aria-label="Частые программы">
+            <button aria-pressed="false" data-app="Telegram"><span class="ai ai-chat" aria-hidden="true"></span>Telegram<span class="k">часто</span></button>
+            <button aria-pressed="false" data-app="Почта"><span class="ai ai-mail" aria-hidden="true"></span>Почта<span class="k">часто</span></button>
+            <button aria-pressed="false" data-app="Музыка"><span class="ai ai-music" aria-hidden="true"></span>Музыка</button>
+            <button aria-pressed="false" data-app="Заметки"><span class="ai ai-notes" aria-hidden="true"></span>Заметки</button>
+            <button aria-pressed="false" data-app="Фото"><span class="ai ai-photos" aria-hidden="true"></span>Фото</button>
+          </div>
+          <div class="drop"><span class="ai ai-link" aria-hidden="true"></span>Или перетащите на Mochi программу, папку или ссылку</div>
+        </div>
+        <div data-ob="4" hidden>
+          <div class="done-box">
+            <div class="row-i"><span class="dot-ok" aria-hidden="true"></span><div><b>Кликните по Mochi</b><p>Он подпрыгнет и откроет <span id="obApp">Telegram</span>.</p></div></div>
+            <div class="row-i"><span class="ai ai-folder" aria-hidden="true"></span><div><b>Ещё 2 ярлыка бесплатно</b><p>Добавьте программы, которые открываете каждый день.</p></div></div>
+            <div class="row-i"><span class="kbd">⌥⌘S</span><div><b>Спрятать всех <span class="tag tag-stub">клавиша-заглушка</span></b><p>Одной клавишей, например перед звонком. Сменить можно в настройках.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-foot">
+        <button class="btn-link" id="obSkip">Пропустить</button>
+        <button class="btn" id="obBack">Назад</button>
+        <button class="btn btn-pri" id="obNext">Дальше</button>
+      </div>
+      <div class="tl" id="obTl">
+        <button data-step="1" aria-current="step"><i></i>до 10 с<br>Знакомство</button>
+        <button data-step="2"><i></i>около 10 с<br>Для чего</button>
+        <button data-step="3"><i></i>до 30 с<br>Первый ярлык</button>
+        <button data-step="4"><i></i>до 60 с<br>Клик и дальше</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. НОВЫЙ СТИКЕР -->
+  <section class="scr" data-s="2" aria-label="Новый стикер">
+    <p class="scr-tip">Что попробовать здесь: выберите персонажа и что открывать, программу, папку или ссылку.</p>
+    <div class="win w-new" role="dialog" aria-labelledby="nsTitle">
+      <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="nsTitle">Новый стикер</span></div>
+      <div class="ns">
+        <div class="ns-l">
+          <p class="step-h"><b>1</b>Персонаж</p>
+          <div class="ns-prev">
+            <small>Так он будет выглядеть на столе</small>
+            <span class="stk" data-char="mochi" id="nsStk"></span>
+            <span class="dst-l" id="nsLabel">Telegram</span>
+          </div>
+          <div class="chars" role="group" aria-label="Персонаж">
+            <button aria-pressed="true" data-char="mochi"><span class="stk" data-char="mochi"></span>Mochi</button>
+            <button aria-pressed="false" data-char="boxy"><span class="stk" data-char="boxy"></span>Boxy</button>
+            <button aria-pressed="false" data-char="fuzz"><span class="stk" data-char="fuzz"></span>Fuzz<span class="tag tag-pro">Pro</span></button>
+            <button aria-pressed="false" data-char="kiko"><span class="stk" data-char="kiko"></span>Kiko<span class="tag tag-pro">Pro</span></button>
+            <button aria-pressed="false" data-char="sprout"><span class="stk" data-char="sprout"></span>Sprout<span class="tag tag-pro">Pro</span></button>
+          </div>
+          <p class="ns-note">В бесплатной версии 2 персонажа. Какие именно: <span class="tag tag-stub">заглушка</span></p>
+          <div class="ns-gif"><span class="ai ai-photos" aria-hidden="true"></span><span>Своя GIF: перетащите файл, зациклим сами</span><span class="tag tag-pro">Pro</span></div>
+        </div>
+        <div class="ns-r">
+          <div class="ns-top"><p class="step-h"><b>2</b>Что открывать</p>
+            <div class="seg" role="group" aria-label="Цель">
+              <button aria-pressed="true" data-tg="app">Программа</button>
+              <button aria-pressed="false" data-tg="folder">Папка</button>
+              <button aria-pressed="false" data-tg="link">Ссылка</button>
+            </div>
+          </div>
+          <div class="ns-pane" data-pane="app">
+            <label class="sr" for="nsSearch">Поиск программы</label>
+            <input class="fld" id="nsSearch" placeholder="Поиск программы" autocomplete="off">
+            <p class="ns-sub">Часто открываете</p>
+            <div class="apps" role="group" aria-label="Программа">
+              <button aria-pressed="true" data-name="Telegram"><span class="ai ai-chat" aria-hidden="true"></span>Telegram<span class="k">часто</span></button>
+              <button aria-pressed="false" data-name="Почта"><span class="ai ai-mail" aria-hidden="true"></span>Почта<span class="k">часто</span></button>
+              <button aria-pressed="false" data-name="Музыка"><span class="ai ai-music" aria-hidden="true"></span>Музыка</button>
+              <button aria-pressed="false" data-name="Заметки"><span class="ai ai-notes" aria-hidden="true"></span>Заметки</button>
+              <button aria-pressed="false" data-name="Календарь"><span class="ai ai-cal" aria-hidden="true"></span>Календарь</button>
+            </div>
+            <div class="drop"><span class="ai ai-folder" aria-hidden="true"></span>Или перетащите программу сюда или прямо на персонажа</div>
+          </div>
+          <div class="ns-pane" data-pane="folder" hidden>
+            <p class="ns-sub" style="margin-top:0">Папка откроется в новом окне</p>
+            <div class="path"><span class="ai ai-folder" aria-hidden="true"></span><b>Проекты</b><span>~/Документы/Проекты</span></div>
+            <div style="margin-top:10px"><button class="btn">Выбрать папку…</button></div>
+            <div class="drop"><span class="ai ai-folder" aria-hidden="true"></span>Или перетащите папку на персонажа</div>
+          </div>
+          <div class="ns-pane" data-pane="link" hidden>
+            <p class="ns-sub" style="margin-top:0">Ссылка откроется в браузере по умолчанию</p>
+            <label class="sr" for="nsUrl">Адрес ссылки</label>
+            <input class="fld" id="nsUrl" placeholder="https://" value="https://flowcabinet.ru">
+            <p class="ns-sub">Подпись под персонажем</p>
+            <label class="sr" for="nsCap">Подпись</label>
+            <input class="fld" id="nsCap" value="Сайт">
+          </div>
+        </div>
+      </div>
+      <div class="win-foot"><span class="sp">Стикеров: 2 из 3 бесплатно</span><button class="btn">Отмена</button><button class="btn btn-pri" id="nsCreate">Создать стикер</button></div>
+    </div>
+  </section>
+
+  <!-- 3. МЕНЮ -->
+  <section class="scr" data-s="3" aria-label="Меню в строке меню">
+    <p class="scr-tip">Что попробовать здесь: клик по значку Стикки в строке меню, правый клик по стикеру, «Спрятать всех».</p>
+    <button class="dst m-st1" style="--s:118px" data-ctx="mochi"><span class="stk" data-char="mochi"></span><span class="dst-l">Telegram</span></button>
+    <button class="dst m-st2" style="--s:118px" data-ctx="boxy"><span class="stk" data-char="boxy"></span><span class="dst-l">Музыка</span><span class="dst-sel" aria-hidden="true"></span></button>
+    <button class="dst m-st3" style="--s:118px" data-ctx="fuzz"><span class="stk" data-char="fuzz"></span><span class="dst-l">Проекты</span></button>
+
+    <div class="menu m-bar" id="mbMenu" role="menu" aria-label="Стикки">
+      <div class="mh">Стикки · 3 из 3 стикеров</div>
+      <button class="mi" role="menuitem" data-go="2"><span class="chk"></span>Новый стикер…<span class="sc">⌘N</span></button>
+      <button class="mi" role="menuitem" id="miHide"><span class="chk"></span><span id="miHideT">Спрятать всех</span><span class="sc">⌥⌘S</span></button>
+      <button class="mi" role="menuitemcheckbox" aria-checked="false" data-chk><span class="chk"></span>Поверх окон сейчас</button>
+      <button class="mi" role="menuitemcheckbox" aria-checked="false" data-chk><span class="chk"></span>Пауза анимации</button>
+      <hr>
+      <div class="mh">Стикеры</div>
+      <button class="mi" role="menuitem"><span class="stk" data-char="mochi"></span>Mochi<span class="sc">Telegram</span></button>
+      <button class="mi" role="menuitem"><span class="stk" data-char="boxy"></span>Boxy<span class="sc">Музыка</span></button>
+      <button class="mi" role="menuitem"><span class="stk" data-char="fuzz"></span>Fuzz<span class="sc">Проекты</span></button>
+      <hr>
+      <button class="mi" role="menuitem" data-go="4"><span class="chk"></span>Стикки Pro…</button>
+      <button class="mi" role="menuitem" data-go="6"><span class="chk"></span>Анимации открытия…</button>
+      <button class="mi" role="menuitem" data-go="5"><span class="chk"></span>Настройки…<span class="sc">⌘,</span></button>
+      <hr>
+      <button class="mi" role="menuitem"><span class="chk"></span>Выйти из Стикки<span class="sc">⌘Q</span></button>
+    </div>
+
+    <div class="menu m-ctx" id="ctxMenu" role="menu" aria-label="Стикер Boxy">
+      <div class="mh">Boxy · Музыка</div>
+      <button class="mi" role="menuitem" data-go="2"><span class="chk"></span>Сменить персонажа…</button>
+      <button class="mi" role="menuitem" data-go="2"><span class="chk"></span>Сменить, что открывать…</button>
+      <button class="mi is-hl" role="menuitem"><span class="chk"></span>Размер<span class="arr" aria-hidden="true"></span></button>
+      <button class="mi" role="menuitem"><span class="chk"></span>Поверх окон сейчас</button>
+      <button class="mi" role="menuitem"><span class="chk"></span>Скрыть на час</button>
+      <hr>
+      <button class="mi" role="menuitem" data-go="5"><span class="chk"></span>Настройки…</button>
+      <button class="mi" role="menuitem"><span class="chk"></span>Удалить стикер</button>
+    </div>
+    <div class="menu m-ctx-sub" role="menu" aria-label="Размер">
+      <button class="mi" role="menuitemradio" aria-checked="false"><span class="chk"></span>S</button>
+      <button class="mi" role="menuitemradio" aria-checked="true"><span class="chk">✓</span>M</button>
+      <button class="mi" role="menuitemradio" aria-checked="false"><span class="chk"></span>L</button>
+    </div>
+    <p class="m-cap" style="left:420px;top:302px">Правый клик по стикеру</p>
+    <p class="m-cap" style="right:126px;top:440px">Клик по значку в строке меню</p>
+  </section>
+
+  <!-- 4. PRO -->
+  <section class="scr" data-s="4" aria-label="Стикки Pro">
+    <p class="scr-tip">Что попробовать здесь: переключите тариф 990 или 1 490 ₽ и нажмите «Оплатить». Оплата не работает.</p>
+    <div class="win w-pro" role="dialog" aria-labelledby="proTitle">
+      <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Стикки Pro</span></div>
+      <div class="pro">
+        <div class="pro-l">
+          <p class="pro-wm" id="proTitle">Стикки<span class="tag tag-pro">Pro</span></p>
+          <p>Оживите весь рабочий стол: столько ярлыков, сколько нужно, и персонаж всплывёт, когда в программе что-то новое.</p>
+          <div class="pro-cast">
+            <span class="stk" data-char="mochi"></span><span class="stk" data-char="boxy"></span><span class="stk" data-char="fuzz"></span>
+            <span class="stk" data-char="kiko"></span><span class="stk" data-char="sprout"></span>
+          </div>
+        </div>
+        <div class="pro-r">
+          <div class="plans" role="group" aria-label="Тариф">
+            <button type="button" aria-pressed="true" data-plan="990"><b>Основная</b><span>990 ₽ разово</span></button>
+            <button type="button" aria-pressed="false" data-plan="1490"><b>Расширенная</b><span>1 490 ₽ разово, с двумя паками</span></button>
+          </div>
+          <div class="price"><b id="proSum">990 ₽</b><span>разово, навсегда, без подписки</span><span class="tag tag-stub">цена не окончательная</span></div>
+          <p class="plan-extra" id="proExtra" hidden>Включая два пака персонажей и анимаций.</p>
+          <ul class="feat">
+            <li><i aria-hidden="true"></i><span>Стикеры без ограничения</span><small>в бесплатной 3</small></li>
+            <li><i aria-hidden="true"></i><span>Все 5 персонажей</span><small>в бесплатной 2</small></li>
+            <li><i aria-hidden="true"></i><span>Всплывают по уведомлениям поверх окон</span><small>по значкам Дока</small></li>
+            <li><i aria-hidden="true"></i><span>Своя GIF как персонаж</span><small></small></li>
+            <li><i aria-hidden="true"></i><span>Фирменные анимации открытия программ</span><small><span class="tag tag-soft">в планах</span></small></li>
+          </ul>
+          <p class="pay-h">Способ оплаты</p>
+          <div class="pay" role="group" aria-label="Способ оплаты">
+            <button aria-pressed="true"><span class="pi pi-card" aria-hidden="true"></span><span><b>Банковская карта</b><span>Карты российских банков</span></span></button>
+            <button aria-pressed="false"><span class="pi pi-qr" aria-hidden="true"></span><span><b>СБП</b><span>QR-код или ссылка в банк</span></span></button>
+          </div>
+          <div class="pay-mail"><label for="payMail">Почта для ключа лицензии</label><input class="fld" id="payMail" type="email" placeholder="you@mail.ru" autocomplete="email"></div>
+          <div class="pay-go"><button class="btn btn-pri btn-lg" id="payBtn">Оплатить 990 ₽</button><p>Ключ придёт на почту. Покупка привязана к ключу, а не к версии приложения. Отдельные паки: от 290 до 390 ₽.</p></div>
+          <p class="pay-msg" id="payMsg" role="status" hidden>Это макет: оплата не подключена, деньги не списываются.</p>
+          <div class="pro-links"><button class="btn-link">Восстановить покупку</button><button class="btn-link">Ввести ключ</button><span>Возврат в течение 14 дней <span class="tag tag-stub">условия уточняются</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. НАСТРОЙКИ -->
+  <section class="scr" data-s="5" aria-label="Настройки">
+    <p class="scr-tip">Что попробовать здесь: включите уведомления, чтобы увидеть запрос «Универсального доступа».</p>
+    <div class="win w-set" role="dialog" aria-labelledby="setTitle">
+      <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="setTitle">Настройки</span></div>
+      <div class="set">
+        <nav class="set-side" aria-label="Разделы настроек">
+          <button data-jump="g-quiet" aria-current="true"><span class="si" style="background:var(--ink)"></span>Тишина</button>
+          <button data-jump="g-notif"><span class="si" style="background:var(--blue-ink)"></span>Уведомления</button>
+          <button data-jump="g-main"><span class="si" style="background:var(--teal)"></span>Основные</button>
+          <button data-go="6"><span class="si" style="background:var(--orange)"></span>Анимации открытия</button>
+          <button data-go="4"><span class="si" style="background:var(--violet)"></span>Покупка</button>
+          <button data-jump="g-honest"><span class="si" style="background:var(--green)"></span>Честно о Стикки</button>
+        </nav>
+        <div class="set-main" id="setMain">
+          <div>
+            <p class="grp-h" id="g-quiet">Тишина</p>
+            <div class="grp">
+              <div class="row"><div class="row-t"><b>Пауза во время звонка</b><span>Персонажи замирают и не мешают разговору</span></div><button class="tog" role="switch" aria-checked="true" aria-label="Пауза во время звонка"></button></div>
+              <div class="row"><div class="row-t"><b>Пауза при демонстрации экрана</b><span>Чтобы стикеры не попадали в показ без спроса</span></div><button class="tog" role="switch" aria-checked="true" aria-label="Пауза при демонстрации экрана"></button></div>
+              <div class="row"><div class="row-t"><b>Прятать в полноэкранном режиме</b></div><button class="tog" role="switch" aria-checked="true" aria-label="Прятать в полноэкранном режиме"></button></div>
+              <div class="row"><div class="row-t"><b>От батареи</b></div><label class="sr" for="batSel">От батареи</label><select class="sel" id="batSel"><option>Реже обновлять анимацию</option><option>Ставить на паузу</option><option>Как от сети</option></select></div>
+              <div class="row"><div class="row-t"><b>Меньше движения</b><span>Только моргание и взгляд, без прыжков</span></div><button class="tog" role="switch" aria-checked="false" aria-label="Меньше движения"></button></div>
+              <div class="row"><div class="row-t"><b>Спрятать всех</b><span>Горячая клавиша работает в любой программе</span></div><span class="kbd" id="hkKbd">⌥⌘S</span><button class="btn" id="hkBtn">Изменить</button></div>
+            </div>
+            <p class="grp-h" id="g-notif">Уведомления</p>
+            <div class="grp">
+              <div class="row"><div class="row-t"><b>Всплывать по уведомлениям</b><span>Стикер выйдет поверх окон, когда у его программы появится значок в Доке</span></div><span class="tag tag-pro">Pro</span><button class="tog" role="switch" aria-checked="false" id="axTog" aria-label="Всплывать по уведомлениям"></button></div>
+              <div class="ax" id="axBox" hidden>
+                <span class="stk" data-char="fuzz" id="axStk"></span>
+                <div>
+                  <b>Нужен «Универсальный доступ»</b>
+                  <p>Только для этой функции. Без него всё остальное работает как раньше.</p>
+                  <ul><li>Читаем только цифру на значке программы в Доке</li><li>Работает с запущенными программами со стандартным значком</li><li>Отключить можно здесь же в любой момент</li></ul>
+                  <div class="ax-act"><button class="btn btn-pri" id="axOpen">Открыть настройки доступа</button><button class="btn" id="axNo">Не сейчас</button></div>
+                </div>
+              </div>
+            </div>
+            <p class="grp-h" id="g-main">Основные</p>
+            <div class="grp">
+              <div class="row"><div class="row-t"><b>Открывать при входе в систему</b><span>macOS попросит подтверждения</span></div><button class="tog" role="switch" aria-checked="false" aria-label="Открывать при входе"></button></div>
+              <div class="row"><div class="row-t"><b>Приветствовать утром и вечером</b></div><button class="tog" role="switch" aria-checked="true" aria-label="Приветствовать утром и вечером"></button></div>
+              <div class="row"><div class="row-t"><b>Скучать по забытым программам</b><span>Стикер заскучает, если программу долго не открывали</span></div><button class="tog" role="switch" aria-checked="true" aria-label="Скучать по забытым программам"></button></div>
+              <div class="row"><div class="row-t"><b>Соседи болтают между собой</b><span>Переглядываются и реагируют друг на друга</span></div><span class="tag tag-soft">в планах</span><button class="tog" role="switch" aria-checked="false" disabled aria-label="Соседи болтают между собой" style="opacity:.45;cursor:not-allowed"></button></div>
+            </div>
+          </div>
+          <aside class="hon" id="g-honest" aria-labelledby="honT">
+            <span class="stk hon-peek" data-char="kiko" aria-hidden="true"></span>
+            <h3 id="honT">Честно о Стикки</h3>
+            <p class="hon-s">Кто нарисовал и что уходит с компьютера</p>
+            <dl>
+              <div><dt>Кто нарисовал</dt><dd>Персонажей нарисовала Лена, ИИ-ассистент автора Стикки. <span class="tag tag-stub">текст не утверждён</span></dd></div>
+              <div><dt>Что уходит с компьютера</dt><dd>В этой версии ничего: нет аккаунтов, телеметрии и обращений в сеть.</dd></div>
+              <div><dt>Когда сеть появится</dt><dd>Проверка ключа лицензии и обновления. <span class="tag tag-stub">уточнить</span></dd></div>
+              <div><dt>Курсор и клавиатура</dt><dd>Видим только положение мыши. Нажатия клавиш не отслеживаем.</dd></div>
+              <div><dt>Значки Дока</dt><dd>Только с «Универсальным доступом» и только цифру на значке.</dd></div>
+              <div><dt>Где хранится</dt><dd>Стикеры, места на экранах и настройки лежат на этом Маке.</dd></div>
+            </dl>
+            <p class="hon-foot">Обмен с друзьями (в планах) потребует сервер и аккаунты или ссылки-приглашения. Об этом будет написано здесь до включения.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. АНИМАЦИЯ ОТКРЫТИЯ -->
+  <section class="scr" data-s="6" aria-label="Анимация открытия">
+    <p class="scr-tip">Что попробовать здесь: нажмите «Проиграть» или кликните по персонажу, самолётик полетит.</p>
+    <div class="win w-anim" role="dialog" aria-labelledby="anTitle">
+      <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="anTitle">Анимация открытия</span></div>
+      <div class="an">
+        <div class="an-l">
+          <p class="an-h">Программа</p>
+          <div class="apps an-apps" role="group" aria-label="Программа">
+            <button aria-pressed="true"><span class="ai ai-chat" aria-hidden="true"></span>Telegram<span class="k">готово</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-folder" aria-hidden="true"></span>Finder<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-link" aria-hidden="true"></span>Браузер<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-mail" aria-hidden="true"></span>Почта<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-music" aria-hidden="true"></span>Музыка<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-notes" aria-hidden="true"></span>Заметки<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-code" aria-hidden="true"></span>Редактор кода<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-cal" aria-hidden="true"></span>Созвоны<span class="k">в планах</span></button>
+            <button aria-pressed="false" disabled><span class="ai ai-trash" aria-hidden="true"></span>Корзина<span class="k">в планах</span></button>
+          </div>
+        </div>
+        <div class="an-r">
+          <div class="an-stage" id="anStage" aria-label="Превью анимации">
+            <span class="an-cap">Превью · клик по персонажу или кнопке</span>
+            <svg class="an-trail" id="anTrail" viewBox="0 0 730 330" aria-hidden="true"><path id="anPath" d="M160 222 C 220 40, 440 10, 560 128" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="5 7"/></svg>
+            <button class="an-char" id="anChar" aria-label="Кликнуть по стикеру Telegram"><span class="stk" data-char="mochi" id="anStk"></span><span class="dst-l">Telegram</span></button>
+            <span class="an-plane" id="anPlane" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M2 20 L58 2 L40 38 L30 24 Z" fill="#fff" stroke="#0A0A0A" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 24 L58 2 L24 22 Z" fill="#D9E6F7" stroke="#0A0A0A" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 24 L32 34" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <div class="an-win" id="anWin" aria-hidden="true">
+              <div class="an-win-t"><span class="win-dots"><i></i><i></i><i></i></span><b>Telegram</b></div>
+              <div class="an-chat">
+                <div class="an-side"><i></i><i></i><i></i><i></i></div>
+                <div class="an-msgs"><span class="b b-in">Привет! Смета готова?</span><span class="b b-out">Да, отправляю</span><span class="b b-in b-s">Супер</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="an-ctl">
+            <div class="seg" role="group" aria-label="Анимация">
+              <button aria-pressed="true" data-an="plane">Самолётик</button>
+              <button aria-pressed="false" data-an="hop">Просто подпрыгнуть</button>
+              <button aria-pressed="false" data-an="none">Без анимации</button>
+            </div>
+            <button class="btn btn-pri" id="anPlay">Проиграть</button>
+          </div>
+          <ol class="an-steps" id="anSteps">
+            <li data-k="0">Замах</li><li data-k="1">Бросок</li><li data-k="2">Полёт</li><li data-k="3">Подлёт</li><li data-k="4">Раскрытие</li><li data-k="5">Окно открыто</li>
+          </ol>
+          <p class="an-note">Персонаж бросает бумажный самолётик, тот летит туда, где откроется окно, и раскрывается в окно программы. Потом Стикки открывает саму программу. Окно в превью нарисовано условно.</p>
+        </div>
+      </div>
+      <div class="win-foot"><span class="sp">Анимации для популярных программ <span class="tag tag-soft">в планах</span></span><button class="btn">Отмена</button><button class="btn btn-pri">Готово</button></div>
+    </div>
+  </section>
+</div>
+</div>
