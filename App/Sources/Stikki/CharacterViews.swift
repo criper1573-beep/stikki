@@ -14,7 +14,6 @@ import StikkiCore
 final class StickerCanvas: NSView {
     var onDrop: (([URL]) -> Void)?
     private var surface: CharacterSurface?
-    private var hitRect = false
     private let fallback = NSTextField(labelWithString: "")
 
     override init(frame frameRect: NSRect) {
@@ -31,11 +30,10 @@ final class StickerCanvas: NSView {
 
     required init?(coder: NSCoder) { return nil }
 
-    func load(_ source: CharacterSource) {
+    func load(_ source: CharacterSource, dollDirectory: URL? = nil) {
         surface?.removeFromSuperview()
         surface = nil
         fallback.isHidden = true
-        hitRect = false
         switch source.kind {
         case .builtinRive:
             guard let url = AppResources.dotRiv(), let data = try? Data(contentsOf: url) else {
@@ -60,9 +58,8 @@ final class StickerCanvas: NSView {
             }
             install(view)
         case .vectorDoll:
-            hitRect = true
             let name = source.path ?? ""
-            let directory = AppResources.dollsDirectory().appendingPathComponent(name, isDirectory: true)
+            let directory = dollDirectory ?? AppResources.dollsDirectory().appendingPathComponent(name, isDirectory: true)
             guard DollFiles.resolve(
                 directory: directory,
                 character: name,
@@ -89,16 +86,8 @@ final class StickerCanvas: NSView {
     }
 
     func accepts(local: NSPoint) -> Bool {
-        if hitRect { return bounds.contains(local) }
-        let center = LookPoint(x: bounds.midX, y: bounds.midY)
-        let radius = min(bounds.width, bounds.height) * 0.42
-        let inside = HitTest.circle(
-            point: LookPoint(x: local.x, y: local.y),
-            center: center,
-            radius: radius
-        )
-        guard inside else { return false }
-        return surface?.isOpaque(at: local) ?? true
+        guard bounds.contains(local) else { return false }
+        return surface?.isOpaque(at: local) ?? false
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? {
@@ -215,7 +204,11 @@ private final class RiveCharacterView: NSView, CharacterSurface {
         }
     }
 
-    func isOpaque(at local: NSPoint) -> Bool { true }
+    func isOpaque(at local: NSPoint) -> Bool {
+        let center = LookPoint(x: bounds.midX, y: bounds.midY)
+        let radius = min(bounds.width, bounds.height) * 0.42
+        return HitTest.circle(point: LookPoint(x: local.x, y: local.y), center: center, radius: radius)
+    }
 }
 
 private final class GifCharacterView: NSView, CharacterSurface {
@@ -466,7 +459,8 @@ final class FrameDriver: NSObject {
         throttle = true
     }
 
-    @objc private func step() {
+    /// Visible to the display-link callback in this file. One callback serves every sticker.
+    @objc fileprivate func step() {
         if throttle {
             let now = CACurrentMediaTime()
             let interval = 1 / max(framesPerSecond, 1)
@@ -477,6 +471,8 @@ final class FrameDriver: NSObject {
     }
 }
 
+/// The C callback must not capture `FrameDriver` (it is not `Sendable`). Only the raw pointer
+/// crosses to the main queue, and the object is resolved there.
 private func frameDriverOutput(
     _ displayLink: CVDisplayLink,
     _ inNow: UnsafePointer<CVTimeStamp>,
@@ -485,9 +481,10 @@ private func frameDriverOutput(
     _ flagsOut: UnsafeMutablePointer<CVOptionFlags>,
     _ userInfo: UnsafeMutableRawPointer?
 ) -> CVReturn {
-    guard let userInfo else { return kCVReturnSuccess }
-    let driver = Unmanaged<FrameDriver>.fromOpaque(userInfo).takeUnretainedValue()
+    let bits = UInt(bitPattern: userInfo)
     DispatchQueue.main.async {
+        guard let raw = UnsafeMutableRawPointer(bitPattern: bits) else { return }
+        let driver = Unmanaged<FrameDriver>.fromOpaque(raw).takeUnretainedValue()
         driver.step()
     }
     return kCVReturnSuccess

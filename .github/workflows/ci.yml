@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    name: StikkiCore tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.2"
+      - name: Forbidden APIs
+        run: bash scripts/check-forbidden.sh
+      - name: swift test
+        working-directory: StikkiCore
+        run: swift test
+
+  mac:
+    name: macOS build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Forbidden APIs
+        run: bash scripts/check-forbidden.sh
+      - name: swift test
+        working-directory: StikkiCore
+        run: swift test
+      - name: Build app
+        run: bash scripts/build.sh

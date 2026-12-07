@@ -6,10 +6,17 @@ import ServiceManagement
 import StikkiCore
 
 enum SystemIdle {
-    /// `kCGAnyInputEventType` (~0): any input, not a keyboard subscription.
+    /// One idle query for `kCGAnyInputEventType` (~0). Not a keyboard subscription.
+    /// Newer SDKs make `CGEventType(rawValue:)` failable and reject the wildcard, so the bits are restored.
     static func seconds() -> Double {
-        let anyInput = CGEventType(rawValue: UInt32.max)
-        return CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
+        CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInputEventType())
+    }
+
+    static func anyInputEventType() -> CGEventType {
+        if let typed = CGEventType(rawValue: UInt32.max) {
+            return typed
+        }
+        return unsafeBitCast(UInt32.max, to: CGEventType.self)
     }
 }
 
@@ -47,18 +54,29 @@ enum LoginItem {
 }
 
 enum AppLaunch {
+    /// Starts the target immediately. The opening flight, if any, is drawn beside this call and never waits on it.
     static func open(_ sticker: StickerRecord) {
-        if let bundleID = sticker.bundleIdentifier {
-            let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
-            if let application = running.first(where: { !$0.isTerminated }) {
-                application.activate(options: [.activateAllWindows])
-                return
+        switch sticker.targetKind {
+        case .link:
+            guard let raw = sticker.linkURL, let url = URL(string: raw), let scheme = url.scheme?.lowercased(),
+                  scheme == "http" || scheme == "https" || scheme == "mailto" else { return }
+            NSWorkspace.shared.open(url)
+        case .folder, .file:
+            guard let url = resolve(sticker) else { return }
+            NSWorkspace.shared.open(url)
+        case .application:
+            if let bundleID = sticker.bundleIdentifier {
+                let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+                if let application = running.first(where: { !$0.isTerminated }) {
+                    application.activate(options: [.activateAllWindows])
+                    return
+                }
             }
+            guard let url = resolve(sticker) else { return }
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.activates = true
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { _, _ in }
         }
-        guard let url = resolve(sticker) else { return }
-        let configuration = NSWorkspace.OpenConfiguration()
-        configuration.activates = true
-        NSWorkspace.shared.openApplication(at: url, configuration: configuration) { _, _ in }
     }
 
     static func resolve(_ sticker: StickerRecord) -> URL? {
@@ -111,6 +129,25 @@ enum AppResources {
 
     static var devUnlimited: Bool {
         UserDefaults.standard.bool(forKey: "devUnlimited")
+    }
+
+    static func userPacksDirectory() -> URL {
+        let directory = supportDirectory().appendingPathComponent("Packs", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory
+    }
+
+    static func bundledPacksDirectory() -> URL? {
+        if let url = Bundle.main.url(forResource: "Packs", withExtension: nil) { return url }
+        let resources = Bundle.main.resourceURL?.appendingPathComponent("Packs", isDirectory: true)
+        if let resources, FileManager.default.fileExists(atPath: resources.path) { return resources }
+        return nil
+    }
+
+    static func packRoots() -> [URL] {
+        var roots = [userPacksDirectory()]
+        if let bundled = bundledPacksDirectory() { roots.append(bundled) }
+        return roots
     }
 
     static func supportDirectory() -> URL {

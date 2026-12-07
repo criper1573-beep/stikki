@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Тег релиза, если его нельзя запушить из облака
+        required: true
+        default: v1.0.0
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Universal app, DMG, zip
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: bash scripts/build.sh
+      - name: DMG and zip
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp -R dist/Stikki.app "$stage/Stikki.app"
+          ln -s /Applications "$stage/Applications"
+          hdiutil create -volname Stikki -srcfolder "$stage" -ov -format UDZO dist/Stikki.dmg
+          ditto -c -k --keepParent dist/Stikki.app dist/Stikki.zip
+          rm -rf "$stage"
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          files: |
+            dist/Stikki.dmg
+            dist/Stikki.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

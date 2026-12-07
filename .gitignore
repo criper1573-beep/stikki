@@ -5,3 +5,5 @@ dist/
 *.xcodeproj/
 xcuserdata/
 .DS_Store
+license-private-key.txt
+**/license-private-key.txt

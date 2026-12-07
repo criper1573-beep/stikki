@@ -12,8 +12,21 @@ enum CharacterImportKind {
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private(set) var store: ConfigStore!
-    private var controllers: [String: StickerController] = [:]
-    private var order: [String] = []
+    var controllers: [String: StickerController] = [:]
+    var order: [String] = []
+    var packs: [LoadedPack] = []
+    var license: License?
+    var chatClock: ChatClock?
+    var chatPanels: [NSPanel] = []
+    var badgeCounts: [String: Int] = [:]
+    var updatePage: URL?
+    var callActive = false
+    var lowPower = false
+    let hotkeys = HotkeyCenter()
+    var creator: NewStickerController?
+    var proPanel: ProWindowController?
+    var welcome: OnboardingController?
+    var settingsPanel: SettingsPanel?
     private let driver = FrameDriver()
     private var statusItem: NSStatusItem!
     private var globalMonitor: Any?
@@ -35,10 +48,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         store = openStore()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        if let image = NSImage(systemSymbolName: "face.smiling", accessibilityDescription: "Stikki") {
-            image.isTemplate = true
-            statusItem.button?.image = image
-        }
+        let image = MenuGlyph.image()
+        image.isTemplate = true
+        statusItem.button?.image = image
+        statusItem.button?.setAccessibilityLabel("Stikki")
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
@@ -58,12 +71,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         installObservers()
         installMonitors()
+        bootstrapSession()
         for (index, record) in store.config.stickers.enumerated() {
             install(record, placeAt: record.placement == nil ? index : nil)
         }
         housekeeping = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             guard let self else { return }
             self.updatePassthrough(NSEvent.mouseLocation)
+            self.pulseEnvironment()
             self.refreshPolicy()
         }
         refreshPolicy()
@@ -78,13 +93,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        menu.addItem(item("Новый стикер", #selector(newSticker)))
-        menu.addItem(item("Показать все", #selector(showAll)))
-        menu.addItem(item("Скрыть все", #selector(hideAll)))
+        let make = item(L10n.text("menu.new", "Новый стикер"), #selector(newSticker))
+        make.keyEquivalent = "n"
+        make.keyEquivalentModifierMask = .command
+        menu.addItem(make)
+        let hidden = controllers.values.allSatisfy(\.concealed) && !controllers.isEmpty
+        let toggle = item(hidden ? L10n.text("menu.show", "Показать все") : L10n.text("menu.hide", "Скрыть все"), hidden ? #selector(showAll) : #selector(hideAll))
+        toggle.keyEquivalent = "s"
+        toggle.keyEquivalentModifierMask = [.command, .option]
+        menu.addItem(toggle)
+        let paused = store.config.animationsPaused
+        menu.addItem(item(paused ? L10n.text("menu.resume", "Продолжить анимации") : L10n.text("menu.pause", "Пауза анимаций"), #selector(togglePause)))
         menu.addItem(.separator())
-        menu.addItem(item("Настройки…", #selector(showSettings)))
+        menu.addItem(item(L10n.text("menu.settings", "Настройки…"), #selector(showSettings)))
+        menu.addItem(item(L10n.text("menu.pro", "Pro…"), #selector(showPro)))
+        if updatePage != nil {
+            menu.addItem(item(L10n.text("menu.update", "Доступно обновление"), #selector(showUpdate)))
+        }
         menu.addItem(.separator())
-        menu.addItem(item("Выйти", #selector(quit)))
+        menu.addItem(item(L10n.text("menu.quit", "Выход"), #selector(quit)))
     }
 
     func refreshPolicy() {
@@ -107,15 +134,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             screenLocked: screenLocked,
             likelyFullScreen: ScreenBridge.likelyFullScreen(ourAppIsFrontmost: false),
             pauseInFullScreen: store.config.pauseInFullScreen,
-            anyStickerVisible: controllers.values.contains(where: \.isOnScreen)
+            anyStickerVisible: controllers.values.contains(where: \.isOnScreen),
+            lowPowerMode: lowPower,
+            pauseOnLowPower: store.config.pauseOnLowPower,
+            callActive: callActive,
+            pauseOnCall: store.config.pauseOnCall,
+            userPaused: store.config.animationsPaused
         )
+        let fps = policy.paused ? 0 : EnergyPolicy.animationFramesPerSecond
         if policy.paused {
             driver.stop()
             lastAnimate = 0
             controllers.values.forEach { $0.setAnimating(false, fps: 0) }
         } else {
-            controllers.values.forEach { $0.setAnimating(true, fps: policy.framesPerSecond) }
-            startDriver(fps: policy.framesPerSecond)
+            for sticker in controllers.values {
+                let exposed = sticker.isOnScreen && sticker.panel.occlusionState.contains(.visible)
+                sticker.setAnimating(exposed, fps: fps)
+            }
+            startDriver(fps: fps)
         }
     }
 
@@ -175,6 +211,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func remove(_ sticker: StickerController) {
         sticker.hide()
+        sticker.panel.close()
         controllers.removeValue(forKey: sticker.record.id)
         order.removeAll { $0 == sticker.record.id }
         try? store.remove(id: sticker.record.id)
@@ -184,16 +221,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func openStore() -> ConfigStore {
         let directory = AppResources.supportDirectory()
         let unlimited = AppResources.devUnlimited
-        if let store = try? ConfigStore(directory: directory, devUnlimited: unlimited) { return store }
+        if let store = try? ConfigStore(directory: directory, isPro: LicenseFile.load() != nil, devUnlimited: unlimited) { return store }
         let broken = directory.appendingPathComponent("config.json")
         let aside = directory.appendingPathComponent("config-broken-\(Int(Date().timeIntervalSince1970)).json")
         try? FileManager.default.moveItem(at: broken, to: aside)
-        if let store = try? ConfigStore(directory: directory, devUnlimited: unlimited) { return store }
+        if let store = try? ConfigStore(directory: directory, isPro: LicenseFile.load() != nil, devUnlimited: unlimited) { return store }
         let fallback = FileManager.default.temporaryDirectory.appendingPathComponent("Stikki", isDirectory: true)
-        return try! ConfigStore(directory: fallback, devUnlimited: unlimited)
+        return try! ConfigStore(directory: fallback, isPro: false, devUnlimited: unlimited)
     }
 
-    private func install(_ record: StickerRecord, placeAt: Int?) {
+    func install(_ record: StickerRecord, placeAt: Int?) {
         let sticker = StickerController(record: record, owner: self)
         controllers[record.id] = sticker
         order.append(record.id)
@@ -249,7 +286,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .leftMouseDragged:
             guard let id = pressedID, let sticker = controllers[id] else { return }
             if hypot(cursor.x - pressStart.x, cursor.y - pressStart.y) > 4 { pressMoved = true }
-            if pressMoved {
+            if pressMoved, !sticker.record.pinned {
                 sticker.move(dx: cursor.x - pressLast.x, dy: cursor.y - pressLast.y)
             }
             pressLast = cursor
@@ -302,9 +339,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let idle = SystemIdle.seconds()
         let config = store.config
         let top = topSticker(at: cursor)?.record.id
-        for sticker in controllers.values where sticker.isOnScreen {
+        for sticker in controllers.values where sticker.isOnScreen && sticker.panel.occlusionState.contains(.visible) {
             sticker.advance(cursor: cursor, idle: idle, config: config, dt: dt, hovered: sticker.record.id == top)
         }
+        considerChat(now: now)
     }
 
     private func startDriver(fps: Double) {
@@ -324,14 +362,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    private func setFlag(_ change: (inout StikkiConfig) -> Void) {
+    func setFlag(_ change: (inout StikkiConfig) -> Void) {
         var config = store.config
         change(&config)
         try? store.replaceConfig(config)
         refreshPolicy()
     }
 
-    private func setLogin(_ enabled: Bool) -> String? {
+    func setLogin(_ enabled: Bool) -> String? {
         do {
             let status = try LoginItem.setEnabled(enabled)
             setFlag { $0.launchAtLogin = enabled }
@@ -344,7 +382,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    private func rebind(_ sticker: StickerController, to row: ApplicationCatalog.Row) {
+    func rebind(_ sticker: StickerController, to row: ApplicationCatalog.Row) {
         sticker.record.bundleIdentifier = row.bundleIdentifier
         sticker.record.appPath = row.url.path
         sticker.record.bookmarkBase64 = AppLaunch.bookmark(for: row.url)
@@ -374,19 +412,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         refreshPolicy()
     }
 
-    private func canAdd(alert: Bool) -> Bool {
-        if store.config.stickers.count >= StickerLimits.maxStickers {
-            if alert { Alerts.show(text: "В прототипе не больше восьми стикеров.") }
-            return false
-        }
+    func canAdd(alert: Bool) -> Bool {
         store.devUnlimited = AppResources.devUnlimited
-        if !StickerLimits.canAdd(current: store.config.stickers.count, isPro: store.isPro, devUnlimited: store.devUnlimited) {
-            if alert {
-                Alerts.show(text: "Бесплатная версия держит три стикера. Для сегодняшнего прогона всех шести: defaults write app.stikki.mac devUnlimited -bool true и перезапуск. Технический потолок — восемь.")
-            }
-            return false
+        store.isPro = license != nil
+        if StickerLimits.canAdd(current: store.config.stickers.count, isPro: store.isPro, devUnlimited: store.devUnlimited) {
+            return true
         }
-        return true
+        if alert {
+            if store.isPro {
+                Alerts.show(text: L10n.text("limit.safety", "Слишком много стикеров для одного стола."))
+            } else {
+                Alerts.show(text: L10n.text("limit.free", "Бесплатно три стикера. Pro снимает лимит."))
+                showPro()
+            }
+        }
+        return false
     }
 
     private func pickFile(title: String, extensions: [String]) -> URL? {
@@ -451,13 +491,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func newSticker() {
         guard canAdd(alert: true) else { return }
-        characterPicker.onPick = { [weak self] source in
-            guard let self else { return }
-            self.pendingCharacter = source
-            self.picker.onPick = { [weak self] row in self?.create(row) }
-            self.picker.show()
-        }
-        characterPicker.show(characterOptions())
+        presentCreator()
+    }
+
+    @objc private func togglePause() {
+        setFlag { $0.animationsPaused.toggle() }
+    }
+
+    @objc private func showPro() { presentPro() }
+
+    @objc private func showUpdate() {
+        if let updatePage { NSWorkspace.shared.open(updatePage) }
     }
 
     private func characterOptions() -> [CharacterOption] {
@@ -466,7 +510,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return options
     }
 
-    @objc private func showAll() {
+    @objc func showAll() {
         for sticker in controllers.values {
             sticker.concealed = false
             sticker.record.hiddenUntil = nil
@@ -476,7 +520,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         refreshPolicy()
     }
 
-    @objc private func hideAll() {
+    @objc func hideAll() {
         for sticker in controllers.values {
             sticker.concealed = true
             sticker.hide()
@@ -484,9 +528,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         refreshPolicy()
     }
 
-    @objc private func showSettings() {
-        settings.show(SettingsSnapshot(store.config, loginOn: store.config.launchAtLogin || LoginItem.isEnabled))
-    }
+    @objc private func showSettings() { presentSettings() }
 
     @objc private func quit() { NSApp.terminate(nil) }
 

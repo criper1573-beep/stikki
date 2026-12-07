@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>pip idle</title>
+  <g id="shadow"><ellipse id="shadowShape" cx="256" cy="430" rx="110" ry="14" fill="#1B1B2B" opacity="0.18"/></g>
+  <g id="character" transform="translate(256 405) scale(1 1) translate(-256 -405)">
+    <g id="parts"><circle id="antennaBall" cx="256" cy="108" r="16" fill="#FFE08A" stroke="#3A2A12" stroke-width="8"/><path id="antenna" d="M256 124 L256 150" stroke="#3A2A12" stroke-width="8"/></g>
+    <g id="body">
+      <path id="bodyShape" d="M256 150 C340 150 390 210 390 286 C390 362 330 408 256 408 C182 408 122 362 122 286 C122 210 172 150 256 150 Z" fill="#FFE08A"/>
+      <path id="bodyOutline" d="M256 150 C340 150 390 210 390 286 C390 362 330 408 256 408 C182 408 122 362 122 286 C122 210 172 150 256 150 Z" fill="none" stroke="#3A2A12" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="168" cy="312" rx="18" ry="11" fill="#FF9B6A" opacity="0.5"/>
+      <ellipse id="cheekR" cx="344" cy="312" rx="18" ry="11" fill="#FF9B6A" opacity="0.5"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="268" r="28" fill="#FFFFFF" stroke="#3A2A12" stroke-width="7"/>
+      <circle id="eyeR" cx="306" cy="268" r="28" fill="#FFFFFF" stroke="#3A2A12" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 268" data-max-travel="6"><circle id="pupilLDot" cx="206" cy="268" r="12" fill="#3A2A12"/><circle id="pupilLGlint" cx="201" cy="262" r="4" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 268" data-max-travel="6"><circle id="pupilRDot" cx="306" cy="268" r="12" fill="#3A2A12"/><circle id="pupilRGlint" cx="301" cy="262" r="4" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M178 268 A28 28 0 0 1 234 268 Z" fill="#FFE08A" stroke="#3A2A12" stroke-width="6" opacity="0"/>
+      <path id="lidLBottom" d="M178 268 A28 28 0 0 0 234 268 Z" fill="#FFE08A" opacity="0"/>
+      <path id="lidRTop" d="M278 268 A28 28 0 0 1 334 268 Z" fill="#FFE08A" stroke="#3A2A12" stroke-width="6" opacity="0"/>
+      <path id="lidRBottom" d="M278 268 A28 28 0 0 0 334 268 Z" fill="#FFE08A" opacity="0"/>
+    </g>
+    <g id="mouth"><path id="mouthShape" d="M230 332 Q256 352 282 332" fill="none" stroke="#3A2A12" stroke-width="7" stroke-linecap="round"/></g>
+  </g>
+</svg>

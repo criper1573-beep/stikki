@@ -8,6 +8,10 @@ final class StickerController: NSObject {
     let canvas: StickerCanvas
     /// Menu-bar “hide all”. Not written to disk. The one-hour hide is `record.hiddenUntil`.
     var concealed = false
+    var badgeActive = false
+    var partnerLook: LookVector?
+    var partnerUntil: CFTimeInterval = 0
+    private let caption = PassThroughLabel(labelWithString: "")
 
     init(record: StickerRecord, owner: AppDelegate) {
         self.record = record
@@ -35,7 +39,19 @@ final class StickerController: NSObject {
         panel.isReleasedWhenClosed = false
         panel.contentView = canvas
         applyLevel()
-        canvas.load(record.character)
+        caption.alignment = .center
+        caption.font = .systemFont(ofSize: 11, weight: .semibold)
+        caption.textColor = .labelColor
+        caption.backgroundColor = NSColor.white.withAlphaComponent(0.92)
+        caption.drawsBackground = true
+        caption.isBezeled = false
+        caption.isEditable = false
+        caption.wantsLayer = true
+        caption.layer?.cornerRadius = 6
+        caption.stringValue = record.displayName
+        canvas.addSubview(caption)
+        canvas.load(record.character, dollDirectory: owner.dollDirectory(for: record.character))
+        layoutCaption()
         canvas.onDrop = { [weak self] urls in
             guard let self, let owner = self.owner else { return }
             owner.handleDrop(urls, on: self)
@@ -57,6 +73,7 @@ final class StickerController: NSObject {
     }
 
     func show() {
+        layoutCaption()
         panel.orderFrontRegardless()
     }
 
@@ -116,7 +133,13 @@ final class StickerController: NSObject {
 
     func advance(cursor: NSPoint, idle: Double, config: StikkiConfig, dt: Double, hovered: Bool) {
         let center = LookPoint(x: panel.frame.midX, y: panel.frame.midY)
-        let look = LookMath.vector(from: center, to: LookPoint(x: cursor.x, y: cursor.y), radius: 360)
+        let now = CACurrentMediaTime()
+        let look: LookVector
+        if let partnerLook, now < partnerUntil {
+            look = partnerLook
+        } else {
+            look = LookMath.vector(from: center, to: LookPoint(x: cursor.x, y: cursor.y), radius: 360)
+        }
         let sinceOpen = record.lastOpenedAt.map { Date().timeIntervalSince($0) }
         let mood = MoodMachine.mood(for: MoodSample(
             hovering: hovered,
@@ -125,7 +148,8 @@ final class StickerController: NSObject {
             boredAfter: config.boredAfterSeconds,
             sleepyAfter: config.sleepyAfterSeconds,
             neglectedAfter: config.neglectedAfterSeconds,
-            happyAfterLaunch: config.happyAfterLaunchSeconds
+            happyAfterLaunch: config.happyAfterLaunchSeconds,
+            badgeActive: badgeActive
         ))
         canvas.apply(look: look, hovering: hovered, mood: mood, click: false)
         canvas.advance(dt: dt)
@@ -144,7 +168,7 @@ final class StickerController: NSObject {
         )
         record.lastOpenedAt = Date()
         persist()
-        AppLaunch.open(record)
+        owner?.openTarget(self)
     }
 
     func setAnimating(_ animating: Bool, fps: Double) {
@@ -156,6 +180,7 @@ final class StickerController: NSObject {
         let frame = NSRect(x: center.x - side / 2, y: center.y - side / 2, width: side, height: side)
         record.side = side
         panel.setFrame(frame, display: true)
+        layoutCaption()
         savePlacement()
     }
 
@@ -182,6 +207,9 @@ final class StickerController: NSObject {
         menu.addItem(item("Убрать стикер", #selector(removeAction)))
         menu.addItem(.separator())
         menu.addItem(item("Привязать приложение…", #selector(rebindAction)))
+        menu.addItem(item("Привязать папку…", #selector(bindFolderAction)))
+        menu.addItem(item("Привязать файл…", #selector(bindFileAction)))
+        menu.addItem(item("Привязать ссылку…", #selector(bindLinkAction)))
         menu.addItem(.separator())
         let character = NSMenuItem(title: "Персонаж", action: nil, keyEquivalent: "")
         let characterMenu = NSMenu()
@@ -204,15 +232,31 @@ final class StickerController: NSObject {
         menu.addItem(character)
         let size = NSMenuItem(title: "Размер", action: nil, keyEquivalent: "")
         let sizeMenu = NSMenu()
-        for side in [120.0, 180.0, 240.0] {
-            let entry = NSMenuItem(title: "\(Int(side))", action: #selector(sizeAction(_:)), keyEquivalent: "")
+        for choice in StickerSize.allCases {
+            let entry = NSMenuItem(title: choice.rawValue.uppercased(), action: #selector(sizeAction(_:)), keyEquivalent: "")
             entry.target = self
-            entry.tag = Int(side)
-            entry.state = abs(record.side - side) < 1 ? .on : .off
+            entry.tag = Int(choice.side)
+            entry.state = abs(record.side - choice.side) < 1 ? .on : .off
             sizeMenu.addItem(entry)
         }
         size.submenu = sizeMenu
         menu.addItem(size)
+        let flight = NSMenuItem(title: "Анимация открытия", action: nil, keyEquivalent: "")
+        let flightMenu = NSMenu()
+        let auto = item("Как у программы", #selector(openingAction(_:)))
+        auto.representedObject = ""
+        auto.state = record.openingAnimation == nil ? .on : .off
+        flightMenu.addItem(auto)
+        for kind in OpeningAnimation.allCases {
+            let entry = item(kind.titleRU, #selector(openingAction(_:)))
+            entry.representedObject = kind.rawValue
+            entry.state = record.openingAnimation == kind.rawValue ? .on : .off
+            flightMenu.addItem(entry)
+        }
+        flight.submenu = flightMenu
+        menu.addItem(flight)
+        let locked = item(record.pinned ? "Открепить" : "Закрепить", #selector(toggleLocked))
+        menu.addItem(locked)
         let pin = item("Поверх всех окон", #selector(togglePin))
         pin.state = record.stayOnTop ? .on : .off
         menu.addItem(pin)
@@ -221,15 +265,25 @@ final class StickerController: NSObject {
         _ = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
     }
 
+    func layoutCaption() {
+        caption.stringValue = record.displayName
+        let textWidth = (caption.stringValue as NSString).size(withAttributes: [.font: caption.font as Any]).width
+        let width = min(panel.frame.width - 12, max(44, textWidth + 16))
+        caption.frame = NSRect(x: (panel.frame.width - width) / 2, y: 4, width: width, height: 18)
+    }
+
+    func reloadCharacter() {
+        canvas.load(record.character, dollDirectory: owner?.dollDirectory(for: record.character))
+    }
+
     private func applyLevel() {
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .stationary]
         if record.stayOnTop {
             panel.level = .statusBar
             panel.isFloatingPanel = true
-            panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .stationary]
         } else {
-            panel.level = .normal
+            panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)))
             panel.isFloatingPanel = false
-            panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         }
     }
 
@@ -248,13 +302,13 @@ final class StickerController: NSObject {
     @objc private func rebindAction() { owner?.beginRebind(self) }
     @objc private func useBuiltin() {
         record.character = .builtin
-        canvas.load(record.character)
+        reloadCharacter()
         persist()
     }
     @objc private func useDoll(_ sender: NSMenuItem) {
         guard let name = sender.representedObject as? String else { return }
-        record.character = .vectorDoll(named: name)
-        canvas.load(record.character)
+        record.character = .vectorDoll(named: name, pack: "starter")
+        reloadCharacter()
         persist()
     }
     @objc private func importRivAction() { owner?.importCharacter(into: self, kind: .riv) }
@@ -263,5 +317,22 @@ final class StickerController: NSObject {
     @objc private func importClickAction() { owner?.importCharacter(into: self, kind: .click) }
     @objc private func sizeAction(_ sender: NSMenuItem) { setSide(Double(sender.tag)) }
     @objc private func togglePin() { setStayOnTop(!record.stayOnTop) }
+    @objc private func toggleLocked() {
+        record.pinned.toggle()
+        persist()
+    }
+    @objc private func openingAction(_ sender: NSMenuItem) {
+        let raw = sender.representedObject as? String ?? ""
+        record.openingAnimation = raw.isEmpty ? nil : raw
+        persist()
+    }
+    @objc private func bindFolderAction() { owner?.pickTarget(for: self, kind: .folder) }
+    @objc private func bindFileAction() { owner?.pickTarget(for: self, kind: .file) }
+    @objc private func bindLinkAction() { owner?.pickLink(for: self) }
     @objc private func quitAction() { NSApp.terminate(nil) }
+}
+
+/// The caption sits on the sticker but must not become the hit target. The figure mask decides that.
+final class PassThroughLabel: NSTextField {
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }

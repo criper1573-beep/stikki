@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>mica bored</title>
+  <g id="shadow"><ellipse id="shadowShape" cx="256" cy="430" rx="110" ry="14" fill="#1B1B2B" opacity="0.18"/></g>
+  <g id="character" transform="translate(256 405) scale(1 1) translate(-256 -405)">
+    <g id="parts"></g>
+    <g id="body">
+      <path id="bodyShape" d="M256 120 L390 200 L360 380 L256 420 L150 380 L122 200 Z" fill="#E4D7FF"/>
+      <path id="bodyOutline" d="M256 120 L390 200 L360 380 L256 420 L150 380 L122 200 Z" fill="none" stroke="#32244A" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="168" cy="312" rx="18" ry="11" fill="#B9A0E8" opacity="0.5"/>
+      <ellipse id="cheekR" cx="344" cy="312" rx="18" ry="11" fill="#B9A0E8" opacity="0.5"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="268" r="28" fill="#FFFFFF" stroke="#32244A" stroke-width="7"/>
+      <circle id="eyeR" cx="306" cy="268" r="28" fill="#FFFFFF" stroke="#32244A" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 268" data-max-travel="6"><circle id="pupilLDot" cx="206" cy="268" r="12" fill="#32244A"/><circle id="pupilLGlint" cx="201" cy="262" r="4" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 268" data-max-travel="6"><circle id="pupilRDot" cx="306" cy="268" r="12" fill="#32244A"/><circle id="pupilRGlint" cx="301" cy="262" r="4" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M178 268 A28 28 0 0 1 234 268 Z" fill="#E4D7FF" stroke="#32244A" stroke-width="6" opacity="0.65"/>
+      <path id="lidLBottom" d="M178 268 A28 28 0 0 0 234 268 Z" fill="#E4D7FF" opacity="0"/>
+      <path id="lidRTop" d="M278 268 A28 28 0 0 1 334 268 Z" fill="#E4D7FF" stroke="#32244A" stroke-width="6" opacity="0.65"/>
+      <path id="lidRBottom" d="M278 268 A28 28 0 0 0 334 268 Z" fill="#E4D7FF" opacity="0"/>
+    </g>
+    <g id="mouth"><path id="mouthShape" d="M226 342 L286 342" fill="none" stroke="#32244A" stroke-width="7" stroke-linecap="round"/></g>
+  </g>
+</svg>

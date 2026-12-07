@@ -1,9 +1,8 @@
 #!/bin/bash
-# Неподписанный Stikki.app для macOS 14+.
+# Stikki.app для macOS 14+.
 # Проекта Xcode нет: swift build, затем бандл собирается вручную.
-# Подписи нет — ни Developer ID, ни ad-hoc.
-# На Маке с Command Line Tools и Xcode-beta (macOS 26, Swift 6.4) скрипт
-# сам выбирает Developer directory. xcodebuild не вызывается.
+# Подпись ad-hoc (`codesign -s -`), без нотаризации.
+# На Маке скрипт сам выбирает Developer directory. xcodebuild не вызывается.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -115,11 +114,23 @@ fi
 chmod +x "$app/Contents/MacOS/Stikki"
 cp "$root/App/Support/Info.plist" "$app/Contents/Info.plist"
 cp "$root/App/Sources/Stikki/Resources/Dot.riv" "$app/Contents/Resources/Dot.riv"
+cp -R "$root/Packs" "$app/Contents/Resources/Packs"
+rm -f "$app/Contents/Resources/Packs/starter/README_layers.md"
+if [[ -d "$root/App/Support/ru.lproj" ]]; then
+  cp -R "$root/App/Support/ru.lproj" "$app/Contents/Resources/ru.lproj"
+fi
+if [[ -d "$root/App/Support/en.lproj" ]]; then
+  cp -R "$root/App/Support/en.lproj" "$app/Contents/Resources/en.lproj"
+fi
+if [[ -f "$root/App/Support/Stikki.icns" ]]; then
+  cp "$root/App/Support/Stikki.icns" "$app/Contents/Resources/Stikki.icns"
+fi
 
 bundle="$(find .build -type d -name 'Stikki_Stikki.bundle' ! -path '*.dSYM/*' -print -quit)"
 if [[ -n "$bundle" ]]; then
   cp -R "$bundle" "$app/Contents/Resources/"
 fi
 
-echo "Собрано без подписи: $app"
+codesign -s - --force --deep "$app"
+echo "Собрано и подписано ad-hoc: $app"
 echo "xcodebuild не использовался. Первый запуск: контекстное меню → Открыть."

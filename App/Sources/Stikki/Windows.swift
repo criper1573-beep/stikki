@@ -241,11 +241,11 @@ final class AppPickerController: NSObject, NSTableViewDataSource, NSTableViewDel
     }
 }
 
-private final class FlippedBox: NSView {
+final class FlippedBox: NSView {
     override var isFlipped: Bool { true }
 }
 
-private final class DropContent: NSView {
+final class DropContent: NSView {
     var onDrop: (([URL]) -> Void)?
     override var isFlipped: Bool { true }
 

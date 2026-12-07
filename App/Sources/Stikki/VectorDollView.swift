@@ -21,6 +21,8 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     private var fadeStarted: CFTimeInterval = 0
     private var shownURL: URL?
     private var eye = EyeBox.zero
+    private var maxTravel: Double = 0
+    private var mask: [UInt8] = []
     private var measuredSize = CGSize.zero
 
     init(frame: NSRect, character: String, directory: URL) {
@@ -62,7 +64,17 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         self.animating = animating
     }
 
-    func isOpaque(at local: NSPoint) -> Bool { bounds.contains(local) }
+    func isOpaque(at local: NSPoint) -> Bool {
+        guard bounds.width > 1, bounds.height > 1 else { return false }
+        if mask.count >= AlphaMask.side * AlphaMask.side {
+            let nx = local.x / bounds.width
+            let ny = 1 - (local.y / bounds.height)
+            return AlphaMask.contains(mask, nx: nx, ny: ny)
+        }
+        let center = LookPoint(x: bounds.midX, y: bounds.midY)
+        let radius = min(bounds.width, bounds.height) * 0.42
+        return HitTest.circle(point: LookPoint(x: local.x, y: local.y), center: center, radius: radius)
+    }
 
     func advance(dt: Double) {
         _ = dt
@@ -77,13 +89,18 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         let clickProgress = progress(from: clickStarted, duration: DollMotion.clickDuration, now: now)
         if let start = clickStarted, now - start >= DollMotion.clickDuration { clickStarted = nil }
         let blink = blinkClock.amount(at: now, unit: { Double.random(in: 0...1) })
-        let shift = PupilMath.shift(
-            look: look,
-            eyeWidth: eye.eyeWidth,
-            eyeHeight: eye.eyeHeight,
-            pupilWidth: eye.pupilWidth,
-            pupilHeight: eye.pupilHeight
-        )
+        let shift: PupilShift
+        if maxTravel > 0 {
+            shift = PupilMath.shift(look: look, maxTravel: maxTravel)
+        } else {
+            shift = PupilMath.shift(
+                look: look,
+                eyeWidth: eye.eyeWidth,
+                eyeHeight: eye.eyeHeight,
+                pupilWidth: eye.pupilWidth,
+                pupilHeight: eye.pupilHeight
+            )
+        }
         let scale = DollMotion.characterScale(hovering: hovering, clickProgress: clickProgress)
         let elapsedHop = hoverBegan.map { now - $0 } ?? -1
         let lift = DollMotion.hoverLiftFraction(elapsed: elapsedHop) * bounds.height
@@ -138,6 +155,16 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         )
         if sample.eyeWidth > 1, sample.eyeHeight > 1 {
             eye = sample
+        }
+        let travel = Self.number(dict["maxTravel"])
+        if travel > 0 { maxTravel = travel }
+        if let values = dict["mask"] as? [Any], values.count >= AlphaMask.side * AlphaMask.side {
+            var next = [UInt8](repeating: 0, count: AlphaMask.side * AlphaMask.side)
+            for index in 0..<next.count {
+                let raw = (values[index] as? NSNumber)?.intValue ?? (values[index] as? Int ?? 0)
+                next[index] = UInt8(min(255, max(0, raw)))
+            }
+            mask = next
         }
     }
 
@@ -216,6 +243,7 @@ private struct EyeBox {
     static let zero = EyeBox(eyeWidth: 0, eyeHeight: 0, pupilWidth: 0, pupilHeight: 0)
 }
 
+@MainActor
 private final class DollBridge: NSObject, WKScriptMessageHandler {
     weak var owner: VectorDollView?
 
@@ -273,9 +301,40 @@ private enum VectorDollPage {
           payload.eyeH = e.height;
           payload.pupilW = p.width;
           payload.pupilH = p.height;
+          var travel = parseFloat(pupil.getAttribute('data-max-travel')) || 5;
+          var box = root.viewBox && root.viewBox.baseVal && root.viewBox.baseVal.width ? root.viewBox.baseVal.width : 512;
+          var scale = root.getBoundingClientRect().width / box;
+          payload.maxTravel = travel * scale;
         }
-        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.doll) {
-          window.webkit.messageHandlers.doll.postMessage(payload);
+        function deliver(body) {
+          if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.doll) {
+            window.webkit.messageHandlers.doll.postMessage(body);
+          }
+        }
+        if (which === 'layerA' && root) {
+          try {
+            var xml = new XMLSerializer().serializeToString(root);
+            var blob = new Blob([xml], {type:'image/svg+xml;charset=utf-8'});
+            var url = URL.createObjectURL(blob);
+            var img = new Image();
+            img.onload = function () {
+              var canvas = document.createElement('canvas');
+              canvas.width = 64; canvas.height = 64;
+              var ctx = canvas.getContext('2d');
+              ctx.clearRect(0, 0, 64, 64);
+              ctx.drawImage(img, 0, 0, 64, 64);
+              var pixels = ctx.getImageData(0, 0, 64, 64).data;
+              var alpha = [];
+              for (var i = 3; i < pixels.length; i += 4) alpha.push(pixels[i]);
+              payload.mask = alpha;
+              URL.revokeObjectURL(url);
+              deliver(payload);
+            };
+            img.onerror = function () { URL.revokeObjectURL(url); deliver(payload); };
+            img.src = url;
+          } catch (error) { deliver(payload); }
+        } else {
+          deliver(payload);
         }
       }
       function placePupil(root, id, x, y) {
