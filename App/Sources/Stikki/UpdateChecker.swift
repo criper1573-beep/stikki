@@ -1,4 +1,5 @@
 import Foundation
+import StikkiCore
 
 enum UpdateChecker {
     private static let defaultsKey = "stikki.lastUpdateCheck"

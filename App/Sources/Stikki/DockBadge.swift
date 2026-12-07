@@ -6,7 +6,7 @@ enum DockBadgeReader {
     static var isTrusted: Bool { AXIsProcessTrusted() }
 
     static func prompt() -> Bool {
-        let key = kAXTrustedCheckOptionPrompt as String
+        let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
         return AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
     }
 
@@ -20,7 +20,7 @@ enum DockBadgeReader {
         }
         var counts: [String: Int] = [:]
         for item in list {
-            guard let child = item as? AXUIElement else { continue }
+            let child = item as AXUIElement
             var urlRaw: CFTypeRef?
             AXUIElementCopyAttributeValue(child, kAXURLAttribute as CFString, &urlRaw)
             guard let url = url(from: urlRaw), url.pathExtension.lowercased() == "app" else { continue }
