@@ -169,6 +169,7 @@ final class PackAndChatTests: XCTestCase {
         XCTAssertNil(PackLibrary.load(directory: broken))
         let bored = DollFiles.resolve(directory: good.appendingPathComponent("nori"), character: "nori", mood: .bored) { FileManager.default.fileExists(atPath: $0.path) }
         XCTAssertEqual(bored?.lastPathComponent, "nori_idle.svg")
+        XCTAssertEqual(packs[0].characters[0].displayName, "nori")
         XCTAssertFalse(PackLibrary.allows(packs[0].manifest, isPro: false) == false)
         var paid = packs[0].manifest
         paid.free = false
@@ -270,12 +271,63 @@ final class PackAndChatTests: XCTestCase {
 }
 
 final class BundledPackTests: XCTestCase {
+    func testStarterAndFoldersExposeEveryMoodSVG() throws {
+        let packsRoot = repoRoot().appendingPathComponent("Packs", isDirectory: true)
+        let loaded = PackLibrary.loadAll(roots: [packsRoot])
+        let directories = try FileManager.default.contentsOfDirectory(
+            at: packsRoot,
+            includingPropertiesForKeys: nil,
+            options: [.skipsHiddenFiles]
+        ).filter { url in
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else { return false }
+            return FileManager.default.fileExists(atPath: url.appendingPathComponent("pack.json").path)
+        }
+        XCTAssertEqual(Set(loaded.map { $0.root.standardizedFileURL.lastPathComponent }), Set(directories.map(\.lastPathComponent)))
+        XCTAssertGreaterThanOrEqual(loaded.count, 2)
+        for id in ["starter", "folders"] {
+            let pack = try XCTUnwrap(loaded.first { $0.manifest.id == id }, id)
+            XCTAssertEqual(pack.characters.map(\.id), pack.manifest.characters)
+            for character in pack.manifest.characters {
+                let folder = pack.root.appendingPathComponent(character, isDirectory: true)
+                for state in ["idle", "happy", "bored", "sleepy", "alert"] {
+                    let file = folder.appendingPathComponent("\(character)_\(state).svg")
+                    XCTAssertTrue(FileManager.default.fileExists(atPath: file.path), file.path)
+                }
+            }
+        }
+        let docs = try XCTUnwrap(loaded.first { $0.manifest.id == "folders" }?.characters.first { $0.id == "docs" })
+        XCTAssertEqual(docs.displayName, "Документы")
+        let mochi = try XCTUnwrap(loaded.first { $0.manifest.id == "starter" }?.characters.first { $0.id == "mochi" })
+        XCTAssertEqual(mochi.displayName, "mochi")
+    }
+
+    func testUnknownPackFieldsAreIgnored() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let pack = root.appendingPathComponent("extra", isDirectory: true)
+        try FileManager.default.createDirectory(at: pack.appendingPathComponent("dot"), withIntermediateDirectories: true)
+        let json = """
+        {"id":"extra","name":"Лишний","version":1,"author":"Stikki","free":false,"futureFlag":true,"characters":["dot"],"tags":["a"],"characterInfo":[{"id":"dot","name":"Точка","idea":"круг","colors":["#fff"],"files":{"idle":"dot/dot_idle.svg","happy":"h","bored":"b","sleepy":"s","alert":"a","extra":"nope"},"preview":"dot/dot.svg","emotionsSheet":"dot/e.png","note":"ignore"}]}
+        """
+        try Data(json.utf8).write(to: pack.appendingPathComponent("pack.json"))
+        try Data("<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>".utf8).write(to: pack.appendingPathComponent("dot/dot_idle.svg"))
+        let loaded = try XCTUnwrap(PackLibrary.load(directory: pack))
+        XCTAssertEqual(loaded.characters.map(\.displayName), ["Точка"])
+        XCTAssertEqual(loaded.manifest.characterInfo.first?.idea, "круг")
+        XCTAssertEqual(loaded.manifest.characterInfo.first?.files?.idle, "dot/dot_idle.svg")
+        XCTAssertFalse(loaded.manifest.free)
+    }
+
+    private func repoRoot() -> URL {
+        URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+    }
+
     func testPalsIsFreeAndStudioIsPaid() throws {
-        let root = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
+        let root = repoRoot()
         let pals = try XCTUnwrap(PackLibrary.load(directory: root.appendingPathComponent("Packs/pals")))
         let studio = try XCTUnwrap(PackLibrary.load(directory: root.appendingPathComponent("Packs/studio")))
         XCTAssertTrue(pals.manifest.free)

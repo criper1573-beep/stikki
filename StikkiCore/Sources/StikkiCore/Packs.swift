@@ -1,5 +1,68 @@
 import Foundation
 
+/// Mood file paths from `characterInfo`. Unknown keys in the JSON object are ignored.
+public struct PackCharacterFiles: Codable, Equatable {
+    public var idle: String?
+    public var happy: String?
+    public var bored: String?
+    public var sleepy: String?
+    public var alert: String?
+
+    public init(idle: String? = nil, happy: String? = nil, bored: String? = nil, sleepy: String? = nil, alert: String? = nil) {
+        self.idle = idle
+        self.happy = happy
+        self.bored = bored
+        self.sleepy = sleepy
+        self.alert = alert
+    }
+}
+
+/// Optional gallery metadata. A missing `name` falls back to `id`. Extra keys are ignored.
+public struct PackCharacterInfo: Codable, Equatable {
+    public var id: String
+    public var name: String
+    public var idea: String?
+    public var colors: [String]?
+    public var files: PackCharacterFiles?
+    public var preview: String?
+    public var emotionsSheet: String?
+
+    public init(
+        id: String,
+        name: String,
+        idea: String? = nil,
+        colors: [String]? = nil,
+        files: PackCharacterFiles? = nil,
+        preview: String? = nil,
+        emotionsSheet: String? = nil
+    ) {
+        self.id = id
+        self.name = name
+        self.idea = idea
+        self.colors = colors
+        self.files = files
+        self.preview = preview
+        self.emotionsSheet = emotionsSheet
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        let rawName = try container.decodeIfPresent(String.self, forKey: .name) ?? id
+        let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        name = trimmed.isEmpty ? id : trimmed
+        idea = try container.decodeIfPresent(String.self, forKey: .idea)
+        colors = try container.decodeIfPresent([String].self, forKey: .colors)
+        files = try container.decodeIfPresent(PackCharacterFiles.self, forKey: .files)
+        preview = try container.decodeIfPresent(String.self, forKey: .preview)
+        emotionsSheet = try container.decodeIfPresent(String.self, forKey: .emotionsSheet)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, idea, colors, files, preview, emotionsSheet
+    }
+}
+
 public struct PackManifest: Codable, Equatable {
     public var id: String
     public var name: String
@@ -8,8 +71,18 @@ public struct PackManifest: Codable, Equatable {
     public var free: Bool
     public var characters: [String]
     public var tags: [String]
+    public var characterInfo: [PackCharacterInfo]
 
-    public init(id: String, name: String, version: Int, author: String, free: Bool, characters: [String], tags: [String] = []) {
+    public init(
+        id: String,
+        name: String,
+        version: Int,
+        author: String,
+        free: Bool,
+        characters: [String],
+        tags: [String] = [],
+        characterInfo: [PackCharacterInfo] = []
+    ) {
         self.id = id
         self.name = name
         self.version = version
@@ -17,6 +90,7 @@ public struct PackManifest: Codable, Equatable {
         self.free = free
         self.characters = characters
         self.tags = tags
+        self.characterInfo = characterInfo
     }
 
     public init(from decoder: Decoder) throws {
@@ -28,10 +102,11 @@ public struct PackManifest: Codable, Equatable {
         free = try container.decodeIfPresent(Bool.self, forKey: .free) ?? false
         characters = try container.decodeIfPresent([String].self, forKey: .characters) ?? []
         tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
+        characterInfo = try container.decodeIfPresent([PackCharacterInfo].self, forKey: .characterInfo) ?? []
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, version, author, free, characters, tags
+        case id, name, version, author, free, characters, tags, characterInfo
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -43,6 +118,14 @@ public struct PackManifest: Codable, Equatable {
         try container.encode(free, forKey: .free)
         try container.encode(characters, forKey: .characters)
         try container.encode(tags, forKey: .tags)
+        try container.encode(characterInfo, forKey: .characterInfo)
+    }
+
+    /// Russian gallery label when `characterInfo` has one. Otherwise the folder id.
+    public func displayName(for characterID: String) -> String {
+        guard let info = characterInfo.first(where: { $0.id == characterID }) else { return characterID }
+        let trimmed = info.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? characterID : trimmed
     }
 }
 
@@ -50,11 +133,14 @@ public struct PackCharacter: Equatable {
     public var id: String
     public var directory: URL
     public var opening: OpeningAnimation?
+    public var displayName: String
 
-    public init(id: String, directory: URL, opening: OpeningAnimation?) {
+    public init(id: String, directory: URL, opening: OpeningAnimation?, displayName: String? = nil) {
         self.id = id
         self.directory = directory
         self.opening = opening
+        let trimmed = displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        self.displayName = trimmed.isEmpty ? id : trimmed
     }
 }
 
@@ -88,7 +174,12 @@ public enum PackLibrary {
             guard DollFiles.resolve(directory: folder, character: name, mood: .idle, fileExists: { fileManager.fileExists(atPath: $0.path) }) != nil else {
                 continue
             }
-            characters.append(PackCharacter(id: name, directory: folder, opening: readOpening(folder.appendingPathComponent("opening.json"))))
+            characters.append(PackCharacter(
+                id: name,
+                directory: folder,
+                opening: readOpening(folder.appendingPathComponent("opening.json")),
+                displayName: manifest.displayName(for: name)
+            ))
         }
         guard !characters.isEmpty else { return nil }
         return LoadedPack(manifest: manifest, root: directory, characters: characters)

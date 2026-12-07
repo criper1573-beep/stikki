@@ -27,7 +27,8 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
     private var selectedCharacter = 0
     private var chosenURL: URL?
     private var isPro = false
-    private let grid = NSView()
+    private let gridScroll = NSScrollView()
+    private let grid = FlippedBox()
 
     override init() {
         window = NSWindow(
@@ -51,8 +52,11 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
         preview.layer?.backgroundColor = NSColor(calibratedWhite: 0.96, alpha: 1).cgColor
         preview.layer?.cornerRadius = 12
         content.addSubview(preview)
-        grid.frame = NSRect(x: 20, y: 236, width: 320, height: 250)
-        content.addSubview(grid)
+        gridScroll.frame = NSRect(x: 20, y: 236, width: 320, height: 250)
+        gridScroll.hasVerticalScroller = true
+        gridScroll.drawsBackground = false
+        gridScroll.documentView = grid
+        content.addSubview(gridScroll)
         let rightTitle = NSTextField(labelWithString: L10n.text("new.target", "2  Что открывать"))
         rightTitle.font = .systemFont(ofSize: 13, weight: .semibold)
         rightTitle.frame = NSRect(x: 360, y: 16, width: 300, height: 20)
@@ -231,17 +235,25 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
 
     private func rebuildGrid() {
         grid.subviews.forEach { $0.removeFromSuperview() }
-        let columns = 4
+        let columns = 2
+        let buttonWidth: CGFloat = 148
+        let buttonHeight: CGFloat = 28
+        let rowStride = buttonHeight + 4
+        let rows = max(1, (characters.count + columns - 1) / columns)
+        grid.frame = NSRect(x: 0, y: 0, width: 304, height: max(240, CGFloat(rows) * rowStride))
         for (index, entry) in characters.enumerated() {
-            let button = NSButton(title: entry.character.id, target: self, action: #selector(chooseCharacter(_:)))
+            var title = entry.character.displayName
+            if !PackLibrary.allows(entry.pack.manifest, isPro: isPro) {
+                title += " Pro"
+            }
+            let button = NSButton(title: title, target: self, action: #selector(chooseCharacter(_:)))
             button.tag = index
             button.bezelStyle = .rounded
+            button.font = .systemFont(ofSize: 12)
+            (button.cell as? NSButtonCell)?.lineBreakMode = .byTruncatingTail
             let column = index % columns
             let row = index / columns
-            button.frame = NSRect(x: CGFloat(column) * 78, y: CGFloat(row) * 36, width: 74, height: 30)
-            if !PackLibrary.allows(entry.pack.manifest, isPro: isPro) {
-                button.title = entry.character.id + " Pro"
-            }
+            button.frame = NSRect(x: CGFloat(column) * (buttonWidth + 4), y: CGFloat(row) * rowStride, width: buttonWidth, height: buttonHeight)
             if index == selectedCharacter { button.state = .on }
             grid.addSubview(button)
         }

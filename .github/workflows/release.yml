@@ -21,6 +21,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: bash scripts/select-xcode.sh
       - name: Build app
         run: bash scripts/build.sh
       - name: DMG and zip
@@ -29,16 +31,16 @@ jobs:
           stage="$(mktemp -d)"
           cp -R dist/Stikki.app "$stage/Stikki.app"
           ln -s /Applications "$stage/Applications"
-          hdiutil create -volname Stikki -srcfolder "$stage" -ov -format UDZO dist/Stikki.dmg
-          ditto -c -k --keepParent dist/Stikki.app dist/Stikki.zip
+          hdiutil create -volname Stikki -srcfolder "$stage" -ov -format UDZO dist/Stikki-1.0.0.dmg
+          ditto -c -k --keepParent dist/Stikki.app dist/Stikki-1.0.0.zip
           rm -rf "$stage"
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           files: |
-            dist/Stikki.dmg
-            dist/Stikki.zip
+            dist/Stikki-1.0.0.dmg
+            dist/Stikki-1.0.0.zip
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

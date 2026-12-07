@@ -7,27 +7,22 @@ on:
 jobs:
   core:
     name: StikkiCore tests
-    runs-on: ubuntu-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.2"
+      - name: Select Xcode
+        run: bash scripts/select-xcode.sh
       - name: Forbidden APIs
         run: bash scripts/check-forbidden.sh
       - name: swift test
-        working-directory: StikkiCore
-        run: swift test
+        run: swift test --package-path StikkiCore
 
   mac:
     name: macOS build
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Forbidden APIs
-        run: bash scripts/check-forbidden.sh
-      - name: swift test
-        working-directory: StikkiCore
-        run: swift test
+      - name: Select Xcode
+        run: bash scripts/select-xcode.sh
       - name: Build app
         run: bash scripts/build.sh
