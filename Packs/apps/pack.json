@@ -1,0 +1,280 @@
+{
+  "id": "apps",
+  "name": "Программы",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "программы"
+  ],
+  "characters": [
+    "messenger",
+    "browser",
+    "mail",
+    "music",
+    "video",
+    "calls",
+    "notes",
+    "office",
+    "sheets",
+    "code",
+    "ai",
+    "design",
+    "files",
+    "games"
+  ],
+  "characterInfo": [
+    {
+      "id": "messenger",
+      "name": "Мессенджер",
+      "idea": "Голубое облачко чата с хвостиком и тремя точками «печатает».",
+      "colors": [
+        "#3B9BFF",
+        "#1553B0"
+      ],
+      "files": {
+        "idle": "messenger/messenger_idle.svg",
+        "happy": "messenger/messenger_happy.svg",
+        "bored": "messenger/messenger_bored.svg",
+        "sleepy": "messenger/messenger_sleepy.svg",
+        "alert": "messenger/messenger_alert.svg"
+      },
+      "preview": "messenger/messenger.svg",
+      "emotionsSheet": "messenger/messenger_emotions.png"
+    },
+    {
+      "id": "browser",
+      "name": "Браузер",
+      "idea": "Бирюзовый глобус с меридианами и параллелями.",
+      "colors": [
+        "#22C3B6",
+        "#0C6E68"
+      ],
+      "files": {
+        "idle": "browser/browser_idle.svg",
+        "happy": "browser/browser_happy.svg",
+        "bored": "browser/browser_bored.svg",
+        "sleepy": "browser/browser_sleepy.svg",
+        "alert": "browser/browser_alert.svg"
+      },
+      "preview": "browser/browser.svg",
+      "emotionsSheet": "browser/browser_emotions.png"
+    },
+    {
+      "id": "mail",
+      "name": "Почта",
+      "idea": "Коралловый конверт с клапаном и линиями сгибов.",
+      "colors": [
+        "#FF5A6E",
+        "#A81E38"
+      ],
+      "files": {
+        "idle": "mail/mail_idle.svg",
+        "happy": "mail/mail_happy.svg",
+        "bored": "mail/mail_bored.svg",
+        "sleepy": "mail/mail_sleepy.svg",
+        "alert": "mail/mail_alert.svg"
+      },
+      "preview": "mail/mail.svg",
+      "emotionsSheet": "mail/mail_emotions.png"
+    },
+    {
+      "id": "music",
+      "name": "Музыка",
+      "idea": "Фиолетовая восьмая нота с флажком.",
+      "colors": [
+        "#9B5CF6",
+        "#5523A8"
+      ],
+      "files": {
+        "idle": "music/music_idle.svg",
+        "happy": "music/music_happy.svg",
+        "bored": "music/music_bored.svg",
+        "sleepy": "music/music_sleepy.svg",
+        "alert": "music/music_alert.svg"
+      },
+      "preview": "music/music.svg",
+      "emotionsSheet": "music/music_emotions.png"
+    },
+    {
+      "id": "video",
+      "name": "Видео",
+      "idea": "Оранжевая кинохлопушка с полосатой верхней планкой.",
+      "colors": [
+        "#FF9F2E",
+        "#A85A06"
+      ],
+      "files": {
+        "idle": "video/video_idle.svg",
+        "happy": "video/video_happy.svg",
+        "bored": "video/video_bored.svg",
+        "sleepy": "video/video_sleepy.svg",
+        "alert": "video/video_alert.svg"
+      },
+      "preview": "video/video.svg",
+      "emotionsSheet": "video/video_emotions.png"
+    },
+    {
+      "id": "calls",
+      "name": "Звонки",
+      "idea": "Зелёная телефонная трубка дугой с закруглёнными концами.",
+      "colors": [
+        "#4CD964",
+        "#1E7F33"
+      ],
+      "files": {
+        "idle": "calls/calls_idle.svg",
+        "happy": "calls/calls_happy.svg",
+        "bored": "calls/calls_bored.svg",
+        "sleepy": "calls/calls_sleepy.svg",
+        "alert": "calls/calls_alert.svg"
+      },
+      "preview": "calls/calls.svg",
+      "emotionsSheet": "calls/calls_emotions.png"
+    },
+    {
+      "id": "notes",
+      "name": "Заметки",
+      "idea": "Жёлтый блокнот на пружине слева с линейками.",
+      "colors": [
+        "#FFD23F",
+        "#A3780A"
+      ],
+      "files": {
+        "idle": "notes/notes_idle.svg",
+        "happy": "notes/notes_happy.svg",
+        "bored": "notes/notes_bored.svg",
+        "sleepy": "notes/notes_sleepy.svg",
+        "alert": "notes/notes_alert.svg"
+      },
+      "preview": "notes/notes.svg",
+      "emotionsSheet": "notes/notes_emotions.png"
+    },
+    {
+      "id": "office",
+      "name": "Документы",
+      "idea": "Синий лист документа с загнутым уголком.",
+      "colors": [
+        "#5B6CFF",
+        "#26308F"
+      ],
+      "files": {
+        "idle": "office/office_idle.svg",
+        "happy": "office/office_happy.svg",
+        "bored": "office/office_bored.svg",
+        "sleepy": "office/office_sleepy.svg",
+        "alert": "office/office_alert.svg"
+      },
+      "preview": "office/office.svg",
+      "emotionsSheet": "office/office_emotions.png"
+    },
+    {
+      "id": "sheets",
+      "name": "Таблицы",
+      "idea": "Зелёная таблица с тёмной шапкой и сеткой.",
+      "colors": [
+        "#2FBF71",
+        "#14683C"
+      ],
+      "files": {
+        "idle": "sheets/sheets_idle.svg",
+        "happy": "sheets/sheets_happy.svg",
+        "bored": "sheets/sheets_bored.svg",
+        "sleepy": "sheets/sheets_sleepy.svg",
+        "alert": "sheets/sheets_alert.svg"
+      },
+      "preview": "sheets/sheets.svg",
+      "emotionsSheet": "sheets/sheets_emotions.png"
+    },
+    {
+      "id": "code",
+      "name": "Код",
+      "idea": "Тёмное окошко терминала с тремя точками и символом </>.",
+      "colors": [
+        "#2B3350",
+        "#141A2E"
+      ],
+      "files": {
+        "idle": "code/code_idle.svg",
+        "happy": "code/code_happy.svg",
+        "bored": "code/code_bored.svg",
+        "sleepy": "code/code_sleepy.svg",
+        "alert": "code/code_alert.svg"
+      },
+      "preview": "code/code.svg",
+      "emotionsSheet": "code/code_emotions.png"
+    },
+    {
+      "id": "ai",
+      "name": "ИИ-ассистент",
+      "idea": "Розовая четырёхлучевая звёздочка-искра с маленькой искоркой рядом.",
+      "colors": [
+        "#F050C8",
+        "#8E1C72"
+      ],
+      "files": {
+        "idle": "ai/ai_idle.svg",
+        "happy": "ai/ai_happy.svg",
+        "bored": "ai/ai_bored.svg",
+        "sleepy": "ai/ai_sleepy.svg",
+        "alert": "ai/ai_alert.svg"
+      },
+      "preview": "ai/ai.svg",
+      "emotionsSheet": "ai/ai_emotions.png"
+    },
+    {
+      "id": "design",
+      "name": "Дизайн",
+      "idea": "Оранжевая палитра с цветными красками и отверстием для пальца.",
+      "colors": [
+        "#FF8A3D",
+        "#A34408"
+      ],
+      "files": {
+        "idle": "design/design_idle.svg",
+        "happy": "design/design_happy.svg",
+        "bored": "design/design_bored.svg",
+        "sleepy": "design/design_sleepy.svg",
+        "alert": "design/design_alert.svg"
+      },
+      "preview": "design/design.svg",
+      "emotionsSheet": "design/design_emotions.png"
+    },
+    {
+      "id": "files",
+      "name": "Файлы",
+      "idea": "Сиреневое облако хранилища со стрелкой загрузки.",
+      "colors": [
+        "#7C8CF8",
+        "#3540A8"
+      ],
+      "files": {
+        "idle": "files/files_idle.svg",
+        "happy": "files/files_happy.svg",
+        "bored": "files/files_bored.svg",
+        "sleepy": "files/files_sleepy.svg",
+        "alert": "files/files_alert.svg"
+      },
+      "preview": "files/files.svg",
+      "emotionsSheet": "files/files_emotions.png"
+    },
+    {
+      "id": "games",
+      "name": "Игры",
+      "idea": "Малиновый джойстик-кубик: изометрический куб и рычаг с жёлтым шаром.",
+      "colors": [
+        "#E84393",
+        "#8C1C55"
+      ],
+      "files": {
+        "idle": "games/games_idle.svg",
+        "happy": "games/games_happy.svg",
+        "bored": "games/games_bored.svg",
+        "sleepy": "games/games_sleepy.svg",
+        "alert": "games/games_alert.svg"
+      },
+      "preview": "games/games.svg",
+      "emotionsSheet": "games/games_emotions.png"
+    }
+  ]
+}
