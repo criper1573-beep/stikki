@@ -199,7 +199,7 @@ extension AppDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        if store == nil { store = openStore() }
+        guard store != nil else { return }
         let commands = urls.filter { $0.scheme?.lowercased() == "stikki" }
         let files = urls.filter { $0.scheme?.lowercased() != "stikki" }
         for url in commands {

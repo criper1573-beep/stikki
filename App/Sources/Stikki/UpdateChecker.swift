@@ -41,6 +41,12 @@ enum UpdateChecker {
     }
 }
 
+enum LicenseEntry {
+    case accepted
+    case rejected
+    case notWritten
+}
+
 enum LicenseWrite {
     case accepted(License)
     case rejected

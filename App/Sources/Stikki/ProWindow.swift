@@ -2,7 +2,7 @@ import AppKit
 import StikkiCore
 
 final class ProWindowController: NSObject {
-    var onActivate: ((String) -> LicenseWrite)?
+    var onActivate: ((String) -> LicenseEntry)?
     private let window: NSWindow
     private let keyField = NSTextField()
     private let status = NSTextField(labelWithString: "")
