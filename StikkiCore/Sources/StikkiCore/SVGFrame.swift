@@ -41,9 +41,26 @@ public enum SVGFrame {
         next = setAttribute(next, name: "preserveAspectRatio", value: "xMidYMid meet")
         next = removeAttribute(next, name: "width")
         next = removeAttribute(next, name: "height")
+        next = applyCrisp(next, original: tag)
         var result = source
         result.replaceSubrange(tagRange, with: next)
         return result
+    }
+
+    /// Pixel packs mark the root with `shape-rendering="crispEdges"`. Keep that and
+    /// tell WebKit not to smooth the scaled drawing.
+    private static func applyCrisp(_ tag: String, original: String) -> String {
+        let wants = original.range(of: "crispEdges", options: .caseInsensitive) != nil
+            || original.range(of: "pixelated", options: .caseInsensitive) != nil
+        guard wants else { return tag }
+        var next = setAttribute(tag, name: "shape-rendering", value: "crispEdges")
+        var style = attribute(next, name: "style") ?? ""
+        if !style.contains("pixelated") {
+            if !style.isEmpty, !style.hasSuffix(";") { style += ";" }
+            style += "image-rendering:pixelated;image-rendering:crisp-edges;"
+        }
+        next = setAttribute(next, name: "style", value: style)
+        return next
     }
 
     public static func viewBox(of source: String) -> SVGBox? {

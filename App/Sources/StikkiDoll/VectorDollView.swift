@@ -387,6 +387,12 @@ private enum VectorDollPage {
         root.style.width = '100%';
         root.style.height = '100%';
         root.style.overflow = 'visible';
+        var crisp = (root.getAttribute('shape-rendering') || '').toLowerCase() === 'crispedges';
+        if (crisp) {
+          root.style.setProperty('image-rendering', 'crisp-edges');
+          root.style.setProperty('image-rendering', 'pixelated');
+          root.style.setProperty('shape-rendering', 'crispEdges');
+        }
         if (document.scrollingElement) {
           document.scrollingElement.scrollTop = 0;
           document.scrollingElement.scrollLeft = 0;
@@ -537,6 +543,7 @@ private enum VectorDollPage {
     #stage, .layer { position: absolute; inset: 0; }
     .layer { opacity: 0; }
     .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+    svg[shape-rendering="crispEdges"] { \(StickerWindowStyle.crispImageCSS) }
     </style>
     </head>
     <body>

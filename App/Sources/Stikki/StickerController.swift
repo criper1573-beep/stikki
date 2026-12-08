@@ -311,14 +311,20 @@ final class StickerController: NSObject {
     }
 
     func applyLevel() {
-        let raised = record.stayOnTop || (owner?.stickersRaised ?? false)
+        let layer = StickerLayer.resolve(
+            stickersAboveWindows: owner?.store.config.stickersAboveWindows ?? false,
+            stayOnTop: record.stayOnTop,
+            peekActive: owner?.isPeeking ?? false
+        )
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .stationary]
-        if raised {
-            panel.level = .statusBar
+        // `isFloatingPanel` overwrites `level` (true → 3, false → 0). Set it first, then the real level.
+        switch layer {
+        case .aboveWindows:
             panel.isFloatingPanel = true
-        } else {
-            panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)))
+            panel.level = .statusBar
+        case .behindWindows:
             panel.isFloatingPanel = false
+            panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)))
         }
     }
 

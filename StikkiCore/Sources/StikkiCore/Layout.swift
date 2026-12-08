@@ -189,6 +189,22 @@ public enum StickerWindowStyle {
     public static let htmlBackground = "transparent"
     /// `!important` wins over a user-agent background on `html` and `body`.
     public static let pageBackgroundCSS = "background: transparent !important; background-color: transparent !important;"
+    /// Pixel-art packs. `crisp-edges` is the fallback, `pixelated` wins where WebKit supports it.
+    public static let crispImageCSS = "image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; shape-rendering: crispEdges;"
+}
+
+/// Where a sticker window sits. Peek raises it, then the window goes back to this choice.
+/// The default is behind other windows, not `NSWindow.Level.normal` (0).
+public enum StickerLayer: Equatable {
+    case behindWindows
+    case aboveWindows
+
+    public static func resolve(stickersAboveWindows: Bool, stayOnTop: Bool, peekActive: Bool) -> StickerLayer {
+        if peekActive || stickersAboveWindows || stayOnTop {
+            return .aboveWindows
+        }
+        return .behindWindows
+    }
 }
 
 public enum FullScreenHeuristic {

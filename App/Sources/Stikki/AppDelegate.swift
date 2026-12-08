@@ -46,9 +46,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var screenLocked = false
     private var lastAnimate: CFTimeInterval = 0
     private var peekUntil: CFTimeInterval = 0
+    private var lastRaised: Bool?
+
+    var isPeeking: Bool { CACurrentMediaTime() < peekUntil }
 
     var stickersRaised: Bool {
-        store.config.stickersAboveWindows || CACurrentMediaTime() < peekUntil
+        store.config.stickersAboveWindows || isPeeking
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -366,6 +369,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             sticker.advance(cursor: cursor, idle: idle, config: config, dt: dt, hovered: sticker.record.id == top)
         }
         considerChat(now: now)
+        let raised = stickersRaised
+        if lastRaised != raised {
+            lastRaised = raised
+            applyRaisedLevels()
+        }
     }
 
     private func startDriver(fps: Double) {
@@ -399,9 +407,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func peek(seconds: Double) {
         let duration = StikkiCommandParser.peekSeconds(String(seconds))
         peekUntil = CACurrentMediaTime() + duration
+        lastRaised = true
         applyRaisedLevels()
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
-            self?.applyRaisedLevels()
+            guard let self else { return }
+            self.lastRaised = self.stickersRaised
+            self.applyRaisedLevels()
         }
     }
 

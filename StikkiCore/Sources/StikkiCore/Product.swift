@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Product {
-    public static let version = "1.1.1"
+    public static let version = "1.1.2"
     public static let buyURL = "https://stikki.ru/buy"
     public static let proPrice = "990 ₽"
     public static let extendedPrice = "1 490 ₽"

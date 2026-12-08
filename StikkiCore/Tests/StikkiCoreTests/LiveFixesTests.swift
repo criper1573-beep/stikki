@@ -28,6 +28,38 @@ final class LiveFixesTests: XCTestCase {
         XCTAssertTrue(fitted.contains("preserveAspectRatio=\"xMidYMid meet\""))
     }
 
+    func testPixelPackStaysCrispWhenFitted() throws {
+        let pixel = try String(contentsOf: repoRoot().appendingPathComponent("Packs/pixel/heart/heart_idle.svg"), encoding: .utf8)
+        let fitted = SVGFrame.fitted(pixel)
+        XCTAssertTrue(fitted.contains("shape-rendering=\"crispEdges\""))
+        XCTAssertTrue(fitted.contains("image-rendering:pixelated"))
+        XCTAssertTrue(fitted.contains("image-rendering:crisp-edges"))
+        XCTAssertTrue(StickerWindowStyle.crispImageCSS.contains("pixelated"))
+        XCTAssertTrue(StickerWindowStyle.crispImageCSS.contains("crisp-edges"))
+        let smooth = try String(contentsOf: repoRoot().appendingPathComponent("Packs/starter/mochi/mochi_idle.svg"), encoding: .utf8)
+        XCTAssertFalse(SVGFrame.fitted(smooth).contains("pixelated"))
+    }
+
+    func testPeekReturnsToTheConfiguredWindowLevel() {
+        XCTAssertEqual(
+            StickerLayer.resolve(stickersAboveWindows: false, stayOnTop: false, peekActive: true),
+            .aboveWindows
+        )
+        XCTAssertEqual(
+            StickerLayer.resolve(stickersAboveWindows: false, stayOnTop: false, peekActive: false),
+            .behindWindows
+        )
+        XCTAssertEqual(
+            StickerLayer.resolve(stickersAboveWindows: true, stayOnTop: false, peekActive: false),
+            .aboveWindows
+        )
+        XCTAssertEqual(
+            StickerLayer.resolve(stickersAboveWindows: false, stayOnTop: true, peekActive: false),
+            .aboveWindows
+        )
+        XCTAssertFalse(StikkiConfig().stickersAboveWindows)
+    }
+
     func testFramePumpTicksWhileOccludedAndIdleKeepsMoving() {
         var pump = FramePump(framesPerSecond: 30)
         var fired = 0
@@ -143,7 +175,8 @@ final class LiveFixesTests: XCTestCase {
             (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
                 && FileManager.default.fileExists(atPath: url.appendingPathComponent("pack.json").path)
         }.map(\.lastPathComponent)
-        XCTAssertFalse(onDisk.isEmpty)
+        XCTAssertEqual(onDisk.count, 13)
+        XCTAssertEqual(ids.count, 13)
         for id in onDisk {
             XCTAssertTrue(ids.contains(id), id)
         }
@@ -174,6 +207,30 @@ final class LiveFixesTests: XCTestCase {
         XCTAssertEqual(title("monsters", "fluffy")?.locked, true)
         XCTAssertEqual(title("food", "donut")?.title, "Пончик")
         XCTAssertEqual(title("food", "donut")?.locked, true)
+        XCTAssertEqual(title("pixel", "heart")?.title, "Сердечко")
+        XCTAssertEqual(title("pixel", "heart")?.locked, true)
+        XCTAssertEqual(title("office", "mug")?.title, "Кружка")
+        XCTAssertEqual(title("office", "mug")?.locked, true)
+        let packNames = Dictionary(uniqueKeysWithValues: loaded.map { ($0.manifest.id, $0.manifest.name) })
+        XCTAssertEqual(packNames["starter"], "Стартовый")
+        XCTAssertEqual(packNames["pals"], "Приятели")
+        XCTAssertEqual(packNames["folders"], "Живые папки")
+        XCTAssertEqual(packNames["studio"], "Студия")
+        XCTAssertEqual(packNames["bots"], "Ботики")
+        XCTAssertEqual(packNames["animals"], "Зверята")
+        XCTAssertEqual(packNames["tech"], "Техника")
+        XCTAssertEqual(packNames["apps"], "Программы")
+        XCTAssertEqual(packNames["space"], "Космос")
+        XCTAssertEqual(packNames["monsters"], "Монстрики")
+        XCTAssertEqual(packNames["food"], "Вкусняшки")
+        XCTAssertEqual(packNames["pixel"], "Пиксели")
+        XCTAssertEqual(packNames["office"], "Офис")
+        for pack in loaded {
+            for character in pack.characters {
+                let russian = character.displayName.unicodeScalars.contains { (0x0400...0x04FF).contains($0.value) }
+                XCTAssertTrue(russian, "\(pack.manifest.id)/\(character.id)")
+            }
+        }
         let unlocked = GalleryCatalog.entries(packs: loaded, isPro: true, bundledIDs: bundled)
         XCTAssertTrue(unlocked.allSatisfy { !$0.locked })
     }
