@@ -1,0 +1,242 @@
+{
+  "id": "pixel",
+  "name": "Пиксели",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "пиксель"
+  ],
+  "characters": [
+    "heart",
+    "coin",
+    "mushroom",
+    "sword",
+    "shield",
+    "potion",
+    "chest",
+    "key",
+    "ghost",
+    "cat",
+    "crystal",
+    "gamepad"
+  ],
+  "characterInfo": [
+    {
+      "id": "heart",
+      "name": "Сердечко",
+      "idea": "Красное сердечко с розовым бликом.",
+      "colors": [
+        "#E83850",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "heart/heart_idle.svg",
+        "happy": "heart/heart_happy.svg",
+        "bored": "heart/heart_bored.svg",
+        "sleepy": "heart/heart_sleepy.svg",
+        "alert": "heart/heart_alert.svg"
+      },
+      "preview": "heart/heart.svg",
+      "emotionsSheet": "heart/heart_emotions.png"
+    },
+    {
+      "id": "coin",
+      "name": "Монетка",
+      "idea": "Золотая монетка с бликом и тёмным ободком справа.",
+      "colors": [
+        "#F8C030",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "coin/coin_idle.svg",
+        "happy": "coin/coin_happy.svg",
+        "bored": "coin/coin_bored.svg",
+        "sleepy": "coin/coin_sleepy.svg",
+        "alert": "coin/coin_alert.svg"
+      },
+      "preview": "coin/coin.svg",
+      "emotionsSheet": "coin/coin_emotions.png"
+    },
+    {
+      "id": "mushroom",
+      "name": "Грибок-бонус",
+      "idea": "Бонус-грибок: бирюзовая шляпка с оранжевыми пятнами и кремовая ножка.",
+      "colors": [
+        "#20B0A0",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "mushroom/mushroom_idle.svg",
+        "happy": "mushroom/mushroom_happy.svg",
+        "bored": "mushroom/mushroom_bored.svg",
+        "sleepy": "mushroom/mushroom_sleepy.svg",
+        "alert": "mushroom/mushroom_alert.svg"
+      },
+      "preview": "mushroom/mushroom.svg",
+      "emotionsSheet": "mushroom/mushroom_emotions.png"
+    },
+    {
+      "id": "sword",
+      "name": "Меч",
+      "idea": "Стальной меч с широким клинком, золотой гардой и коричневой рукоятью.",
+      "colors": [
+        "#C8D8E8",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "sword/sword_idle.svg",
+        "happy": "sword/sword_happy.svg",
+        "bored": "sword/sword_bored.svg",
+        "sleepy": "sword/sword_sleepy.svg",
+        "alert": "sword/sword_alert.svg"
+      },
+      "preview": "sword/sword.svg",
+      "emotionsSheet": "sword/sword_emotions.png"
+    },
+    {
+      "id": "shield",
+      "name": "Щит",
+      "idea": "Синий щит с золотой каймой.",
+      "colors": [
+        "#3058D8",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "shield/shield_idle.svg",
+        "happy": "shield/shield_happy.svg",
+        "bored": "shield/shield_bored.svg",
+        "sleepy": "shield/shield_sleepy.svg",
+        "alert": "shield/shield_alert.svg"
+      },
+      "preview": "shield/shield.svg",
+      "emotionsSheet": "shield/shield_emotions.png"
+    },
+    {
+      "id": "potion",
+      "name": "Зелье",
+      "idea": "Пузырёк с малиновым зельем, стеклянным горлышком и пробкой.",
+      "colors": [
+        "#D838A8",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "potion/potion_idle.svg",
+        "happy": "potion/potion_happy.svg",
+        "bored": "potion/potion_bored.svg",
+        "sleepy": "potion/potion_sleepy.svg",
+        "alert": "potion/potion_alert.svg"
+      },
+      "preview": "potion/potion.svg",
+      "emotionsSheet": "potion/potion_emotions.png"
+    },
+    {
+      "id": "chest",
+      "name": "Сундук",
+      "idea": "Сундук с золотыми полосами и замочком.",
+      "colors": [
+        "#C0702E",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "chest/chest_idle.svg",
+        "happy": "chest/chest_happy.svg",
+        "bored": "chest/chest_bored.svg",
+        "sleepy": "chest/chest_sleepy.svg",
+        "alert": "chest/chest_alert.svg"
+      },
+      "preview": "chest/chest.svg",
+      "emotionsSheet": "chest/chest_emotions.png"
+    },
+    {
+      "id": "key",
+      "name": "Ключ",
+      "idea": "Золотой ключ с круглой головкой и зубцом.",
+      "colors": [
+        "#F8C030",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "key/key_idle.svg",
+        "happy": "key/key_happy.svg",
+        "bored": "key/key_bored.svg",
+        "sleepy": "key/key_sleepy.svg",
+        "alert": "key/key_alert.svg"
+      },
+      "preview": "key/key.svg",
+      "emotionsSheet": "key/key_emotions.png"
+    },
+    {
+      "id": "ghost",
+      "name": "Призрак",
+      "idea": "Светлый призрак с волнистым низом и лавандовыми глазами.",
+      "colors": [
+        "#F0F0FF",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "ghost/ghost_idle.svg",
+        "happy": "ghost/ghost_happy.svg",
+        "bored": "ghost/ghost_bored.svg",
+        "sleepy": "ghost/ghost_sleepy.svg",
+        "alert": "ghost/ghost_alert.svg"
+      },
+      "preview": "ghost/ghost.svg",
+      "emotionsSheet": "ghost/ghost_emotions.png"
+    },
+    {
+      "id": "cat",
+      "name": "Кот",
+      "idea": "Рыжий кот с ушками, полосками на лбу и розовым носом.",
+      "colors": [
+        "#F08830",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "cat/cat_idle.svg",
+        "happy": "cat/cat_happy.svg",
+        "bored": "cat/cat_bored.svg",
+        "sleepy": "cat/cat_sleepy.svg",
+        "alert": "cat/cat_alert.svg"
+      },
+      "preview": "cat/cat.svg",
+      "emotionsSheet": "cat/cat_emotions.png"
+    },
+    {
+      "id": "crystal",
+      "name": "Кристалл",
+      "idea": "Голубой кристалл-ромб с белыми гранями.",
+      "colors": [
+        "#40D8F0",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "crystal/crystal_idle.svg",
+        "happy": "crystal/crystal_happy.svg",
+        "bored": "crystal/crystal_bored.svg",
+        "sleepy": "crystal/crystal_sleepy.svg",
+        "alert": "crystal/crystal_alert.svg"
+      },
+      "preview": "crystal/crystal.svg",
+      "emotionsSheet": "crystal/crystal_emotions.png"
+    },
+    {
+      "id": "gamepad",
+      "name": "Геймпад",
+      "idea": "Серый геймпад: крестовина и две цветные кнопки.",
+      "colors": [
+        "#C8C8D8",
+        "#20181F"
+      ],
+      "files": {
+        "idle": "gamepad/gamepad_idle.svg",
+        "happy": "gamepad/gamepad_happy.svg",
+        "bored": "gamepad/gamepad_bored.svg",
+        "sleepy": "gamepad/gamepad_sleepy.svg",
+        "alert": "gamepad/gamepad_alert.svg"
+      },
+      "preview": "gamepad/gamepad.svg",
+      "emotionsSheet": "gamepad/gamepad_emotions.png"
+    }
+  ]
+}

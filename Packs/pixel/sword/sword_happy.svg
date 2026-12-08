@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>sword — happy</title>
+  <g id="shadow">
+    <g id="shadowShape" opacity="0.18"><rect x="184" y="424" width="144" height="24" fill="#000000"/></g>
+  </g>
+  <g id="character" transform="translate(0 0)">
+    <g id="parts">
+    </g>
+    <g id="body">
+      <g id="bodyShape">
+        <rect x="232" y="112" width="24" height="24" fill="#C8D8E8"/>
+        <rect x="256" y="112" width="24" height="24" fill="#7C94B8"/>
+        <rect x="208" y="136" width="24" height="24" fill="#C8D8E8"/>
+        <rect x="232" y="136" width="24" height="24" fill="#FFFFFF"/>
+        <rect x="256" y="136" width="24" height="24" fill="#C8D8E8"/>
+        <rect x="280" y="136" width="24" height="24" fill="#7C94B8"/>
+        <rect x="184" y="160" width="24" height="24" fill="#C8D8E8"/>
+        <rect x="208" y="160" width="24" height="24" fill="#FFFFFF"/>
+        <rect x="232" y="160" width="72" height="24" fill="#C8D8E8"/>
+        <rect x="304" y="160" width="24" height="24" fill="#7C94B8"/>
+        <rect x="160" y="184" width="192" height="24" fill="#C8D8E8"/>
+        <rect x="160" y="208" width="192" height="24" fill="#C8D8E8"/>
+        <rect x="160" y="232" width="192" height="24" fill="#C8D8E8"/>
+        <rect x="160" y="256" width="192" height="24" fill="#C8D8E8"/>
+        <rect x="160" y="280" width="168" height="24" fill="#C8D8E8"/>
+        <rect x="328" y="280" width="24" height="24" fill="#7C94B8"/>
+        <rect x="136" y="328" width="96" height="24" fill="#B87C10"/>
+        <rect x="232" y="328" width="48" height="24" fill="#F0B820"/>
+        <rect x="280" y="328" width="96" height="24" fill="#B87C10"/>
+        <rect x="232" y="352" width="24" height="24" fill="#B8602A"/>
+        <rect x="256" y="352" width="24" height="24" fill="#7A3E1A"/>
+        <rect x="208" y="376" width="96" height="24" fill="#B87C10"/>
+      </g>
+      <g id="bodyOutline">
+        <rect x="232" y="88" width="48" height="24" fill="#20181F"/>
+        <rect x="208" y="112" width="24" height="24" fill="#20181F"/>
+        <rect x="280" y="112" width="24" height="24" fill="#20181F"/>
+        <rect x="184" y="136" width="24" height="24" fill="#20181F"/>
+        <rect x="304" y="136" width="24" height="24" fill="#20181F"/>
+        <rect x="160" y="160" width="24" height="24" fill="#20181F"/>
+        <rect x="328" y="160" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="184" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="184" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="208" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="208" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="232" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="232" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="256" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="256" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="280" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="280" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="304" width="240" height="24" fill="#20181F"/>
+        <rect x="112" y="328" width="24" height="24" fill="#20181F"/>
+        <rect x="376" y="328" width="24" height="24" fill="#20181F"/>
+        <rect x="136" y="352" width="96" height="24" fill="#20181F"/>
+        <rect x="280" y="352" width="96" height="24" fill="#20181F"/>
+        <rect x="184" y="376" width="24" height="24" fill="#20181F"/>
+        <rect x="304" y="376" width="24" height="24" fill="#20181F"/>
+        <rect x="208" y="400" width="96" height="24" fill="#20181F"/>
+      </g>
+    </g>
+    <g id="cheeks">
+      <rect id="cheekL" x="160" y="256" width="24" height="24" fill="#FF7A9C" opacity="1.0"/>
+      <rect id="cheekR" x="328" y="256" width="24" height="24" fill="#FF7A9C" opacity="1.0"/>
+    </g>
+    <g id="eyes">
+      <rect id="eyeL" x="160" y="184" width="72" height="72" fill="#FFFFFF"/>
+      <rect id="eyeR" x="280" y="184" width="72" height="72" fill="#FFFFFF"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="196 220" data-max-travel="24"><rect id="pupilLDot" x="184" y="208" width="24" height="24" fill="#20181F"/></g><g id="pupilR" data-eye-center="316 220" data-max-travel="24"><rect id="pupilRDot" x="304" y="208" width="24" height="24" fill="#20181F"/></g>
+    </g>
+    <g id="eyelids">
+      <g id="lidLTop"><rect x="160" y="184" width="72" height="72" fill="#C8D8E8"/><rect x="184" y="208" width="24" height="24" fill="#20181F"/><rect x="160" y="232" width="24" height="24" fill="#20181F"/><rect x="208" y="232" width="24" height="24" fill="#20181F"/></g><g id="lidLBottom" opacity="0"><rect x="160" y="232" width="72" height="24" fill="#C8D8E8"/></g><g id="lidRTop"><rect x="280" y="184" width="72" height="72" fill="#C8D8E8"/><rect x="304" y="208" width="24" height="24" fill="#20181F"/><rect x="280" y="232" width="24" height="24" fill="#20181F"/><rect x="328" y="232" width="24" height="24" fill="#20181F"/></g><g id="lidRBottom" opacity="0"><rect x="280" y="232" width="72" height="24" fill="#C8D8E8"/></g>
+    </g>
+    <g id="mouth">
+      <g id="mouthShape"><rect x="208" y="256" width="24" height="24" fill="#20181F"/><rect x="232" y="256" width="24" height="24" fill="#20181F"/><rect x="256" y="256" width="24" height="24" fill="#20181F"/><rect x="280" y="256" width="24" height="24" fill="#20181F"/><rect x="208" y="280" width="24" height="24" fill="#20181F"/><rect x="232" y="280" width="24" height="24" fill="#FF6F8F"/><rect x="256" y="280" width="24" height="24" fill="#FF6F8F"/><rect x="280" y="280" width="24" height="24" fill="#20181F"/></g>
+    </g>
+  </g>
+  <g id="fx">
+    <rect x="64" y="64" width="24" height="24" fill="#20181F"/>
+        <rect x="88" y="64" width="24" height="24" fill="#FFD030"/>
+        <rect x="112" y="64" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="64" width="24" height="24" fill="#20181F"/>
+        <rect x="376" y="64" width="24" height="24" fill="#FFD030"/>
+        <rect x="400" y="64" width="24" height="24" fill="#20181F"/>
+        <rect x="64" y="88" width="48" height="24" fill="#20181F"/>
+        <rect x="328" y="88" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="88" width="72" height="24" fill="#FFD030"/>
+        <rect x="424" y="88" width="24" height="24" fill="#20181F"/>
+        <rect x="64" y="112" width="24" height="24" fill="#FFFFFF"/>
+        <rect x="88" y="112" width="24" height="24" fill="#20181F"/>
+        <rect x="352" y="112" width="24" height="24" fill="#20181F"/>
+        <rect x="376" y="112" width="24" height="24" fill="#FFD030"/>
+        <rect x="400" y="112" width="24" height="24" fill="#20181F"/>
+        <rect x="64" y="136" width="24" height="24" fill="#20181F"/>
+        <rect x="376" y="136" width="24" height="24" fill="#20181F"/>
+  </g>
+</svg>
