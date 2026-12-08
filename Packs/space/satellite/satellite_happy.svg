@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>satellite — happy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 397) rotate(0) scale(0.836 0.836) translate(-256 -405)">
+    <g id="parts">
+      <path id="panelL" d="M74 206 H178 Q188 206 188 216 V366 Q188 376 178 376 H74 Q64 376 64 366 V216 Q64 206 74 206 Z" fill="#2F4BD6" stroke="#2B2F6B" stroke-width="12" stroke-linejoin="round"/>
+      <path id="panelR" d="M334 206 H438 Q448 206 448 216 V366 Q448 376 438 376 H334 Q324 376 324 366 V216 Q324 206 334 206 Z" fill="#2F4BD6" stroke="#2B2F6B" stroke-width="12" stroke-linejoin="round"/>
+      <path id="solarLv1" d="M105.3 206 V376" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarLv2" d="M146.6 206 V376" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarLh1" d="M64 248.5 H188" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarLh2" d="M64 291.0 H188" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarLh3" d="M64 333.5 H188" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarRv1" d="M365.3 206 V376" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarRv2" d="M406.6 206 V376" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarRh1" d="M324 248.5 H448" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarRh2" d="M324 291.0 H448" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="solarRh3" d="M324 333.5 H448" fill="none" stroke="#8FA4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="antenna" d="M256 176 V128" stroke="#2B2F6B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle id="antennaTip" cx="256" cy="116" r="14" fill="#FFD45A" stroke="#2B2F6B" stroke-width="8.4"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M218 176 H294 Q316 176 316 198 V383 Q316 405 294 405 H218 Q196 405 196 383 V198 Q196 176 218 176 Z" fill="#E6E9F7"/>
+      <path id="panelLine" d="M206 366 H306" fill="none" stroke="#B9C0E0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="bodyOutline" d="M218 176 H294 Q316 176 316 198 V383 Q316 405 294 405 H218 Q196 405 196 383 V198 Q196 176 218 176 Z" fill="none" stroke="#2B2F6B" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="204" cy="300" rx="11" ry="6" fill="#FF8FB0" opacity="0.95"/>
+      <ellipse id="cheekR" cx="308" cy="300" rx="11" ry="6" fill="#FF8FB0" opacity="0.95"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="222" cy="262" r="25.2" fill="#FFFFFF" stroke="#2B2F6B" stroke-width="7"/>
+      <circle id="eyeR" cx="290" cy="262" r="25.2" fill="#FFFFFF" stroke="#2B2F6B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="222 262" data-max-travel="2.9"><circle id="pupilLDot" cx="222" cy="262.3" r="16.8" fill="#1E1A3A"/><circle id="pupilLGlint" cx="216.6" cy="256.2" r="5.7" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="290 262" data-max-travel="2.9"><circle id="pupilRDot" cx="290" cy="262.3" r="16.8" fill="#1E1A3A"/><circle id="pupilRGlint" cx="284.6" cy="256.2" r="5.7" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M211 239.3 A25.2 25.2 0 0 1 233 239.3 Z" fill="#E6E9F7" stroke="#2B2F6B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M198.9 272.1 A25.2 25.2 0 0 1 245.1 272.1 Z" fill="#E6E9F7" stroke="#2B2F6B" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRTop" d="M279 239.3 A25.2 25.2 0 0 1 301 239.3 Z" fill="#E6E9F7" stroke="#2B2F6B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M266.9 272.1 A25.2 25.2 0 0 1 313.1 272.1 Z" fill="#E6E9F7" stroke="#2B2F6B" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M241.6 310 L270.4 310 C269.2 332.8 242.8 332.8 241.6 310 Z" fill="#3A1F4A" stroke="#2B2F6B" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="256" cy="322.5" rx="7.2" ry="3.1" fill="#FF8FA3"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#FFD45A" stroke="#2B2F6B" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#FFD45A" stroke="#2B2F6B" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#FFD45A" stroke="#2B2F6B" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

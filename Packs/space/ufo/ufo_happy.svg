@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>ufo — happy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 397) rotate(0) scale(0.877 0.877) translate(-256 -405)">
+    <g id="parts">
+      
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 236 C368 236 444 262 444 292 C444 324 368 352 256 352 C144 352 68 324 68 292 C68 262 144 236 256 236 Z" fill="#3A3F7A"/>
+      <circle id="ufoLight0" cx="136" cy="312" r="13" fill="#FFD45A" stroke="#C9D2FF" stroke-width="5"/><circle id="ufoLight1" cx="256" cy="312" r="13" fill="#FFD45A" stroke="#C9D2FF" stroke-width="5"/><circle id="ufoLight2" cx="376" cy="312" r="13" fill="#FFD45A" stroke="#C9D2FF" stroke-width="5"/>
+      <path id="bodyOutline" d="M256 236 C368 236 444 262 444 292 C444 324 368 352 256 352 C144 352 68 324 68 292 C68 262 144 236 256 236 Z" fill="none" stroke="#C9D2FF" stroke-width="12" stroke-linejoin="round"/>
+      <path id="dome" d="M166 262 C166 128 346 128 346 262 Z" fill="#8FE3FF" stroke="#C9D2FF" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="184" cy="238" rx="13" ry="7" fill="#FF8FB0" opacity="0.95"/>
+      <ellipse id="cheekR" cx="328" cy="238" rx="13" ry="7" fill="#FF8FB0" opacity="0.95"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="218" cy="204" r="27.3" fill="#FFFFFF" stroke="#C9D2FF" stroke-width="7"/>
+      <circle id="eyeR" cx="294" cy="204" r="27.3" fill="#FFFFFF" stroke="#C9D2FF" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="218 204" data-max-travel="3.9"><circle id="pupilLDot" cx="218" cy="204.4" r="17.9" fill="#1E1A3A"/><circle id="pupilLGlint" cx="212.3" cy="197.9" r="6.1" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="294 204" data-max-travel="3.9"><circle id="pupilRDot" cx="294" cy="204.4" r="17.9" fill="#1E1A3A"/><circle id="pupilRGlint" cx="288.3" cy="197.9" r="6.1" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M206.1 179.4 A27.3 27.3 0 0 1 229.9 179.4 Z" fill="#8FE3FF" stroke="#C9D2FF" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M193 214.9 A27.3 27.3 0 0 1 243 214.9 Z" fill="#8FE3FF" stroke="#C9D2FF" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRTop" d="M282.1 179.4 A27.3 27.3 0 0 1 305.9 179.4 Z" fill="#8FE3FF" stroke="#C9D2FF" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M269 214.9 A27.3 27.3 0 0 1 319 214.9 Z" fill="#8FE3FF" stroke="#C9D2FF" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M240.4 246 L271.6 246 C270.3 270.7 241.7 270.7 240.4 246 Z" fill="#3A1F4A" stroke="#C9D2FF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="256" cy="259.5" rx="7.8" ry="3.4" fill="#FF8FA3"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#FFD45A" stroke="#C9D2FF" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#FFD45A" stroke="#C9D2FF" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#FFD45A" stroke="#C9D2FF" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

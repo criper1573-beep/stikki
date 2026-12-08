@@ -1,0 +1,242 @@
+{
+  "id": "space",
+  "name": "Космос",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "космос"
+  ],
+  "characters": [
+    "rocket",
+    "planet",
+    "moon",
+    "sun",
+    "star",
+    "comet",
+    "ufo",
+    "astronaut",
+    "satellite",
+    "blackhole",
+    "rover",
+    "meteor"
+  ],
+  "characterInfo": [
+    {
+      "id": "rocket",
+      "name": "Ракета",
+      "idea": "Светлая ракета с красным носом, красными плавниками и оранжево-жёлтым пламенем.",
+      "colors": [
+        "#EEF1FA",
+        "#2B2F6B"
+      ],
+      "files": {
+        "idle": "rocket/rocket_idle.svg",
+        "happy": "rocket/rocket_happy.svg",
+        "bored": "rocket/rocket_bored.svg",
+        "sleepy": "rocket/rocket_sleepy.svg",
+        "alert": "rocket/rocket_alert.svg"
+      },
+      "preview": "rocket/rocket.svg",
+      "emotionsSheet": "rocket/rocket_emotions.png"
+    },
+    {
+      "id": "planet",
+      "name": "Планета",
+      "idea": "Фиолетовая планета с золотым кольцом и полосой.",
+      "colors": [
+        "#7B5CF0",
+        "#3A2486"
+      ],
+      "files": {
+        "idle": "planet/planet_idle.svg",
+        "happy": "planet/planet_happy.svg",
+        "bored": "planet/planet_bored.svg",
+        "sleepy": "planet/planet_sleepy.svg",
+        "alert": "planet/planet_alert.svg"
+      },
+      "preview": "planet/planet.svg",
+      "emotionsSheet": "planet/planet_emotions.png"
+    },
+    {
+      "id": "moon",
+      "name": "Луна",
+      "idea": "Кремовый полумесяц с кратерами.",
+      "colors": [
+        "#F3EBCF",
+        "#8C7A45"
+      ],
+      "files": {
+        "idle": "moon/moon_idle.svg",
+        "happy": "moon/moon_happy.svg",
+        "bored": "moon/moon_bored.svg",
+        "sleepy": "moon/moon_sleepy.svg",
+        "alert": "moon/moon_alert.svg"
+      },
+      "preview": "moon/moon.svg",
+      "emotionsSheet": "moon/moon_emotions.png"
+    },
+    {
+      "id": "sun",
+      "name": "Солнце",
+      "idea": "Золотое солнце с двенадцатью лучами.",
+      "colors": [
+        "#FFC233",
+        "#B86E00"
+      ],
+      "files": {
+        "idle": "sun/sun_idle.svg",
+        "happy": "sun/sun_happy.svg",
+        "bored": "sun/sun_bored.svg",
+        "sleepy": "sun/sun_sleepy.svg",
+        "alert": "sun/sun_alert.svg"
+      },
+      "preview": "sun/sun.svg",
+      "emotionsSheet": "sun/sun_emotions.png"
+    },
+    {
+      "id": "star",
+      "name": "Звезда",
+      "idea": "Жёлтая пятиконечная звезда.",
+      "colors": [
+        "#FFE066",
+        "#C28A00"
+      ],
+      "files": {
+        "idle": "star/star_idle.svg",
+        "happy": "star/star_happy.svg",
+        "bored": "star/star_bored.svg",
+        "sleepy": "star/star_sleepy.svg",
+        "alert": "star/star_alert.svg"
+      },
+      "preview": "star/star.svg",
+      "emotionsSheet": "star/star_emotions.png"
+    },
+    {
+      "id": "comet",
+      "name": "Комета",
+      "idea": "Бирюзовая комета с сиреневым хвостом.",
+      "colors": [
+        "#3FD1C5",
+        "#15706A"
+      ],
+      "files": {
+        "idle": "comet/comet_idle.svg",
+        "happy": "comet/comet_happy.svg",
+        "bored": "comet/comet_bored.svg",
+        "sleepy": "comet/comet_sleepy.svg",
+        "alert": "comet/comet_alert.svg"
+      },
+      "preview": "comet/comet.svg",
+      "emotionsSheet": "comet/comet_emotions.png"
+    },
+    {
+      "id": "ufo",
+      "name": "НЛО",
+      "idea": "Индиговая летающая тарелка со светлым контуром, голубым куполом и жёлтыми огнями.",
+      "colors": [
+        "#3A3F7A",
+        "#C9D2FF"
+      ],
+      "files": {
+        "idle": "ufo/ufo_idle.svg",
+        "happy": "ufo/ufo_happy.svg",
+        "bored": "ufo/ufo_bored.svg",
+        "sleepy": "ufo/ufo_sleepy.svg",
+        "alert": "ufo/ufo_alert.svg"
+      },
+      "preview": "ufo/ufo.svg",
+      "emotionsSheet": "ufo/ufo_emotions.png"
+    },
+    {
+      "id": "astronaut",
+      "name": "Космонавт",
+      "idea": "Космонавт в белом скафандре с тёмным визором и ранцем.",
+      "colors": [
+        "#F4F6FC",
+        "#2E3566"
+      ],
+      "files": {
+        "idle": "astronaut/astronaut_idle.svg",
+        "happy": "astronaut/astronaut_happy.svg",
+        "bored": "astronaut/astronaut_bored.svg",
+        "sleepy": "astronaut/astronaut_sleepy.svg",
+        "alert": "astronaut/astronaut_alert.svg"
+      },
+      "preview": "astronaut/astronaut.svg",
+      "emotionsSheet": "astronaut/astronaut_emotions.png"
+    },
+    {
+      "id": "satellite",
+      "name": "Спутник",
+      "idea": "Спутник: светлый корпус и две синие солнечные панели, антенна.",
+      "colors": [
+        "#E6E9F7",
+        "#2B2F6B"
+      ],
+      "files": {
+        "idle": "satellite/satellite_idle.svg",
+        "happy": "satellite/satellite_happy.svg",
+        "bored": "satellite/satellite_bored.svg",
+        "sleepy": "satellite/satellite_sleepy.svg",
+        "alert": "satellite/satellite_alert.svg"
+      },
+      "preview": "satellite/satellite.svg",
+      "emotionsSheet": "satellite/satellite_emotions.png"
+    },
+    {
+      "id": "blackhole",
+      "name": "Чёрная дыра",
+      "idea": "Чёрная дыра: тёмный центр, светлое кольцо и оранжевый диск.",
+      "colors": [
+        "#1B1533",
+        "#F2C14E"
+      ],
+      "files": {
+        "idle": "blackhole/blackhole_idle.svg",
+        "happy": "blackhole/blackhole_happy.svg",
+        "bored": "blackhole/blackhole_bored.svg",
+        "sleepy": "blackhole/blackhole_sleepy.svg",
+        "alert": "blackhole/blackhole_alert.svg"
+      },
+      "preview": "blackhole/blackhole.svg",
+      "emotionsSheet": "blackhole/blackhole_emotions.png"
+    },
+    {
+      "id": "rover",
+      "name": "Марсоход",
+      "idea": "Коралловый марсоход на трёх тёмных колёсах с мачтой-камерой.",
+      "colors": [
+        "#E8704A",
+        "#7A2E16"
+      ],
+      "files": {
+        "idle": "rover/rover_idle.svg",
+        "happy": "rover/rover_happy.svg",
+        "bored": "rover/rover_bored.svg",
+        "sleepy": "rover/rover_sleepy.svg",
+        "alert": "rover/rover_alert.svg"
+      },
+      "preview": "rover/rover.svg",
+      "emotionsSheet": "rover/rover_emotions.png"
+    },
+    {
+      "id": "meteor",
+      "name": "Метеорит",
+      "idea": "Коричневый метеорит с огненным хвостом.",
+      "colors": [
+        "#8C6A5A",
+        "#3E2A24"
+      ],
+      "files": {
+        "idle": "meteor/meteor_idle.svg",
+        "happy": "meteor/meteor_happy.svg",
+        "bored": "meteor/meteor_bored.svg",
+        "sleepy": "meteor/meteor_sleepy.svg",
+        "alert": "meteor/meteor_alert.svg"
+      },
+      "preview": "meteor/meteor.svg",
+      "emotionsSheet": "meteor/meteor_emotions.png"
+    }
+  ]
+}

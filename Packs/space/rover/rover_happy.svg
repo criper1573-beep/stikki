@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>rover — happy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 397) rotate(0) scale(0.938 0.938) translate(-256 -405)">
+    <g id="parts">
+      <circle id="wheel0" cx="150" cy="366" r="36" fill="#3B3550" stroke="#7A2E16" stroke-width="12"/><circle id="hub0" cx="150" cy="366" r="12" fill="#C9C3DC"/><circle id="wheel1" cx="256" cy="366" r="36" fill="#3B3550" stroke="#7A2E16" stroke-width="12"/><circle id="hub1" cx="256" cy="366" r="12" fill="#C9C3DC"/><circle id="wheel2" cx="362" cy="366" r="36" fill="#3B3550" stroke="#7A2E16" stroke-width="12"/><circle id="hub2" cx="362" cy="366" r="12" fill="#C9C3DC"/><path id="mast" d="M330 214 V150" stroke="#7A2E16" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect id="mastHead" x="306" y="124" width="50" height="30" rx="8" fill="#5FD0E6" stroke="#7A2E16" stroke-width="8.4"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M138 214 H374 Q400 214 400 240 V318 Q400 344 374 344 H138 Q112 344 112 318 V240 Q112 214 138 214 Z" fill="#E8704A"/>
+      <path id="panelSeam" d="M124 322 H388" fill="none" stroke="#C2522F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="bodyOutline" d="M138 214 H374 Q400 214 400 240 V318 Q400 344 374 344 H138 Q112 344 112 318 V240 Q112 214 138 214 Z" fill="none" stroke="#7A2E16" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="166" cy="296" rx="16" ry="9" fill="#FF8FB0" opacity="0.95"/>
+      <ellipse id="cheekR" cx="346" cy="296" rx="16" ry="9" fill="#FF8FB0" opacity="0.95"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="262" r="28.4" fill="#FFFFFF" stroke="#7A2E16" stroke-width="7"/>
+      <circle id="eyeR" cx="306" cy="262" r="28.4" fill="#FFFFFF" stroke="#7A2E16" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 262" data-max-travel="3.8"><circle id="pupilLDot" cx="206" cy="262.4" r="19" fill="#1E1A3A"/><circle id="pupilLGlint" cx="199.9" cy="255.5" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 262" data-max-travel="3.8"><circle id="pupilRDot" cx="306" cy="262.4" r="19" fill="#1E1A3A"/><circle id="pupilRGlint" cx="299.9" cy="255.5" r="6.5" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M193.6 236.5 A28.4 28.4 0 0 1 218.4 236.5 Z" fill="#E8704A" stroke="#7A2E16" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M180 273.3 A28.4 28.4 0 0 1 232 273.3 Z" fill="#E8704A" stroke="#7A2E16" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRTop" d="M293.6 236.5 A28.4 28.4 0 0 1 318.4 236.5 Z" fill="#E8704A" stroke="#7A2E16" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M280 273.3 A28.4 28.4 0 0 1 332 273.3 Z" fill="#E8704A" stroke="#7A2E16" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M239.2 306 L272.8 306 C271.4 332.6 240.6 332.6 239.2 306 Z" fill="#3A1F4A" stroke="#7A2E16" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="256" cy="320.6" rx="8.4" ry="3.6" fill="#FF8FA3"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#5FD0E6" stroke="#7A2E16" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#5FD0E6" stroke="#7A2E16" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#5FD0E6" stroke="#7A2E16" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>
