@@ -6,14 +6,14 @@
   </g>
   <g id="character" transform="translate(256 405) rotate(4) scale(0.865 0.798) translate(-256 -405)">
     <g id="parts">
-      <rect id="stand" x="232" y="346" width="48" height="44" rx="6" fill="#DDE3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
-      <rect id="standFoot" x="176" y="386" width="160" height="20" rx="10" fill="#DDE3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+      <rect id="stand" x="222" y="322" width="68" height="62" rx="6" fill="#DDE3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+      <rect id="standFoot" x="150" y="378" width="212" height="28" rx="12" fill="#DDE3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
     </g>
     <g id="body">
-      <path id="bodyShape" d="M108 110 H404 Q424 110 424 130 V326 Q424 346 404 346 H108 Q88 346 88 326 V130 Q88 110 108 110 Z" fill="#F5F6F8"/>
-      <rect id="screen" x="104" y="126" width="304" height="186" rx="10" fill="#E3F4F1"/>
-      <rect id="chinLed" x="244" y="322" width="24" height="8" rx="4" fill="#EC4899"/>
-      <path id="bodyOutline" d="M108 110 H404 Q424 110 424 130 V326 Q424 346 404 346 H108 Q88 346 88 326 V130 Q88 110 108 110 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+      <path id="bodyShape" d="M96 104 H416 Q436 104 436 124 V302 Q436 322 416 322 H96 Q76 322 76 302 V124 Q76 104 96 104 Z" fill="#F5F6F8"/>
+      <rect id="screen" x="92" y="118" width="328" height="178" rx="10" fill="#E3F4F1"/>
+      <rect id="chinLed" x="244" y="304" width="24" height="8" rx="4" fill="#EC4899"/>
+      <path id="bodyOutline" d="M96 104 H416 Q436 104 436 124 V302 Q436 322 416 322 H96 Q76 322 76 302 V124 Q76 104 96 104 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
       <ellipse id="cheekL" cx="160" cy="250" rx="18" ry="10" fill="#FF9FB2" opacity="0.5"/>

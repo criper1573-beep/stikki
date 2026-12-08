@@ -6,16 +6,16 @@
   </g>
   <g id="character" transform="translate(256 397) rotate(0) scale(0.796 0.796) translate(-256 -405)">
     <g id="parts">
-      <path id="laptopBase" d="M84 338 H428 L456 392 Q460 404 446 404 H66 Q52 404 56 392 Z" fill="#DDE3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
-      <rect id="trackpad" x="222" y="366" width="68" height="26" rx="6" fill="#DCEBFD" stroke="#3A4658" stroke-width="5.4" stroke-linejoin="round"/>
-      <rect id="keyRow" x="130" y="348" width="252" height="10" rx="5" fill="#EEF1F6"/>
-      <rect id="accentLed" x="398" y="350" width="26" height="7" rx="3.5" fill="#3B82F6"/>
+      <path id="laptopBase" d="M96 304 H416 L470 392 Q476 406 460 406 H52 Q36 406 42 392 Z" fill="#DDE3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+      <path id="trackpad" d="M214 362 H298 L304 392 H208 Z" fill="#DCEBFD" stroke="#3A4658" stroke-width="5.4" stroke-linejoin="round"/>
+      <path id="keyRow" d="M120 320 H392 L398 344 H114 Z" fill="#C3CDDB"/>
+      <path id="accentLed" d="M414 326 H440 L442 338 H416 Z" fill="#3B82F6"/>
     </g>
     <g id="body">
-      <path id="bodyShape" d="M138 112 H374 Q396 112 396 134 V316 Q396 338 374 338 H138 Q116 338 116 316 V134 Q116 112 138 112 Z" fill="#F7F8FA"/>
-      <rect id="screen" x="134" y="130" width="244" height="190" rx="12" fill="#DCEBFD"/>
-      <circle id="webcam" cx="256" cy="122" r="4" fill="#3A4658"/>
-      <path id="bodyOutline" d="M138 112 H374 Q396 112 396 134 V316 Q396 338 374 338 H138 Q116 338 116 316 V134 Q116 112 138 112 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+      <path id="bodyShape" d="M139.1 123.8 Q142 104 162 104 L350 104 Q370 104 372.9 123.8 L397.1 288.2 Q400 308 380 308 L132 308 Q112 308 114.9 288.2 Z" fill="#F7F8FA"/>
+      <path id="screen" d="M156.4 129.9 Q158 120 168 120 L344 120 Q354 120 355.6 129.9 L380.4 282.1 Q382 292 372 292 L140 292 Q130 292 131.6 282.1 Z" fill="#DCEBFD"/>
+      <circle id="webcam" cx="256" cy="112" r="4" fill="#3A4658"/>
+      <path id="bodyOutline" d="M139.1 123.8 Q142 104 162 104 L350 104 Q370 104 372.9 123.8 L397.1 288.2 Q400 308 380 308 L132 308 Q112 308 114.9 288.2 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
       <ellipse id="cheekL" cx="164" cy="258" rx="18" ry="10" fill="#FF9FB2" opacity="0.95"/>
