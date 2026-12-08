@@ -15,7 +15,7 @@
       <path id="bodyShade" d="M97 376 H415 V392 Q415 405 402 405 H110 Q97 405 97 392 Z" fill="#ABD886"/>
       <path id="bodyShine" d="M112 250 C112 238 116 230 124 226" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".6"/>
       <path id="bodyOutline" d="M94 214 H170 Q190 214 202 222 Q214 230 234 230 H418 V392 Q418 408 402 408 H110 Q94 408 94 392 Z" fill="none" stroke="#3E2F2B" stroke-width="11" stroke-linejoin="round"/>
-      <g id="detail"><circle id="badgeBg" cx="374" cy="146" r="42" fill="#FFFEFB" stroke="#3E2F2B" stroke-width="9.3"/><g id="badgeIcon"><rect x="345" y="118" width="58" height="56" rx="6" fill="#FFFFFF" stroke="#3E2F2B" stroke-width="6"/><rect x="351" y="126" width="14" height="30" rx="3" fill="#6FB04E"/><rect x="367" y="126" width="14" height="20" rx="3" fill="#F2A65A"/><rect x="383" y="126" width="14" height="40" rx="3" fill="#6FB04E"/></g></g>
+      <g id="detail"><circle id="badgeBg" cx="330" cy="168" r="76" fill="#FFFEFB" stroke="#3E2F2B" stroke-width="9.3"/><g id="badgeIcon"><rect x="274" y="122" width="32" height="72" rx="9" fill="#6FB04E" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round"/><rect x="314" y="122" width="32" height="44" rx="9" fill="#F2A65A" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round"/><rect x="354" y="122" width="32" height="92" rx="9" fill="#6FB04E" stroke="#3E2F2B" stroke-width="7" stroke-linejoin="round"/></g></g>
     </g>
     <g id="cheeks">
       <ellipse id="cheekL" cx="156" cy="344" rx="21" ry="12" fill="#FF8FA3" opacity="0.5"/>

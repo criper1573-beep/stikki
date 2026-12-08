@@ -31,10 +31,10 @@
       <g id="pupilR" data-eye-center="308 258" data-max-travel="14.3"><circle id="pupilRDot" cx="308" cy="258" r="14.4" fill="#3A2323"/><circle id="pupilRGlint" cx="303.4" cy="252.8" r="4.9" fill="#FFFFFF"/></g>
     </g>
     <g id="eyelids">
-      <path id="lidLTop" d="M189.1 227.2 A34.2 34.2 0 0 1 218.9 227.2 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <path id="lidLBottom" d="M189.1 288.8 A34.2 34.2 0 0 1 218.9 288.8 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <path id="lidRTop" d="M293.1 227.2 A34.2 34.2 0 0 1 322.9 227.2 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <path id="lidRBottom" d="M293.1 288.8 A34.2 34.2 0 0 1 322.9 288.8 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLTop" d="M189.1 227.2 A34.2 34.2 0 0 1 218.9 227.2 Z" fill="#F3EBDD" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M189.1 288.8 A34.2 34.2 0 0 1 218.9 288.8 Z" fill="#F3EBDD" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M293.1 227.2 A34.2 34.2 0 0 1 322.9 227.2 Z" fill="#F3EBDD" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M293.1 288.8 A34.2 34.2 0 0 1 322.9 288.8 Z" fill="#F3EBDD" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
     </g>
     <g id="mouth">
       <ellipse id="mouthShape" cx="256" cy="344.1" rx="10.2" ry="14.3" fill="#7A2E3E" stroke="#4A2E2E" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>

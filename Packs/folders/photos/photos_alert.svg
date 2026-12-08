@@ -15,7 +15,7 @@
       <path id="bodyShade" d="M97 376 H415 V392 Q415 405 402 405 H110 Q97 405 97 392 Z" fill="#F8B196"/>
       <path id="bodyShine" d="M112 250 C112 238 116 230 124 226" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".6"/>
       <path id="bodyOutline" d="M94 214 H170 Q190 214 202 222 Q214 230 234 230 H418 V392 Q418 408 402 408 H110 Q94 408 94 392 Z" fill="none" stroke="#3E2F2B" stroke-width="11" stroke-linejoin="round"/>
-      <g id="detail"><circle id="badgeBg" cx="374" cy="146" r="42" fill="#FFFEFB" stroke="#3E2F2B" stroke-width="9.3"/><g id="badgeIcon"><path d="M 343 130 L 401 122 L 407 166 L 349 174 Z" fill="#FFFFFF" stroke="#3E2F2B" stroke-width="6" stroke-linejoin="round"/><path d="M 349 136 L 395 129 L 400 160 L 354 167 Z" fill="#BFE0F7"/><circle cx="387" cy="138" r="5" fill="#FFD34D"/><path d="M 355 166 L 367 147 L 377 157 L 385 149 L 399 159 L 354 167 Z" fill="#6FA8DC"/></g></g>
+      <g id="detail"><circle id="badgeBg" cx="330" cy="168" r="76" fill="#FFFEFB" stroke="#3E2F2B" stroke-width="9.3"/><g id="badgeIcon"><path d="M 278 138 L 376 126 L 386 202 L 288 214 Z" fill="#FFFFFF" stroke="#3E2F2B" stroke-width="9" stroke-linejoin="round"/><path d="M 288 149 L 368 139 L 376 193 L 296 203 Z" fill="#BFE0F7"/><circle cx="354" cy="154" r="9" fill="#FFD34D"/><path d="M 297 202 L 317 170 L 333 186 L 347 172 L 375 192 L 296 203 Z" fill="#6FA8DC"/></g></g>
     </g>
     <g id="cheeks">
       <ellipse id="cheekL" cx="156" cy="344" rx="21" ry="12" fill="#FF8FA3" opacity="0.35"/>
