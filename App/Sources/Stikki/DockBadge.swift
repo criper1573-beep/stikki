@@ -20,7 +20,9 @@ enum DockBadgeReader {
         }
         var counts: [String: Int] = [:]
         for item in list {
-            let child = item as AXUIElement
+            let object = item as AnyObject
+            guard CFGetTypeID(object) == AXUIElementGetTypeID() else { continue }
+            let child = unsafeBitCast(object, to: AXUIElement.self)
             var urlRaw: CFTypeRef?
             AXUIElementCopyAttributeValue(child, kAXURLAttribute as CFString, &urlRaw)
             guard let url = url(from: urlRaw), url.pathExtension.lowercased() == "app" else { continue }
