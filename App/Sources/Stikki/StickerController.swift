@@ -28,12 +28,12 @@ final class StickerController: NSObject {
         self.record = record
         self.owner = owner
         panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: chrome.windowWidth, height: chrome.windowHeight),
+            contentRect: NSRect(x: 0, y: 0, width: CGFloat(chrome.windowWidth), height: CGFloat(chrome.windowHeight)),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
-        canvas = StickerCanvas(frame: NSRect(x: 0, y: 0, width: chrome.windowWidth, height: chrome.windowHeight))
+        canvas = StickerCanvas(frame: NSRect(x: 0, y: 0, width: CGFloat(chrome.windowWidth), height: CGFloat(chrome.windowHeight)))
         super.init()
         captionTextSize = CGFloat(textSize)
         panel.title = record.displayName
@@ -215,10 +215,10 @@ final class StickerController: NSObject {
         let chrome = StickerChrome.layout(characterSide: side, textSize: Double(captionTextSize))
         let center = NSPoint(x: panel.frame.midX, y: panel.frame.midY)
         let frame = NSRect(
-            x: center.x - chrome.windowWidth / 2,
-            y: center.y - chrome.windowHeight / 2,
-            width: chrome.windowWidth,
-            height: chrome.windowHeight
+            x: center.x - CGFloat(chrome.windowWidth) / 2,
+            y: center.y - CGFloat(chrome.windowHeight) / 2,
+            width: CGFloat(chrome.windowWidth),
+            height: CGFloat(chrome.windowHeight)
         )
         record.side = side
         panel.setFrame(frame, display: true)
@@ -233,10 +233,10 @@ final class StickerController: NSObject {
         let chrome = StickerChrome.layout(characterSide: side, textSize: textSize)
         let current = panel.frame
         let next = NSRect(
-            x: current.midX - chrome.windowWidth / 2,
-            y: current.midY - chrome.windowHeight / 2,
-            width: chrome.windowWidth,
-            height: chrome.windowHeight
+            x: current.midX - CGFloat(chrome.windowWidth) / 2,
+            y: current.midY - CGFloat(chrome.windowHeight) / 2,
+            width: CGFloat(chrome.windowWidth),
+            height: CGFloat(chrome.windowHeight)
         )
         let changed = !record.matchDesktop
             || abs(current.width - next.width) > 0.5
@@ -255,15 +255,15 @@ final class StickerController: NSObject {
     func ensureLabelBelow() {
         let chrome = StickerChrome.layout(characterSide: record.side, textSize: Double(captionTextSize))
         let frame = panel.frame
-        if abs(frame.width - chrome.windowWidth) < 1, frame.height + 0.5 >= chrome.windowHeight {
+        if abs(frame.width - CGFloat(chrome.windowWidth)) < 1, frame.height + 0.5 >= CGFloat(chrome.windowHeight) {
             layoutCaption()
             return
         }
         let next = NSRect(
             x: frame.minX,
-            y: frame.minY - (chrome.windowHeight - frame.height),
-            width: chrome.windowWidth,
-            height: chrome.windowHeight
+            y: frame.minY - (CGFloat(chrome.windowHeight) - frame.height),
+            width: CGFloat(chrome.windowWidth),
+            height: CGFloat(chrome.windowHeight)
         )
         panel.setFrame(next, display: true)
         layoutCaption()
@@ -348,9 +348,9 @@ final class StickerController: NSObject {
     func layoutCaption() {
         applyCaptionStyle()
         let chrome = StickerChrome.layout(characterSide: max(record.side, 1), textSize: Double(captionTextSize))
-        let labelHeight = chrome.labelHeight
-        canvas.labelStrip = labelHeight + chrome.gap
-        caption.frame = NSRect(x: 2, y: 0, width: max(1, panel.frame.width - 4), height: labelHeight)
+        let labelHeight = CGFloat(chrome.labelHeight)
+        canvas.labelStrip = labelHeight + CGFloat(chrome.gap)
+        caption.frame = NSRect(x: 2, y: 0, width: max(CGFloat(1), panel.frame.width - CGFloat(4)), height: labelHeight)
         canvas.needsLayout = true
         canvas.layoutSubtreeIfNeeded()
     }
