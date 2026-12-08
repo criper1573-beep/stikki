@@ -1,0 +1,242 @@
+{
+  "id": "tech",
+  "name": "Техника",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "техника"
+  ],
+  "characters": [
+    "laptop",
+    "phone",
+    "headphones",
+    "keyboard",
+    "mouse",
+    "monitor",
+    "camera",
+    "gamepad",
+    "usb",
+    "router",
+    "battery",
+    "bulb"
+  ],
+  "characterInfo": [
+    {
+      "id": "laptop",
+      "name": "Ноутбук",
+      "idea": "Светлый ноутбук: голубой экран-лицо, клавиатурная база с тачпадом и синий индикатор.",
+      "colors": [
+        "#F7F8FA",
+        "#3B82F6"
+      ],
+      "files": {
+        "idle": "laptop/laptop_idle.svg",
+        "happy": "laptop/laptop_happy.svg",
+        "bored": "laptop/laptop_bored.svg",
+        "sleepy": "laptop/laptop_sleepy.svg",
+        "alert": "laptop/laptop_alert.svg"
+      },
+      "preview": "laptop/laptop.svg",
+      "emotionsSheet": "laptop/laptop_emotions.png"
+    },
+    {
+      "id": "phone",
+      "name": "Телефон",
+      "idea": "Кремовый смартфон со скруглёнными углами, белый экран-лицо, динамик сверху и коралловая боковая кнопка.",
+      "colors": [
+        "#F4F1EC",
+        "#FF6B4A"
+      ],
+      "files": {
+        "idle": "phone/phone_idle.svg",
+        "happy": "phone/phone_happy.svg",
+        "bored": "phone/phone_bored.svg",
+        "sleepy": "phone/phone_sleepy.svg",
+        "alert": "phone/phone_alert.svg"
+      },
+      "preview": "phone/phone.svg",
+      "emotionsSheet": "phone/phone_emotions.png"
+    },
+    {
+      "id": "headphones",
+      "name": "Наушники",
+      "idea": "Накладные наушники: дужка, две чашки с фиолетовыми амбушюрами и светлый корпус-лицо между ними.",
+      "colors": [
+        "#F7F8FA",
+        "#8B5CF6"
+      ],
+      "files": {
+        "idle": "headphones/headphones_idle.svg",
+        "happy": "headphones/headphones_happy.svg",
+        "bored": "headphones/headphones_bored.svg",
+        "sleepy": "headphones/headphones_sleepy.svg",
+        "alert": "headphones/headphones_alert.svg"
+      },
+      "preview": "headphones/headphones.svg",
+      "emotionsSheet": "headphones/headphones_emotions.png"
+    },
+    {
+      "id": "keyboard",
+      "name": "Клавиатура",
+      "idea": "Широкая светлая клавиатура: два ряда крупных клавиш, одна оранжевая, лицо сверху.",
+      "colors": [
+        "#F3F4F6",
+        "#F59E0B"
+      ],
+      "files": {
+        "idle": "keyboard/keyboard_idle.svg",
+        "happy": "keyboard/keyboard_happy.svg",
+        "bored": "keyboard/keyboard_bored.svg",
+        "sleepy": "keyboard/keyboard_sleepy.svg",
+        "alert": "keyboard/keyboard_alert.svg"
+      },
+      "preview": "keyboard/keyboard.svg",
+      "emotionsSheet": "keyboard/keyboard_emotions.png"
+    },
+    {
+      "id": "mouse",
+      "name": "Мышка",
+      "idea": "Белая мышка яйцевидной формы с бирюзовым колёсиком и линией разделения кнопок.",
+      "colors": [
+        "#FBFAF7",
+        "#14B8A6"
+      ],
+      "files": {
+        "idle": "mouse/mouse_idle.svg",
+        "happy": "mouse/mouse_happy.svg",
+        "bored": "mouse/mouse_bored.svg",
+        "sleepy": "mouse/mouse_sleepy.svg",
+        "alert": "mouse/mouse_alert.svg"
+      },
+      "preview": "mouse/mouse.svg",
+      "emotionsSheet": "mouse/mouse_emotions.png"
+    },
+    {
+      "id": "monitor",
+      "name": "Монитор",
+      "idea": "Светлый монитор на ножке с подставкой, мятный экран-лицо и розовый индикатор.",
+      "colors": [
+        "#F5F6F8",
+        "#EC4899"
+      ],
+      "files": {
+        "idle": "monitor/monitor_idle.svg",
+        "happy": "monitor/monitor_happy.svg",
+        "bored": "monitor/monitor_bored.svg",
+        "sleepy": "monitor/monitor_sleepy.svg",
+        "alert": "monitor/monitor_alert.svg"
+      },
+      "preview": "monitor/monitor.svg",
+      "emotionsSheet": "monitor/monitor_emotions.png"
+    },
+    {
+      "id": "camera",
+      "name": "Камера",
+      "idea": "Кремовый фотоаппарат: крупный объектив с красным кольцом, видоискатель сверху и красная кнопка спуска.",
+      "colors": [
+        "#F6F3EC",
+        "#EF4444"
+      ],
+      "files": {
+        "idle": "camera/camera_idle.svg",
+        "happy": "camera/camera_happy.svg",
+        "bored": "camera/camera_bored.svg",
+        "sleepy": "camera/camera_sleepy.svg",
+        "alert": "camera/camera_alert.svg"
+      },
+      "preview": "camera/camera.svg",
+      "emotionsSheet": "camera/camera_emotions.png"
+    },
+    {
+      "id": "gamepad",
+      "name": "Геймпад",
+      "idea": "Светлый геймпад с двумя ручками, крестовиной слева и четырьмя кнопками справа, одна зелёная.",
+      "colors": [
+        "#F4F5F7",
+        "#22C55E"
+      ],
+      "files": {
+        "idle": "gamepad/gamepad_idle.svg",
+        "happy": "gamepad/gamepad_happy.svg",
+        "bored": "gamepad/gamepad_bored.svg",
+        "sleepy": "gamepad/gamepad_sleepy.svg",
+        "alert": "gamepad/gamepad_alert.svg"
+      },
+      "preview": "gamepad/gamepad.svg",
+      "emotionsSheet": "gamepad/gamepad_emotions.png"
+    },
+    {
+      "id": "usb",
+      "name": "Флешка",
+      "idea": "Белая флешка с металлическим разъёмом сверху и фиолетовой полосой на корпусе.",
+      "colors": [
+        "#F7F8FA",
+        "#6366F1"
+      ],
+      "files": {
+        "idle": "usb/usb_idle.svg",
+        "happy": "usb/usb_happy.svg",
+        "bored": "usb/usb_bored.svg",
+        "sleepy": "usb/usb_sleepy.svg",
+        "alert": "usb/usb_alert.svg"
+      },
+      "preview": "usb/usb.svg",
+      "emotionsSheet": "usb/usb_emotions.png"
+    },
+    {
+      "id": "router",
+      "name": "Роутер",
+      "idea": "Светлый роутер с двумя наклонными антеннами с голубыми наконечниками и рядом индикаторов.",
+      "colors": [
+        "#F8F7F3",
+        "#0EA5E9"
+      ],
+      "files": {
+        "idle": "router/router_idle.svg",
+        "happy": "router/router_happy.svg",
+        "bored": "router/router_bored.svg",
+        "sleepy": "router/router_sleepy.svg",
+        "alert": "router/router_alert.svg"
+      },
+      "preview": "router/router.svg",
+      "emotionsSheet": "router/router_emotions.png"
+    },
+    {
+      "id": "battery",
+      "name": "Батарейка",
+      "idea": "Светлая горизонтальная батарейка с выступом-контактом справа и тремя делениями заряда, два лаймовых.",
+      "colors": [
+        "#F5F6F8",
+        "#84CC16"
+      ],
+      "files": {
+        "idle": "battery/battery_idle.svg",
+        "happy": "battery/battery_happy.svg",
+        "bored": "battery/battery_bored.svg",
+        "sleepy": "battery/battery_sleepy.svg",
+        "alert": "battery/battery_alert.svg"
+      },
+      "preview": "battery/battery.svg",
+      "emotionsSheet": "battery/battery_emotions.png"
+    },
+    {
+      "id": "bulb",
+      "name": "Лампочка",
+      "idea": "Кремовая лампочка с жёлтой нитью накала и серым резьбовым цоколем.",
+      "colors": [
+        "#FFF9E8",
+        "#F5B400"
+      ],
+      "files": {
+        "idle": "bulb/bulb_idle.svg",
+        "happy": "bulb/bulb_happy.svg",
+        "bored": "bulb/bulb_bored.svg",
+        "sleepy": "bulb/bulb_sleepy.svg",
+        "alert": "bulb/bulb_alert.svg"
+      },
+      "preview": "bulb/bulb.svg",
+      "emotionsSheet": "bulb/bulb_emotions.png"
+    }
+  ]
+}

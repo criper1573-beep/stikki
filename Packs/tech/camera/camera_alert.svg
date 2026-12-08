@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>camera — alert</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.795 0.853) translate(-256 -405)">
+    <g id="parts">
+      <rect id="prism" x="196" y="126" width="120" height="46" rx="14" fill="#F6F3EC" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+      <rect id="shutter" x="352" y="140" width="44" height="28" rx="10" fill="#EF4444" stroke="#3A4658" stroke-width="7.2" stroke-linejoin="round"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M114 166 H398 Q428 166 428 196 V375 Q428 405 398 405 H114 Q84 405 84 375 V196 Q84 166 114 166 Z" fill="#F6F3EC"/>
+      <circle id="lensRing" cx="300" cy="326" r="62" fill="#E2E5EA" stroke="#3A4658" stroke-width="7.2"/>
+      <circle id="lens" cx="300" cy="326" r="45" fill="#2F3B4F" stroke="#3A4658" stroke-width="6.3"/>
+      <circle id="lensAccent" cx="300" cy="326" r="29" fill="none" stroke="#EF4444" stroke-width="8"/>
+      <circle id="lensGlint" cx="284" cy="310" r="8" fill="#FFFFFF" opacity=".8"/>
+      <rect id="flash" x="104" y="186" width="44" height="26" rx="8" fill="#F6F3EC" stroke="#3A4658" stroke-width="5.4" stroke-linejoin="round"/>
+      <path id="bodyOutline" d="M114 166 H398 Q428 166 428 196 V375 Q428 405 398 405 H114 Q84 405 84 375 V196 Q84 166 114 166 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="128" cy="240" rx="14" ry="8" fill="#FF9FB2" opacity="0.35"/>
+      <ellipse id="cheekR" cx="294" cy="240" rx="14" ry="8" fill="#FF9FB2" opacity="0.35"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="170" cy="214" r="28.5" fill="#FFFFFF" stroke="#3A4658" stroke-width="5"/>
+      <circle id="eyeR" cx="252" cy="214" r="28.5" fill="#FFFFFF" stroke="#3A4658" stroke-width="5"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="170 214" data-max-travel="12.5"><circle id="pupilLDot" cx="170" cy="214" r="11.5" fill="#22304A"/><circle id="pupilLGlint" cx="166.3" cy="209.9" r="3.9" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="252 214" data-max-travel="12.5"><circle id="pupilRDot" cx="252" cy="214" r="11.5" fill="#22304A"/><circle id="pupilRGlint" cx="248.3" cy="209.9" r="3.9" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M157.6 188.3 A28.5 28.5 0 0 1 182.4 188.3 Z" fill="#F6F3EC" stroke="#3A4658" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M157.6 239.7 A28.5 28.5 0 0 1 182.4 239.7 Z" fill="#F6F3EC" stroke="#3A4658" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M239.6 188.3 A28.5 28.5 0 0 1 264.4 188.3 Z" fill="#F6F3EC" stroke="#3A4658" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M239.6 239.7 A28.5 28.5 0 0 1 264.4 239.7 Z" fill="#F6F3EC" stroke="#3A4658" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="211" cy="256.3" rx="7.2" ry="10.1" fill="#2B3A55" stroke="#3A4658" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(8 -6)">
+    <rect x="394" y="96" width="20" height="50" rx="10" fill="#FF5A4E" stroke="#3A4658" stroke-width="5"/><circle cx="404" cy="168" r="11" fill="#FF5A4E" stroke="#3A4658" stroke-width="5"/><path d="M372 96 L360 80 M438 124 L452 116 M364 128 L346 126" fill="none" stroke="#3A4658" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

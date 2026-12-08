@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>keyboard — idle</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(0) scale(0.800 0.800) translate(-256 -405)">
+    <g id="parts">
+      
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M98 176 H414 Q440 176 440 202 V379 Q440 405 414 405 H98 Q72 405 72 379 V202 Q72 176 98 176 Z" fill="#F3F4F6"/>
+      <rect id="key00" x="98" y="314" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key01" x="150" y="314" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key02" x="202" y="314" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key03" x="254" y="314" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key04" x="306" y="314" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key05" x="358" y="314" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key10" x="98" y="356" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key11" x="150" y="356" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key12" x="202" y="356" width="40" height="30" rx="7" fill="#F59E0B" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key13" x="254" y="356" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key14" x="306" y="356" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect id="key15" x="358" y="356" width="40" height="30" rx="7" fill="#EEF1F6" stroke="#3A4658" stroke-width="4.5" stroke-linejoin="round"/>
+      <path id="bodyShine" d="M92 214 V204 Q92 194 102 194 H130" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      <path id="bodyOutline" d="M98 176 H414 Q440 176 440 202 V379 Q440 405 414 405 H98 Q72 405 72 379 V202 Q72 176 98 176 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="160" cy="272" rx="18" ry="10" fill="#FF9FB2" opacity="0.55"/>
+      <ellipse id="cheekR" cx="352" cy="272" rx="18" ry="10" fill="#FF9FB2" opacity="0.55"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="236" r="30" fill="#FFFFFF" stroke="#3A4658" stroke-width="6"/>
+      <circle id="eyeR" cx="306" cy="236" r="30" fill="#FFFFFF" stroke="#3A4658" stroke-width="6"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 236" data-max-travel="6"><circle id="pupilLDot" cx="206" cy="236" r="19" fill="#22304A"/><circle id="pupilLGlint" cx="199.9" cy="229.2" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 236" data-max-travel="6"><circle id="pupilRDot" cx="306" cy="236" r="19" fill="#22304A"/><circle id="pupilRGlint" cx="299.9" cy="229.2" r="6.5" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M192.9 209 A30 30 0 0 1 219.1 209 Z" fill="#F3F4F6" stroke="#3A4658" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M192.9 263 A30 30 0 0 1 219.1 263 Z" fill="#F3F4F6" stroke="#3A4658" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M292.9 209 A30 30 0 0 1 319.1 209 Z" fill="#F3F4F6" stroke="#3A4658" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M292.9 263 A30 30 0 0 1 319.1 263 Z" fill="#F3F4F6" stroke="#3A4658" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M240 284 Q256 301.6 272 284" fill="none" stroke="#3A4658" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>router — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(-3) scale(0.909 0.882) translate(-256 -405)">
+    <g id="parts">
+      <path id="antennaLOutline" d="M140 240 L112 104" fill="none" stroke="#3A4658" stroke-width="30.4" stroke-linecap="round" stroke-linejoin="round"/><path id="antennaL" d="M140 240 L112 104" fill="none" stroke="#E1E5EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="antennaROutline" d="M372 240 L400 104" fill="none" stroke="#3A4658" stroke-width="30.4" stroke-linecap="round" stroke-linejoin="round"/><path id="antennaR" d="M372 240 L400 104" fill="none" stroke="#E1E5EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="antennaTipL" cx="110" cy="98" r="12" fill="#0EA5E9" stroke="#3A4658" stroke-width="7.2"/>
+      <circle id="antennaTipR" cx="402" cy="98" r="12" fill="#0EA5E9" stroke="#3A4658" stroke-width="7.2"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M118 236 H394 Q428 236 428 270 V371 Q428 405 394 405 H118 Q84 405 84 371 V270 Q84 236 118 236 Z" fill="#F8F7F3"/>
+      <circle id="led0" cx="206" cy="372" r="9" fill="#0EA5E9" stroke="#3A4658" stroke-width="4"/><circle id="led1" cx="240" cy="372" r="9" fill="#0EA5E9" stroke="#3A4658" stroke-width="4"/><circle id="led2" cx="274" cy="372" r="9" fill="#0EA5E9" stroke="#3A4658" stroke-width="4"/><circle id="led3" cx="308" cy="372" r="9" fill="#E1E5EB" stroke="#3A4658" stroke-width="4"/>
+      <path id="bodyShine" d="M108 290 V276 Q108 262 122 260" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      <path id="bodyOutline" d="M118 236 H394 Q428 236 428 270 V371 Q428 405 394 405 H118 Q84 405 84 371 V270 Q84 236 118 236 Z" fill="none" stroke="#3A4658" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="160" cy="326" rx="18" ry="10" fill="#FF9FB2" opacity="0.3"/>
+      <ellipse id="cheekR" cx="352" cy="326" rx="18" ry="10" fill="#FF9FB2" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="296" r="29" fill="#FFFFFF" stroke="#3A4658" stroke-width="6"/>
+      <circle id="eyeR" cx="306" cy="296" r="29" fill="#FFFFFF" stroke="#3A4658" stroke-width="6"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 296" data-max-travel="6.9"><circle id="pupilLDot" cx="201.9" cy="298.1" r="17.1" fill="#22304A"/><circle id="pupilLGlint" cx="196.4" cy="291.9" r="5.8" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 296" data-max-travel="6.9"><circle id="pupilRDot" cx="301.9" cy="298.1" r="17.1" fill="#22304A"/><circle id="pupilRGlint" cx="296.4" cy="291.9" r="5.8" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M177.1 293.1 A29 29 0 0 1 234.9 293.1 Z" fill="#F8F7F3" stroke="#3A4658" stroke-width="6" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M193.4 322.1 A29 29 0 0 1 218.6 322.1 Z" fill="#F8F7F3" stroke="#3A4658" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M277.1 293.1 A29 29 0 0 1 334.9 293.1 Z" fill="#F8F7F3" stroke="#3A4658" stroke-width="6" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M293.4 322.1 A29 29 0 0 1 318.6 322.1 Z" fill="#F8F7F3" stroke="#3A4658" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M243.4 341 Q253 334 259 341 T269.5 339" fill="none" stroke="#3A4658" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#3A4658"/><circle cx="402" cy="120" r="6.5" fill="#3A4658"/><circle cx="424" cy="120" r="6.5" fill="#3A4658"/>
+  </g>
+</svg>
