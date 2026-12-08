@@ -1,4 +1,5 @@
 import AppKit
+import ObjectiveC
 import WebKit
 import StikkiCore
 
@@ -24,6 +25,11 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     private var maxTravel: Double = 0
     private var mask: [UInt8] = []
     private var measuredSize = CGSize.zero
+    private var loadedHTML = false
+    private var reportedMissing = false
+    var onMissing: (() -> Void)?
+
+    override var isOpaque: Bool { false }
 
     init(frame: NSRect, character: String, directory: URL) {
         self.character = character
@@ -33,26 +39,44 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = controller
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
+        configuration.processPool = WKProcessPool()
+        WebKitOcclusion.disable(on: configuration.preferences)
         webView = WKWebView(frame: frame, configuration: configuration)
         blinkClock = BlinkClock(now: CACurrentMediaTime(), unit: Double.random(in: 0...1))
         super.init(frame: frame)
         bridge.owner = self
         controller.add(bridge, name: "doll")
         wantsLayer = true
+        layer?.isOpaque = false
         layer?.backgroundColor = NSColor.clear.cgColor
         webView.wantsLayer = true
+        webView.layer?.isOpaque = false
         webView.layer?.backgroundColor = NSColor.clear.cgColor
         webView.underPageBackgroundColor = .clear
+        if webView.responds(to: Selector(("setDrawsBackground:"))) {
+            webView.setValue(false, forKey: "drawsBackground")
+        }
         webView.navigationDelegate = self
         webView.allowsMagnification = false
         webView.allowsBackForwardNavigationGestures = false
         webView.frame = bounds
         webView.autoresizingMask = [.width, .height]
         addSubview(webView)
-        webView.loadHTMLString(VectorDollPage.html, baseURL: directory)
     }
 
     required init?(coder: NSCoder) { return nil }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        guard window != nil else { return }
+        loadPageIfNeeded()
+    }
+
+    private func loadPageIfNeeded() {
+        guard !loadedHTML, bounds.width > 1, bounds.height > 1 else { return }
+        loadedHTML = true
+        webView.loadHTMLString(VectorDollPage.html, baseURL: directory)
+    }
 
     func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
         self.look = look
@@ -159,6 +183,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     override func layout() {
         super.layout()
         webView.frame = bounds
+        loadPageIfNeeded()
         guard pageReady, bounds.width > 1, bounds.size != measuredSize else { return }
         measuredSize = bounds.size
         webView.evaluateJavaScript("window.stikki&&window.stikki.remeasure()", completionHandler: nil)
@@ -193,9 +218,15 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
             character: character,
             mood: mood,
             fileExists: { FileManager.default.fileExists(atPath: $0.path) }
-        ) else { return }
+        ) else {
+            reportMissing("нет файла")
+            return
+        }
         if url == shownURL { return }
-        guard let svg = try? String(contentsOf: url, encoding: .utf8) else { return }
+        guard let svg = try? String(contentsOf: url, encoding: .utf8) else {
+            reportMissing(url.path)
+            return
+        }
         if shownURL == nil {
             push(svg, into: "layerA")
             front = "layerA"
@@ -209,6 +240,13 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         incoming = target
         fadeStarted = now
         shownURL = url
+    }
+
+    private func reportMissing(_ detail: String) {
+        guard !reportedMissing else { return }
+        reportedMissing = true
+        NSLog("Stikki: не открылся SVG %@: %@", character, detail)
+        onMissing?()
     }
 
     private func push(_ svg: String, into layer: String) {
@@ -251,6 +289,19 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
             return "\"\""
         }
         return literal
+    }
+}
+
+enum WebKitOcclusion {
+    /// A non-key panel at desktop level is treated as covered, and WebKit then stops painting.
+    static func disable(on preferences: WKPreferences) {
+        let selector = NSSelectorFromString("_setWebViewOcclusionDetectionEnabled:")
+        guard preferences.responds(to: selector),
+              let method = class_getInstanceMethod(type(of: preferences), selector)
+        else { return }
+        typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
+        let function = unsafeBitCast(method_getImplementation(method), to: Setter.self)
+        function(preferences, selector, false)
     }
 }
 
@@ -414,7 +465,7 @@ private enum VectorDollPage {
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
     <style>
-    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+    html, body { margin: 0; padding: 0; background: \(StickerWindowStyle.htmlBackground); overflow: hidden; width: 100%; height: 100%; }
     #stage { position: absolute; inset: 0; }
     .layer { position: absolute; inset: 0; opacity: 0; }
     .layer svg { width: 100%; height: 100%; display: block; }

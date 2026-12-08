@@ -1,1 +1,1 @@
-{"id":"studio","name":"Студия","version":1,"author":"Stikki","free":false,"characters":["quill", "mica", "nova", "ore", "puff"],"tags":["pro", "studio"]}
+{"id":"studio","name":"Студия","version":1,"author":"Stikki","free":false,"characters":["quill","mica","nova","ore","puff"],"tags":["pro","studio"],"characterInfo":[{"id":"quill","name":"Перо"},{"id":"mica","name":"Слюда"},{"id":"nova","name":"Нова"},{"id":"ore","name":"Руда"},{"id":"puff","name":"Облачко"}]}

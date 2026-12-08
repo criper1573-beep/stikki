@@ -1,1 +1,1 @@
-{"id":"starter","name":"Стартовый","version":1,"author":"Stikki","free":true,"characters":["mochi","boxy","fuzz","kiko","sprout"]}
+{"id":"starter","name":"Стартовый","version":1,"author":"Stikki","free":true,"characters":["mochi","boxy","fuzz","kiko","sprout"],"characterInfo":[{"id":"mochi","name":"Моти"},{"id":"boxy","name":"Бокси"},{"id":"fuzz","name":"Пушок"},{"id":"kiko","name":"Кико"},{"id":"sprout","name":"Росток"}]}

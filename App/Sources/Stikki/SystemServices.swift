@@ -75,6 +75,12 @@ enum AppLaunch {
             let opened = NSWorkspace.shared.open(url)
             finish(opened, opened ? nil : "Stikki: ссылка не открылась \(raw)")
         case .folder, .file:
+            if sticker.bookmarkBase64 == nil, let path = sticker.appPath, sticker.targetKind == .folder {
+                let url = URL(fileURLWithPath: path)
+                let opened = NSWorkspace.shared.open(url)
+                finish(opened, opened ? nil : "Stikki: не удалось открыть \(url.path)")
+                return
+            }
             guard let url = resolve(sticker) else {
                 finish(false, "Stikki: нет файла «\(sticker.displayName)»")
                 return

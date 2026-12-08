@@ -13,6 +13,7 @@ import StikkiCore
 /// The newer concurrency runtime does not set classic state-machine inputs.
 final class StickerCanvas: NSView {
     var onDrop: (([URL]) -> Void)?
+    var onDollFailed: (() -> Void)?
     private var surface: CharacterSurface?
     private let fallback = NSTextField(labelWithString: "")
 
@@ -29,6 +30,8 @@ final class StickerCanvas: NSView {
     }
 
     required init?(coder: NSCoder) { return nil }
+
+    override var isOpaque: Bool { false }
 
     func load(_ source: CharacterSource, dollDirectory: URL? = nil) {
         surface?.removeFromSuperview()
@@ -66,10 +69,14 @@ final class StickerCanvas: NSView {
                 mood: .idle,
                 fileExists: { FileManager.default.fileExists(atPath: $0.path) }
             ) != nil else {
+                NSLog("Stikki: не открылся SVG %@", name)
                 showFallback("Нет \(name)_idle.svg")
+                onDollFailed?()
                 return
             }
-            install(VectorDollView(frame: bounds, character: name, directory: directory))
+            let doll = VectorDollView(frame: bounds, character: name, directory: directory)
+            doll.onMissing = { [weak self] in self?.onDollFailed?() }
+            install(doll)
         }
     }
 
@@ -398,75 +405,70 @@ final class GifSequence {
     }
 }
 
-/// One display link for every sticker. Hidden, sleeping, and locked states stop it.
-/// `NSView.displayLink` is the macOS 14 path. The CVDisplayLink branch stays in the binary
-/// for the fallback the prototype asked for; the app uses the view link.
+/// One clock for every sticker. `NSView.displayLink` does not fire for a non-key panel at
+/// desktop level, so the pump is a CVDisplayLink (or a timer if that link cannot start).
+/// Occlusion does not stop it: WebKit was freezing the sleepy pose.
 final class FrameDriver: NSObject {
     var onFrame: (() -> Void)?
     private(set) var isRunning = false
-    private(set) weak var host: NSView?
-    private var link: CADisplayLink?
     private var cvLink: CVDisplayLink?
-    private var framesPerSecond: Double = 60
-    private var lastFire: CFTimeInterval = 0
-    private var throttle = false
-    private let useViewLink = true
+    private var timer: Timer?
+    private var framesPerSecond: Double = 30
+    private var pump = FramePump(framesPerSecond: 30)
 
     func setFramesPerSecond(_ fps: Double) {
-        framesPerSecond = max(1, fps)
-        let rate = Float(framesPerSecond)
-        link?.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
+        let next = max(1, fps)
+        guard next != framesPerSecond else { return }
+        framesPerSecond = next
+        pump.framesPerSecond = next
+        timer?.invalidate()
+        if timer != nil {
+            timer = makeTimer()
+        }
     }
 
-    func attach(to view: NSView) {
-        stop()
-        host = view
-        if useViewLink {
-            startViewLink(on: view)
-        } else {
-            startCVLink()
+    func start() {
+        guard !isRunning else { return }
+        pump = FramePump(framesPerSecond: framesPerSecond)
+        if startCVLink() {
+            isRunning = true
+            return
         }
-        isRunning = link != nil || cvLink != nil
+        timer = makeTimer()
+        isRunning = true
     }
 
     func stop() {
-        link?.invalidate()
-        link = nil
+        timer?.invalidate()
+        timer = nil
         if let cvLink {
             CVDisplayLinkStop(cvLink)
             self.cvLink = nil
         }
         isRunning = false
-        throttle = false
     }
 
-    private func startViewLink(on view: NSView) {
-        let link = view.displayLink(target: self, selector: #selector(step))
-        let rate = Float(framesPerSecond)
-        link.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
-        link.add(to: .main, forMode: .common)
-        self.link = link
-        throttle = false
+    private func makeTimer() -> Timer {
+        let timer = Timer(timeInterval: 1 / max(framesPerSecond, 1), repeats: true) { [weak self] _ in
+            self?.step(occluded: true)
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        return timer
     }
 
-    private func startCVLink() {
+    private func startCVLink() -> Bool {
         var link: CVDisplayLink?
-        guard CVDisplayLinkCreateWithActiveCGDisplays(&link) == kCVReturnSuccess, let link else { return }
+        guard CVDisplayLinkCreateWithActiveCGDisplays(&link) == kCVReturnSuccess, let link else { return false }
         let pointer = Unmanaged.passUnretained(self).toOpaque()
         CVDisplayLinkSetOutputCallback(link, frameDriverOutput, pointer)
-        CVDisplayLinkStart(link)
+        guard CVDisplayLinkStart(link) == kCVReturnSuccess else { return false }
         cvLink = link
-        throttle = true
+        return true
     }
 
     /// Visible to the display-link callback in this file. One callback serves every sticker.
-    @objc fileprivate func step() {
-        if throttle {
-            let now = CACurrentMediaTime()
-            let interval = 1 / max(framesPerSecond, 1)
-            if now - lastFire < interval * 0.85 { return }
-            lastFire = now
-        }
+    fileprivate func step(occluded: Bool) {
+        guard pump.tick(at: CACurrentMediaTime(), occluded: occluded) else { return }
         onFrame?()
     }
 }
@@ -485,7 +487,7 @@ private func frameDriverOutput(
     DispatchQueue.main.async {
         guard let raw = UnsafeMutableRawPointer(bitPattern: bits) else { return }
         let driver = Unmanaged<FrameDriver>.fromOpaque(raw).takeUnretainedValue()
-        driver.step()
+        driver.step(occluded: true)
     }
     return kCVReturnSuccess
 }

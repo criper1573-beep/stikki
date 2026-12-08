@@ -272,3 +272,37 @@ public enum PackLibrary {
         return OpeningAnimation.parse(raw)
     }
 }
+
+public struct GalleryEntry: Equatable {
+    public var packID: String
+    public var packName: String
+    public var characterID: String
+    public var title: String
+    public var locked: Bool
+
+    public init(packID: String, packName: String, characterID: String, title: String, locked: Bool) {
+        self.packID = packID
+        self.packName = packName
+        self.characterID = characterID
+        self.title = title
+        self.locked = locked
+    }
+}
+
+public enum GalleryCatalog {
+    /// Every loaded pack, in order. Paid packs stay in the list and are marked locked.
+    public static func entries(packs: [LoadedPack], isPro: Bool, bundledIDs: Set<String>) -> [GalleryEntry] {
+        packs.flatMap { pack in
+            let locked = !PackLibrary.allows(pack, isPro: isPro, bundledIDs: bundledIDs)
+            return pack.characters.map { character in
+                GalleryEntry(
+                    packID: pack.manifest.id,
+                    packName: pack.manifest.name,
+                    characterID: character.id,
+                    title: character.displayName,
+                    locked: locked
+                )
+            }
+        }
+    }
+}

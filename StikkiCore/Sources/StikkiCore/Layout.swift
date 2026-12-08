@@ -130,6 +130,65 @@ public enum LayoutMath {
     }
 }
 
+/// Desktop stickers sit in a grid from the top-right, like icons, and never collapse to 0×0.
+public enum DesktopGrid {
+    public static let standardSide: Double = 180
+    public static let gap: Double = 16
+    public static let margin: Double = 20
+    /// Bottom corners stay clear for a desk-bot sized window.
+    public static let cornerReserve: Double = 280
+
+    public static func resolvedSide(_ side: Double) -> Double {
+        guard side.isFinite, side >= 48, side <= 800 else { return standardSide }
+        return side
+    }
+
+    public static func frame(side: Double, screen: UnitRect, occupied: [UnitRect], cornerReserve: Double = DesktopGrid.cornerReserve) -> UnitRect {
+        let side = resolvedSide(side)
+        let corners = reservedCorners(screen, reserve: cornerReserve)
+        var column = 0
+        var row = 0
+        for _ in 0..<400 {
+            let x = screen.maxX - margin - side - Double(column) * (side + gap)
+            let y = screen.maxY - margin - side - Double(row) * (side + gap)
+            if y < screen.y - 0.5 { break }
+            if x < screen.x - 0.5 {
+                column = 0
+                row += 1
+                continue
+            }
+            let candidate = UnitRect(x: x, y: y, width: side, height: side)
+            let blocked = occupied.contains { intersects($0, candidate) } || corners.contains { intersects($0, candidate) }
+            if !blocked, screen.contains(candidate, epsilon: 1) {
+                return candidate
+            }
+            column += 1
+        }
+        return UnitRect(x: screen.maxX - margin - side, y: screen.maxY - margin - side, width: side, height: side)
+    }
+
+    private static func reservedCorners(_ screen: UnitRect, reserve: Double) -> [UnitRect] {
+        let width = min(reserve, max(0, screen.width / 2))
+        let height = min(reserve, max(0, screen.height / 2))
+        guard width > 1, height > 1 else { return [] }
+        return [
+            UnitRect(x: screen.x, y: screen.y, width: width, height: height),
+            UnitRect(x: screen.maxX - width, y: screen.y, width: width, height: height),
+        ]
+    }
+
+    private static func intersects(_ a: UnitRect, _ b: UnitRect) -> Bool {
+        a.x < b.maxX - 0.5 && b.x < a.maxX - 0.5 && a.y < b.maxY - 0.5 && b.y < a.maxY - 0.5
+    }
+}
+
+/// Shared by the panel and the page so a sticker window cannot turn opaque by accident.
+public enum StickerWindowStyle {
+    public static let isOpaque = false
+    public static let hasShadow = false
+    public static let htmlBackground = "transparent"
+}
+
 public enum FullScreenHeuristic {
     /// Menu bar and Dock both gone on a screen our app does not own.
     /// Also true when the user has hidden both bars, so the setting stays off unless they opt in.

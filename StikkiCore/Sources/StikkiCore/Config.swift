@@ -236,6 +236,8 @@ public struct StikkiConfig: Codable, Equatable {
     public var animationsPaused: Bool
     public var defaultSide: Double
     public var defaultStayOnTop: Bool
+    /// Every sticker draws above normal windows. Desktop level is the default.
+    public var stickersAboveWindows: Bool
 
     public init(
         version: Int = StikkiConfig.currentVersion,
@@ -257,7 +259,8 @@ public struct StikkiConfig: Codable, Equatable {
         didCompleteOnboarding: Bool = false,
         animationsPaused: Bool = false,
         defaultSide: Double = 180,
-        defaultStayOnTop: Bool = false
+        defaultStayOnTop: Bool = false,
+        stickersAboveWindows: Bool = false
     ) {
         self.version = version
         self.launchAtLogin = launchAtLogin
@@ -279,13 +282,14 @@ public struct StikkiConfig: Codable, Equatable {
         self.animationsPaused = animationsPaused
         self.defaultSide = defaultSide
         self.defaultStayOnTop = defaultStayOnTop
+        self.stickersAboveWindows = stickersAboveWindows
     }
 
     private enum CodingKeys: String, CodingKey {
         case version, launchAtLogin, pauseOnBattery, pauseInFullScreen
         case boredAfterSeconds, sleepyAfterSeconds, neglectedAfterSeconds, happyAfterLaunchSeconds, stickers
         case openingAnimationsEnabled, characterChatEnabled, hotkeyKeyCode, hotkeyModifiers
-        case pauseOnLowPower, pauseOnCall, badgesEnabled, didCompleteOnboarding, animationsPaused, defaultSide, defaultStayOnTop
+        case pauseOnLowPower, pauseOnCall, badgesEnabled, didCompleteOnboarding, animationsPaused, defaultSide, defaultStayOnTop, stickersAboveWindows
     }
 
     public init(from decoder: Decoder) throws {
@@ -311,6 +315,7 @@ public struct StikkiConfig: Codable, Equatable {
         animationsPaused = try container.decodeIfPresent(Bool.self, forKey: .animationsPaused) ?? fresh.animationsPaused
         defaultSide = try container.decodeIfPresent(Double.self, forKey: .defaultSide) ?? fresh.defaultSide
         defaultStayOnTop = try container.decodeIfPresent(Bool.self, forKey: .defaultStayOnTop) ?? fresh.defaultStayOnTop
+        stickersAboveWindows = try container.decodeIfPresent(Bool.self, forKey: .stickersAboveWindows) ?? fresh.stickersAboveWindows
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -335,6 +340,7 @@ public struct StikkiConfig: Codable, Equatable {
         try container.encode(animationsPaused, forKey: .animationsPaused)
         try container.encode(defaultSide, forKey: .defaultSide)
         try container.encode(defaultStayOnTop, forKey: .defaultStayOnTop)
+        try container.encode(stickersAboveWindows, forKey: .stickersAboveWindows)
     }
 }
 

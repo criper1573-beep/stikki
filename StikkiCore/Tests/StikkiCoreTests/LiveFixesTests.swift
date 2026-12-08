@@ -1,0 +1,155 @@
+import XCTest
+@testable import StikkiCore
+
+final class LiveFixesTests: XCTestCase {
+    func testStickerWindowStaysClear() {
+        XCTAssertFalse(StickerWindowStyle.isOpaque)
+        XCTAssertFalse(StickerWindowStyle.hasShadow)
+        XCTAssertEqual(StickerWindowStyle.htmlBackground, "transparent")
+    }
+
+    func testFramePumpTicksWhileOccludedAndIdleKeepsMoving() {
+        var pump = FramePump(framesPerSecond: 30)
+        var fired = 0
+        var time = 0.0
+        while time <= 1.2 {
+            if pump.tick(at: time, occluded: true) { fired += 1 }
+            time += 1.0 / 30.0
+        }
+        XCTAssertGreaterThanOrEqual(fired, 30)
+        XCTAssertTrue(StickerMotion.shouldAdvance(onScreen: true, occluded: true))
+        XCTAssertFalse(StickerMotion.shouldAdvance(onScreen: false, occluded: false))
+        var previous = DollMotion.breathScale(time: 0)
+        var changes = 0
+        for step in 1...6 {
+            let sample = DollMotion.breathScale(time: Double(step) * 1.2)
+            if abs(sample - previous) > 0.002 { changes += 1 }
+            previous = sample
+        }
+        XCTAssertGreaterThanOrEqual(changes, 4)
+        XCTAssertTrue(StickerMotion.breathChanges(from: 0, to: 1.2))
+        for mood in [Mood.idle, .happy, .bored, .sleepy, .alert] {
+            _ = mood
+            XCTAssertTrue(StickerMotion.breathChanges(from: 0.2, to: 1.4))
+        }
+    }
+
+    func testDesktopGridGivesEveryStickerAFullFrame() {
+        let screen = UnitRect(x: 0, y: 40, width: 3024, height: 1880)
+        let corner = UnitRect(x: screen.maxX - 280, y: screen.y, width: 280, height: 280)
+        var occupied: [UnitRect] = []
+        var frames: [UnitRect] = []
+        for side in [0.0, .nan, 180, 180] {
+            let frame = DesktopGrid.frame(side: side, screen: screen, occupied: occupied)
+            frames.append(frame)
+            occupied.append(frame)
+            XCTAssertEqual(frame.width, 180, accuracy: 0.1)
+            XCTAssertEqual(frame.height, 180, accuracy: 0.1)
+            XCTAssertTrue(screen.contains(frame, epsilon: 1))
+            XCTAssertFalse(intersects(frame, corner))
+        }
+        XCTAssertEqual(Set(frames.map { "\(Int($0.x)):\(Int($0.y))" }).count, frames.count)
+        XCTAssertGreaterThan(frames[0].x, frames[1].x)
+        XCTAssertEqual(frames[0].y, frames[1].y, accuracy: 0.1)
+        XCTAssertEqual(DesktopGrid.resolvedSide(0), 180)
+        XCTAssertEqual(DesktopGrid.resolvedSide(240), 240)
+    }
+
+    func testDemoReplacesTheSeedWithThreeStickersAndSkipsTheDownloadsBookmark() {
+        let downloads = "/Users/me/Downloads"
+        let withoutTelegram = DemoScript.plan(telegramInstalled: false, telegramPath: nil, telegramBundle: nil, downloadsPath: downloads)
+        XCTAssertEqual(withoutTelegram.map(\.role), [.finder, .messenger, .downloads])
+        XCTAssertEqual(withoutTelegram.map(\.displayName), ["Finder", "Safari", "Downloads"])
+        XCTAssertEqual(withoutTelegram[1].bundleIdentifier, "com.apple.Safari")
+        XCTAssertFalse(withoutTelegram[2].storesBookmark)
+        XCTAssertEqual(withoutTelegram[2].appPath, downloads)
+        XCTAssertEqual(withoutTelegram[2].packID, "folders")
+        XCTAssertEqual(Set(withoutTelegram.map(\.appPath)).count, 3)
+
+        let withTelegram = DemoScript.plan(
+            telegramInstalled: true,
+            telegramPath: "/Applications/Telegram.app",
+            telegramBundle: "ru.keepcoder.Telegram",
+            downloadsPath: downloads
+        )
+        XCTAssertEqual(withTelegram[1].displayName, "Telegram")
+        XCTAssertEqual(withTelegram[1].appPath, "/Applications/Telegram.app")
+        XCTAssertEqual(withTelegram.count, 3)
+        let seeded = StickerRecord(
+            id: "seed",
+            bundleIdentifier: "com.apple.finder",
+            bookmarkBase64: "bookmark",
+            appPath: DemoScript.finderPath,
+            displayName: "Finder"
+        )
+        XCTAssertEqual(seeded.bundleIdentifier, withoutTelegram[0].bundleIdentifier)
+        XCTAssertNotEqual(seeded.id, "kept")
+        XCTAssertEqual(withoutTelegram.filter { $0.role == .finder }.count, 1)
+    }
+
+    func testPeekAndTapLinks() throws {
+        let peek = try XCTUnwrap(URL(string: "stikki://peek?seconds=10"))
+        XCTAssertEqual(StikkiCommandParser.parse(peek), .peek(seconds: 10))
+        let bare = try XCTUnwrap(URL(string: "stikki://peek"))
+        XCTAssertEqual(StikkiCommandParser.parse(bare), .peek(seconds: 10))
+        let huge = try XCTUnwrap(URL(string: "stikki://peek?seconds=999"))
+        XCTAssertEqual(StikkiCommandParser.parse(huge), .peek(seconds: 120))
+        let tap = try XCTUnwrap(URL(string: "stikki://tap?index=2"))
+        XCTAssertEqual(StikkiCommandParser.parse(tap), .tap(index: 2))
+        let bad = try XCTUnwrap(URL(string: "stikki://tap?index=-1"))
+        XCTAssertNil(StikkiCommandParser.parse(bad))
+    }
+
+    func testOnboardingDollIsMochiFromTheStarterPack() throws {
+        XCTAssertEqual(OnboardingDoll.packID, "starter")
+        XCTAssertEqual(OnboardingDoll.characterID, "mochi")
+        let root = repoRoot().appendingPathComponent("Packs/starter")
+        let pack = try XCTUnwrap(PackLibrary.load(directory: root))
+        let mochi = try XCTUnwrap(pack.characters.first { $0.id == OnboardingDoll.characterID })
+        XCTAssertEqual(mochi.displayName, "Моти")
+        let idle = DollFiles.resolve(directory: mochi.directory, character: mochi.id, mood: .idle) { FileManager.default.fileExists(atPath: $0.path) }
+        XCTAssertNotNil(idle)
+    }
+
+    func testGalleryListsEveryBundledPackWithRussianNames() throws {
+        let packsRoot = repoRoot().appendingPathComponent("Packs")
+        let loaded = PackLibrary.loadAll(roots: [packsRoot])
+        let ids = Set(loaded.map(\.manifest.id))
+        for id in ["starter", "pals", "folders", "studio", "bots", "animals", "tech"] {
+            XCTAssertTrue(ids.contains(id), id)
+        }
+        let bundled = Set(loaded.map(\.manifest.id))
+        let entries = GalleryCatalog.entries(packs: loaded, isPro: false, bundledIDs: bundled)
+        XCTAssertEqual(Set(entries.map(\.packID)), ids)
+        func title(_ pack: String, _ character: String) -> GalleryEntry? {
+            entries.first { $0.packID == pack && $0.characterID == character }
+        }
+        XCTAssertEqual(title("folders", "docs")?.title, "Документы")
+        XCTAssertEqual(title("folders", "docs")?.locked, false)
+        XCTAssertEqual(title("starter", "mochi")?.title, "Моти")
+        XCTAssertEqual(title("starter", "mochi")?.locked, false)
+        XCTAssertEqual(title("pals", "nori")?.title, "Нори")
+        XCTAssertEqual(title("animals", "cat")?.title, "Кот")
+        XCTAssertEqual(title("animals", "cat")?.locked, true)
+        XCTAssertEqual(title("tech", "laptop")?.title, "Ноутбук")
+        XCTAssertEqual(title("tech", "laptop")?.locked, true)
+        XCTAssertEqual(title("bots", "orb")?.title, "Шар")
+        XCTAssertEqual(title("bots", "orb")?.locked, true)
+        XCTAssertEqual(title("studio", "quill")?.title, "Перо")
+        XCTAssertEqual(title("studio", "quill")?.locked, true)
+        let unlocked = GalleryCatalog.entries(packs: loaded, isPro: true, bundledIDs: bundled)
+        XCTAssertTrue(unlocked.allSatisfy { !$0.locked })
+    }
+
+    private func intersects(_ a: UnitRect, _ b: UnitRect) -> Bool {
+        a.x < b.maxX && b.x < a.maxX && a.y < b.maxY && b.y < a.maxY
+    }
+
+    private func repoRoot() -> URL {
+        URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+    }
+}

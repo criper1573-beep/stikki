@@ -20,7 +20,7 @@ final class SettingsPanel: NSObject {
     private let openings = NSButton(checkboxWithTitle: L10n.text("settings.openings", "Анимации открытия"), target: nil, action: nil)
     private let chat = NSButton(checkboxWithTitle: L10n.text("settings.chat", "Персонажи разговаривают"), target: nil, action: nil)
     private let badges = NSButton(checkboxWithTitle: L10n.text("settings.badges", "Реагировать на бейджи Дока"), target: nil, action: nil)
-    private let above = NSButton(checkboxWithTitle: L10n.text("settings.above", "Новые стикеры поверх окон"), target: nil, action: nil)
+    private let above = NSButton(checkboxWithTitle: L10n.text("settings.above", "Поверх окон"), target: nil, action: nil)
     private let hotkeyLabel = NSTextField(labelWithString: "⌥⌘S")
     private let letterField = NSTextField()
     private let commandBox = NSButton(checkboxWithTitle: "⌘", target: nil, action: nil)
@@ -99,7 +99,7 @@ final class SettingsPanel: NSObject {
         openings.state = config.openingAnimationsEnabled ? .on : .off
         chat.state = config.characterChatEnabled ? .on : .off
         badges.state = config.badgesEnabled ? .on : .off
-        above.state = config.defaultStayOnTop ? .on : .off
+        above.state = config.stickersAboveWindows ? .on : .off
         hotkeyLabel.stringValue = HotkeyFormat.label(keyCode: config.hotkeyKeyCode, modifiers: config.hotkeyModifiers)
         letterField.stringValue = HotkeyFormat.letter(keyCode: config.hotkeyKeyCode)
         commandBox.state = config.hotkeyModifiers & 256 != 0 ? .on : .off
@@ -130,7 +130,7 @@ final class SettingsPanel: NSObject {
     @objc private func toggleBattery() { onFlag?(\.pauseOnBattery, battery.state == .on) }
     @objc private func toggleOpenings() { onFlag?(\.openingAnimationsEnabled, openings.state == .on) }
     @objc private func toggleChat() { onFlag?(\.characterChatEnabled, chat.state == .on) }
-    @objc private func toggleAbove() { onFlag?(\.defaultStayOnTop, above.state == .on) }
+    @objc private func toggleAbove() { onFlag?(\.stickersAboveWindows, above.state == .on) }
     @objc private func toggleBadges() { onBadges?(badges.state == .on) }
     @objc private func sizeChanged(_ sender: NSSegmentedControl) {
         let sides = [120.0, 180.0, 240.0]

@@ -15,6 +15,8 @@ final class StickerController: NSObject {
     private let caption = PassThroughLabel(labelWithString: "")
 
     init(record: StickerRecord, owner: AppDelegate) {
+        var record = record
+        record.side = DesktopGrid.resolvedSide(record.side)
         self.record = record
         self.owner = owner
         let side = record.side
@@ -27,9 +29,6 @@ final class StickerController: NSObject {
         canvas = StickerCanvas(frame: NSRect(x: 0, y: 0, width: side, height: side))
         super.init()
         panel.title = record.displayName
-        panel.isOpaque = false
-        panel.backgroundColor = .clear
-        panel.hasShadow = false
         panel.hidesOnDeactivate = false
         panel.becomesKeyOnlyIfNeeded = true
         panel.isExcludedFromWindowsMenu = true
@@ -39,6 +38,10 @@ final class StickerController: NSObject {
         panel.animationBehavior = .none
         panel.isReleasedWhenClosed = false
         panel.contentView = canvas
+        panel.isOpaque = StickerWindowStyle.isOpaque
+        panel.backgroundColor = .clear
+        panel.hasShadow = StickerWindowStyle.hasShadow
+        canvas.onDollFailed = { [weak self] in self?.playAlert() }
         applyLevel()
         caption.alignment = .center
         caption.font = .systemFont(ofSize: 11, weight: .semibold)
@@ -74,8 +77,12 @@ final class StickerController: NSObject {
     }
 
     func show() {
+        if panel.frame.width < 48 || panel.frame.height < 48 {
+            placeOnDesktop(occupied: [])
+        }
         layoutCaption()
         panel.orderFrontRegardless()
+        panel.setFrame(panel.frame, display: true)
     }
 
     func hide() {
@@ -87,29 +94,30 @@ final class StickerController: NSObject {
         panel.orderFrontRegardless()
     }
 
-    func placeInitially(index: Int) {
+    func placeOnDesktop(occupied: [UnitRect]) {
         let screens = ScreenBridge.snapshots()
         guard let screen = screens.first(where: \.isPrimary) ?? screens.first else { return }
-        let side = record.side
-        let frame = UnitRect(
-            x: screen.visibleFrame.midX - side / 2 + Double(index) * 28,
-            y: screen.visibleFrame.midY - side / 2 + Double(index) * 28,
-            width: side,
-            height: side
-        )
+        let side = DesktopGrid.resolvedSide(record.side)
+        record.side = side
+        let frame = DesktopGrid.frame(side: side, screen: screen.visibleFrame, occupied: occupied)
         record.placement = LayoutMath.capture(frame: frame, screens: screens)
-        panel.setFrame(frame.nsRect, display: false)
+        applyFrame(frame.nsRect)
+        NSLog("Stikki: «%@» %.0f×%.0f at %.0f,%.0f", record.displayName, frame.width, frame.height, frame.x, frame.y)
         persist()
     }
 
     func restorePlacement() {
         let screens = ScreenBridge.snapshots()
         guard let saved = record.placement else {
-            placeInitially(index: 0)
+            placeOnDesktop(occupied: [])
             return
         }
         let frame = LayoutMath.restore(saved, screens: screens)
-        panel.setFrame(frame.nsRect, display: true)
+        if frame.width < 48 || frame.height < 48 || !frame.x.isFinite || !frame.y.isFinite {
+            placeOnDesktop(occupied: [])
+            return
+        }
+        applyFrame(frame.nsRect)
         let fitted = LayoutMath.capture(frame: frame, screens: screens)
         if fitted.width != saved.width || fitted.height != saved.height || record.side != frame.width {
             record.side = frame.width
@@ -288,9 +296,16 @@ final class StickerController: NSObject {
         canvas.load(record.character, dollDirectory: owner?.dollDirectory(for: record.character))
     }
 
-    private func applyLevel() {
+    private func applyFrame(_ rect: NSRect) {
+        panel.setFrame(rect, display: true)
+        canvas.frame = panel.contentView?.bounds ?? NSRect(origin: .zero, size: rect.size)
+        layoutCaption()
+    }
+
+    func applyLevel() {
+        let raised = record.stayOnTop || (owner?.stickersRaised ?? false)
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .stationary]
-        if record.stayOnTop {
+        if raised {
             panel.level = .statusBar
             panel.isFloatingPanel = true
         } else {

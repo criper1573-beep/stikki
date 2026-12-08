@@ -9,7 +9,7 @@ extension AppDelegate {
         store.isPro = license != nil
         reloadPacks()
         chatClock = ChatClock(now: CACurrentMediaTime(), unit: 0.4)
-        hotkeys.onFire = { [weak self] in self?.toggleHiddenFromHotkey() }
+        hotkeys.onFire = { [weak self] in self?.peek(seconds: 10) }
         applyHotkey()
         if store.config.stickers.isEmpty && !store.config.didCompleteOnboarding {
             seedFirstSticker()
@@ -118,7 +118,13 @@ extension AppDelegate {
         panel.onImportPack = { [weak self] url in self?.importPacks([url]) }
         panel.onCreate = { [weak self] record in self?.commitNew(record) }
         let limit = StickerLimits.maxFreeStickers
-        panel.show(packs: packs, isPro: license != nil || store.isPro, used: store.config.visibleStickers.count, limit: limit)
+        panel.show(
+            packs: packs,
+            isPro: license != nil || store.isPro,
+            used: store.config.visibleStickers.count,
+            limit: limit,
+            bundledIDs: bundledPackIDs
+        )
     }
 
     func presentPro() {
@@ -216,6 +222,10 @@ extension AppDelegate {
         switch command {
         case .demo:
             placeDemo()
+        case .peek(let seconds):
+            peek(seconds: seconds)
+        case .tap(let index):
+            tapSticker(index: index)
         case .addApplication(let target, let packID, let characterID):
             guard let resolved = resolveApplication(target) else { return }
             let source = dollSource(packID: packID, characterID: characterID, fallback: "mochi")
@@ -249,28 +259,55 @@ extension AppDelegate {
     }
 
     private func placeDemo() {
-        addApplication(path: "/System/Library/CoreServices/Finder.app", bundle: "com.apple.finder", name: "Finder", character: "mochi")
-        if let telegram = telegramApplication() {
-            addApplication(path: telegram.url.path, bundle: telegram.bundle, name: "Telegram", character: "boxy")
-        } else {
-            addApplication(path: "/Applications/Safari.app", bundle: "com.apple.Safari", name: "Safari", character: "boxy")
+        welcome?.closeWithoutFinishing()
+        welcome = nil
+        let telegram = telegramApplication()
+        let downloads = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads", isDirectory: true).path
+        let plan = DemoScript.plan(
+            telegramInstalled: telegram != nil,
+            telegramPath: telegram?.url.path,
+            telegramBundle: telegram?.bundle,
+            downloadsPath: downloads
+        )
+        var records: [StickerRecord] = []
+        for item in plan {
+            if item.targetKind == .application, !FileManager.default.fileExists(atPath: item.appPath) {
+                NSLog("Stikki: нет приложения %@", item.appPath)
+                continue
+            }
+            let source = dollSource(packID: item.packID, characterID: item.characterID, fallback: item.fallbackCharacterID)
+            let url = URL(fileURLWithPath: item.appPath)
+            records.append(StickerRecord(
+                id: UUID().uuidString,
+                bundleIdentifier: item.bundleIdentifier,
+                bookmarkBase64: item.storesBookmark ? AppLaunch.bookmark(for: url) : nil,
+                appPath: item.appPath,
+                displayName: item.displayName,
+                character: source,
+                side: DesktopGrid.standardSide,
+                stayOnTop: store.config.stickersAboveWindows,
+                targetKind: item.targetKind
+            ))
         }
-        let downloads = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads", isDirectory: true)
-        var isDirectory: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: downloads.path, isDirectory: &isDirectory), isDirectory.boolValue else {
-            NSLog("Stikki: нет папки Downloads")
+        for sticker in controllers.values {
+            sticker.hide()
+            sticker.panel.close()
+        }
+        controllers.removeAll()
+        order.removeAll()
+        var config = store.config
+        config.stickers = records
+        config.didCompleteOnboarding = true
+        do {
+            try store.replaceConfig(config)
+        } catch {
+            NSLog("Stikki: не записал демо: %@", "\(error)")
             return
         }
-        let source = dollSource(packID: "folders", characterID: "docs", fallback: "sprout")
-        addLinked(StickerRecord(
-            id: UUID().uuidString,
-            bundleIdentifier: nil,
-            bookmarkBase64: AppLaunch.bookmark(for: downloads),
-            appPath: downloads.path,
-            displayName: "Downloads",
-            character: source,
-            targetKind: .folder
-        ))
+        for record in store.config.visibleStickers {
+            install(record, autoplace: true)
+        }
+        refreshPolicy()
     }
 
     private func addApplication(path: String, bundle: String, name: String, character: String) {
@@ -350,7 +387,7 @@ extension AppDelegate {
             Alerts.show(text: L10n.text("limit.free", "Бесплатно три стикера. Pro снимает лимит."))
             return
         }
-        install(stored, placeAt: store.config.visibleStickers.count - 1)
+        install(stored, autoplace: true)
         refreshPolicy()
     }
 
@@ -362,11 +399,6 @@ extension AppDelegate {
 
     private func applyHotkey() {
         hotkeys.register(keyCode: store.config.hotkeyKeyCode, modifiers: store.config.hotkeyModifiers)
-    }
-
-    private func toggleHiddenFromHotkey() {
-        let hidden = controllers.values.allSatisfy(\.concealed) && !controllers.isEmpty
-        if hidden { showAll() } else { hideAll() }
     }
 
     private func seedFirstSticker() {
@@ -384,12 +416,13 @@ extension AppDelegate {
             targetKind: .application
         )
         guard (try? store.add(record)) != nil else { return }
-        install(record, placeAt: 0)
+        install(record, autoplace: true)
     }
 
     private func presentOnboarding() {
         let panel = welcome ?? OnboardingController()
         welcome = panel
+        let source = CharacterSource.vectorDoll(named: OnboardingDoll.characterID, pack: OnboardingDoll.packID)
         panel.onFinish = { [weak self] choice in
             guard let self else { return }
             self.setFlag { $0.didCompleteOnboarding = true }
@@ -398,7 +431,7 @@ extension AppDelegate {
                 self.rebind(sticker, to: row)
             }
         }
-        panel.show()
+        panel.show(character: OnboardingDoll.characterID, directory: dollDirectory(for: source))
     }
 
     private func commitNew(_ record: StickerRecord) {
@@ -412,7 +445,7 @@ extension AppDelegate {
             Alerts.show(text: L10n.text("limit.free", "Бесплатно три стикера. Pro снимает лимит."))
             return
         }
-        install(stored, placeAt: store.config.stickers.count - 1)
+        install(stored, autoplace: true)
         refreshPolicy()
     }
 
@@ -510,8 +543,8 @@ extension AppDelegate {
         }
         controllers.removeAll()
         order.removeAll()
-        for (index, record) in store.config.stickers.enumerated() {
-            install(record, placeAt: record.placement == nil ? index : nil)
+        for record in store.config.stickers where !record.suspendedByLimit {
+            install(record, autoplace: record.placement == nil)
         }
         refreshPolicy()
     }

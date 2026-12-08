@@ -45,6 +45,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var displaysSleeping = false
     private var screenLocked = false
     private var lastAnimate: CFTimeInterval = 0
+    private var peekUntil: CFTimeInterval = 0
+
+    var stickersRaised: Bool {
+        store.config.stickersAboveWindows || CACurrentMediaTime() < peekUntil
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if ProcessInfo.processInfo.environment["STIKKI_SMOKE"] == "1" {
@@ -77,8 +82,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         installObservers()
         installMonitors()
         bootstrapSession()
-        for (index, record) in store.config.stickers.enumerated() where !record.suspendedByLimit {
-            install(record, placeAt: record.placement == nil ? index : nil)
+        for record in store.config.stickers where !record.suspendedByLimit {
+            install(record, autoplace: record.placement == nil)
         }
         housekeeping = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             guard let self else { return }
@@ -104,9 +109,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(make)
         let hidden = controllers.values.allSatisfy(\.concealed) && !controllers.isEmpty
         let toggle = item(hidden ? L10n.text("menu.show", "Показать все") : L10n.text("menu.hide", "Скрыть все"), hidden ? #selector(showAll) : #selector(hideAll))
-        toggle.keyEquivalent = "s"
-        toggle.keyEquivalentModifierMask = [.command, .option]
         menu.addItem(toggle)
+        let above = item(L10n.text("menu.above", "Поверх окон"), #selector(toggleAboveWindows))
+        above.state = store.config.stickersAboveWindows ? .on : .off
+        menu.addItem(above)
         let paused = store.config.animationsPaused
         menu.addItem(item(paused ? L10n.text("menu.resume", "Продолжить анимации") : L10n.text("menu.pause", "Пауза анимаций"), #selector(togglePause)))
         menu.addItem(.separator())
@@ -153,8 +159,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             controllers.values.forEach { $0.setAnimating(false, fps: 0) }
         } else {
             for sticker in controllers.values {
-                let exposed = sticker.isOnScreen && sticker.panel.occlusionState.contains(.visible)
-                sticker.setAnimating(exposed, fps: fps)
+                let occluded = !sticker.panel.occlusionState.contains(.visible)
+                sticker.setAnimating(StickerMotion.shouldAdvance(onScreen: sticker.isOnScreen, occluded: occluded), fps: fps)
             }
             startDriver(fps: fps)
         }
@@ -224,8 +230,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func installSuspendedStickers() {
-        for (index, record) in store.config.stickers.enumerated() where controllers[record.id] == nil && !record.suspendedByLimit {
-            install(record, placeAt: record.placement == nil ? index : nil)
+        for record in store.config.stickers where controllers[record.id] == nil && !record.suspendedByLimit {
+            install(record, autoplace: record.placement == nil)
         }
     }
 
@@ -241,14 +247,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return try! ConfigStore(directory: fallback, isPro: false, devUnlimited: unlimited)
     }
 
-    func install(_ record: StickerRecord, placeAt: Int?) {
+    func install(_ record: StickerRecord, autoplace: Bool) {
         let sticker = StickerController(record: record, owner: self)
         controllers[record.id] = sticker
         order.append(record.id)
-        if let placeAt {
-            sticker.placeInitially(index: placeAt)
+        let occupied = controllers.values.filter { $0 !== sticker }.map { $0.panel.frame.unitRect }
+        if autoplace || record.placement == nil {
+            sticker.placeOnDesktop(occupied: occupied)
         } else {
             sticker.restorePlacement()
+            if sticker.panel.frame.width < 48 || sticker.panel.frame.height < 48 {
+                sticker.placeOnDesktop(occupied: occupied)
+            }
         }
         if sticker.shouldBeVisible {
             sticker.show()
@@ -350,7 +360,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let idle = SystemIdle.seconds()
         let config = store.config
         let top = topSticker(at: cursor)?.record.id
-        for sticker in controllers.values where sticker.isOnScreen && sticker.panel.occlusionState.contains(.visible) {
+        for sticker in controllers.values {
+            let occluded = !sticker.panel.occlusionState.contains(.visible)
+            guard StickerMotion.shouldAdvance(onScreen: sticker.isOnScreen, occluded: occluded) else { continue }
             sticker.advance(cursor: cursor, idle: idle, config: config, dt: dt, hovered: sticker.record.id == top)
         }
         considerChat(now: now)
@@ -359,11 +371,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func startDriver(fps: Double) {
         driver.onFrame = { [weak self] in self?.animate() }
         driver.setFramesPerSecond(fps)
-        let host = order.compactMap { controllers[$0] }.first(where: \.isOnScreen)?.canvas ?? statusItem.button
-        guard let host else { return }
-        if !driver.isRunning || driver.host !== host {
-            driver.attach(to: host)
-            driver.setFramesPerSecond(fps)
+        if !driver.isRunning {
+            driver.start()
         }
     }
 
@@ -377,7 +386,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         var config = store.config
         change(&config)
         try? store.replaceConfig(config)
+        applyRaisedLevels()
         refreshPolicy()
+    }
+
+    func applyRaisedLevels() {
+        for sticker in controllers.values {
+            sticker.applyLevel()
+        }
+    }
+
+    func peek(seconds: Double) {
+        let duration = StikkiCommandParser.peekSeconds(String(seconds))
+        peekUntil = CACurrentMediaTime() + duration
+        applyRaisedLevels()
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
+            self?.applyRaisedLevels()
+        }
+    }
+
+    func tapSticker(index: Int) {
+        let visible = order.compactMap { controllers[$0] }.filter(\.shouldBeVisible)
+        guard visible.indices.contains(index) else {
+            NSLog("Stikki: нет стикера %d", index)
+            return
+        }
+        visible[index].activateApp()
+    }
+
+    @objc func toggleAboveWindows() {
+        setFlag { $0.stickersAboveWindows.toggle() }
     }
 
     func setLogin(_ enabled: Bool) -> String? {
@@ -419,7 +457,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Alerts.show(text: "Не удалось записать конфиг.")
             return
         }
-        install(record, placeAt: store.config.stickers.count - 1)
+        install(record, autoplace: true)
         refreshPolicy()
     }
 

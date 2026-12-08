@@ -302,7 +302,7 @@ final class BundledPackTests: XCTestCase {
         let docs = try XCTUnwrap(loaded.first { $0.manifest.id == "folders" }?.characters.first { $0.id == "docs" })
         XCTAssertEqual(docs.displayName, "Документы")
         let mochi = try XCTUnwrap(loaded.first { $0.manifest.id == "starter" }?.characters.first { $0.id == "mochi" })
-        XCTAssertEqual(mochi.displayName, "mochi")
+        XCTAssertEqual(mochi.displayName, "Моти")
     }
 
     func testUnknownPackFieldsAreIgnored() throws {

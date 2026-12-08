@@ -1,10 +1,14 @@
 import AppKit
+import StikkiCore
 
 final class OnboardingController: NSObject {
     var onFinish: ((String?) -> Void)?
     private let window: NSWindow
+    private var content: FlippedBox!
     private let titleLabel = NSTextField(labelWithString: "")
     private let body = NSTextField(wrappingLabelWithString: "")
+    private var doll: VectorDollView?
+    private var dollTimer: Timer?
     private var step = 0
     private let apps = ["Telegram", "Почта", "Музыка", "Заметки", "Finder"]
     private var picked: String?
@@ -19,12 +23,12 @@ final class OnboardingController: NSObject {
         super.init()
         window.title = "Stikki"
         window.isReleasedWhenClosed = false
-        let content = FlippedBox(frame: window.contentView?.bounds ?? .zero)
+        content = FlippedBox(frame: window.contentView?.bounds ?? .zero)
         window.contentView = content
         titleLabel.font = .systemFont(ofSize: 20, weight: .semibold)
         titleLabel.frame = NSRect(x: 24, y: 28, width: 372, height: 52)
         content.addSubview(titleLabel)
-        body.frame = NSRect(x: 24, y: 88, width: 372, height: 160)
+        body.frame = NSRect(x: 24, y: 88, width: 190, height: 200)
         content.addSubview(body)
         let skip = NSButton(title: L10n.text("onboard.skip", "Пропустить"), target: self, action: #selector(skip))
         skip.bezelStyle = .inline
@@ -37,12 +41,40 @@ final class OnboardingController: NSObject {
         render()
     }
 
-    func show() {
+    func show(character: String, directory: URL?) {
         step = 0
+        installDoll(character: character, directory: directory)
         render()
         window.center()
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
+    }
+
+    func closeWithoutFinishing() {
+        dollTimer?.invalidate()
+        dollTimer = nil
+        onFinish = nil
+        window.orderOut(nil)
+    }
+
+    private func installDoll(character: String, directory: URL?) {
+        doll?.removeFromSuperview()
+        doll = nil
+        dollTimer?.invalidate()
+        guard let directory else {
+            NSLog("Stikki: в окне приветствия нет папки %@", character)
+            return
+        }
+        let view = VectorDollView(
+            frame: NSRect(x: 220, y: 96, width: 170, height: 170),
+            character: character,
+            directory: directory
+        )
+        content.addSubview(view)
+        doll = view
+        dollTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30.0, repeats: true) { [weak view] _ in
+            view?.advance(dt: 1.0 / 30.0)
+        }
     }
 
     @objc private func skip() { finish() }
@@ -58,6 +90,8 @@ final class OnboardingController: NSObject {
     }
 
     private func finish() {
+        dollTimer?.invalidate()
+        dollTimer = nil
         window.orderOut(nil)
         onFinish?(picked)
     }

@@ -24,6 +24,8 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
     private var rows: [ApplicationCatalog.Row] = []
     private var shown: [ApplicationCatalog.Row] = []
     private var characters: [(pack: LoadedPack, character: PackCharacter)] = []
+    private var entries: [GalleryEntry] = []
+    private var bundledIDs: Set<String> = []
     private var selectedCharacter = 0
     private var chosenURL: URL?
     private var isPro = false
@@ -102,11 +104,16 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
         content.addSubview(create)
     }
 
-    func show(packs: [LoadedPack], isPro: Bool, used: Int, limit: Int) {
+    func show(packs: [LoadedPack], isPro: Bool, used: Int, limit: Int, bundledIDs: Set<String>) {
         self.isPro = isPro
+        self.bundledIDs = bundledIDs
         characters = packs.flatMap { pack in pack.characters.map { (pack, $0) } }
-        if characters.isEmpty { selectedCharacter = 0 }
-        selectedCharacter = min(selectedCharacter, max(characters.count - 1, 0))
+        entries = GalleryCatalog.entries(packs: packs, isPro: isPro, bundledIDs: bundledIDs)
+        if let open = entries.firstIndex(where: { !$0.locked }) {
+            selectedCharacter = open
+        } else {
+            selectedCharacter = 0
+        }
         rebuildGrid()
         showPreview()
         rows = ApplicationCatalog.installed()
@@ -152,7 +159,7 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
             return
         }
         let entry = characters[selectedCharacter]
-        if !PackLibrary.allows(entry.pack.manifest, isPro: isPro) {
+        if entries.indices.contains(selectedCharacter), entries[selectedCharacter].locked {
             onNeedPro?()
             return
         }
@@ -188,8 +195,8 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
     }
 
     @objc private func chooseCharacter(_ sender: NSButton) {
-        let entry = characters[sender.tag]
-        if !PackLibrary.allows(entry.pack.manifest, isPro: isPro) {
+        guard entries.indices.contains(sender.tag) else { return }
+        if entries[sender.tag].locked {
             onNeedPro?()
             return
         }
@@ -212,7 +219,7 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
         let names = characters.map { $0.character.id }
         guard let name = CategoryTable.suggest(category: category, available: names),
               let index = characters.firstIndex(where: { $0.character.id == name }),
-              PackLibrary.allows(characters[index].pack.manifest, isPro: isPro)
+              !entries[index].locked
         else { return }
         selectedCharacter = index
         rebuildGrid()
@@ -235,28 +242,31 @@ final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDe
 
     private func rebuildGrid() {
         grid.subviews.forEach { $0.removeFromSuperview() }
-        let columns = 2
-        let buttonWidth: CGFloat = 148
-        let buttonHeight: CGFloat = 28
-        let rowStride = buttonHeight + 4
-        let rows = max(1, (characters.count + columns - 1) / columns)
-        grid.frame = NSRect(x: 0, y: 0, width: 304, height: max(240, CGFloat(rows) * rowStride))
-        for (index, entry) in characters.enumerated() {
-            var title = entry.character.displayName
-            if !PackLibrary.allows(entry.pack.manifest, isPro: isPro) {
-                title += " Pro"
+        var y: CGFloat = 0
+        var lastPack = ""
+        for (index, entry) in entries.enumerated() {
+            if entry.packID != lastPack {
+                let header = NSTextField(labelWithString: entry.packName)
+                header.font = .systemFont(ofSize: 12, weight: .semibold)
+                header.textColor = .secondaryLabelColor
+                header.frame = NSRect(x: 0, y: y, width: 300, height: 18)
+                grid.addSubview(header)
+                y += 22
+                lastPack = entry.packID
             }
+            var title = entry.title
+            if entry.locked { title += " · Pro" }
             let button = NSButton(title: title, target: self, action: #selector(chooseCharacter(_:)))
             button.tag = index
             button.bezelStyle = .rounded
             button.font = .systemFont(ofSize: 12)
             (button.cell as? NSButtonCell)?.lineBreakMode = .byTruncatingTail
-            let column = index % columns
-            let row = index / columns
-            button.frame = NSRect(x: CGFloat(column) * (buttonWidth + 4), y: CGFloat(row) * rowStride, width: buttonWidth, height: buttonHeight)
+            button.frame = NSRect(x: 0, y: y, width: 300, height: 26)
             if index == selectedCharacter { button.state = .on }
             grid.addSubview(button)
+            y += 30
         }
+        grid.frame = NSRect(x: 0, y: 0, width: 304, height: max(240, y))
     }
 
     private func showPreview() {
