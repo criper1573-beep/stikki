@@ -7,3 +7,6 @@ xcuserdata/
 .DS_Store
 license-private-key.txt
 **/license-private-key.txt
+license_private_key.txt
+license_private_key_v2.txt
+**/license_private_key*.txt

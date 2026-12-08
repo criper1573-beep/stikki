@@ -55,27 +55,56 @@ enum LoginItem {
 
 enum AppLaunch {
     /// Starts the target immediately. The opening flight, if any, is drawn beside this call and never waits on it.
-    static func open(_ sticker: StickerRecord) {
+    /// A failure is logged and reported so the sticker can play the alert mood.
+    static func open(_ sticker: StickerRecord, completion: @escaping (Bool) -> Void) {
+        let finish: (Bool, String?) -> Void = { ok, message in
+            if let message { NSLog("%@", message) }
+            if Thread.isMainThread {
+                completion(ok)
+            } else {
+                DispatchQueue.main.async { completion(ok) }
+            }
+        }
         switch sticker.targetKind {
         case .link:
             guard let raw = sticker.linkURL, let url = URL(string: raw), let scheme = url.scheme?.lowercased(),
-                  scheme == "http" || scheme == "https" || scheme == "mailto" else { return }
-            NSWorkspace.shared.open(url)
+                  scheme == "http" || scheme == "https" || scheme == "mailto" else {
+                finish(false, "Stikki: ссылка не открывается \(sticker.displayName)")
+                return
+            }
+            let opened = NSWorkspace.shared.open(url)
+            finish(opened, opened ? nil : "Stikki: ссылка не открылась \(raw)")
         case .folder, .file:
-            guard let url = resolve(sticker) else { return }
-            NSWorkspace.shared.open(url)
+            guard let url = resolve(sticker) else {
+                finish(false, "Stikki: нет файла «\(sticker.displayName)»")
+                return
+            }
+            let opened = NSWorkspace.shared.open(url)
+            finish(opened, opened ? nil : "Stikki: не удалось открыть \(url.path)")
         case .application:
             if let bundleID = sticker.bundleIdentifier {
                 let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
                 if let application = running.first(where: { !$0.isTerminated }) {
-                    application.activate(options: [.activateAllWindows])
+                    let activated = application.activate(options: [.activateAllWindows])
+                    finish(activated, activated ? nil : "Stikki: не удалось активировать \(bundleID)")
                     return
                 }
             }
-            guard let url = resolve(sticker) else { return }
+            guard let url = resolve(sticker) else {
+                finish(false, "Stikki: нет приложения «\(sticker.displayName)»")
+                return
+            }
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.activates = true
-            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { _, _ in }
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { application, error in
+                if let error {
+                    finish(false, "Stikki: не удалось открыть \(url.path): \(error.localizedDescription)")
+                } else if application == nil {
+                    finish(false, "Stikki: не удалось открыть \(url.path)")
+                } else {
+                    finish(true, nil)
+                }
+            }
         }
     }
 
@@ -128,7 +157,11 @@ enum AppResources {
     }
 
     static var devUnlimited: Bool {
+        #if DEBUG
         UserDefaults.standard.bool(forKey: "devUnlimited")
+        #else
+        false
+        #endif
     }
 
     static func userPacksDirectory() -> URL {
@@ -144,10 +177,9 @@ enum AppResources {
         return nil
     }
 
-    static func packRoots() -> [URL] {
-        var roots = [userPacksDirectory()]
-        if let bundled = bundledPacksDirectory() { roots.append(bundled) }
-        return roots
+    static func packRoots() -> (user: [URL], bundled: [URL]) {
+        let bundled = bundledPacksDirectory().map { [$0] } ?? []
+        return ([userPacksDirectory()], bundled)
     }
 
     static func supportDirectory() -> URL {

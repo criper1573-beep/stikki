@@ -59,17 +59,20 @@ final class LicenseTests: XCTestCase {
         XCTAssertFalse(Ed25519.verify(message: [], signature: forged, publicKey: key))
     }
 
+    /// Signed by the test keypair below, not by the production seed.
     func testValidProKeyAndForgedKey() {
-        let token = "STIKKI1.eyJlbWFpbCI6InRlc3RlckBzdGlra2kucnUiLCJpc3N1ZWQiOiIyMDI2LTEyLTA4IiwidGllciI6InBybyJ9.uwoMqdfBqK4wu3RsuE2ze6qEpNfpuUl3QjwKgt-ORIVpHXuDZ1YFyxal021Y_vJomHfii9lc-pml88boKBMNCQ"
-        let license = LicenseVerifier.verify(token)
+        let key = "WceYUwNbeZu00gsHAy+sXwUhRqQKi4oL5zy/GSoKp7k="
+        let token = "STIKKI1.eyJlbWFpbCI6InRlc3RlckBzdGlra2kucnUiLCJpc3N1ZWQiOiIyMDI2LTEyLTA4IiwidGllciI6InBybyJ9.P4xHUVueUa9iMtM1IucXCd5FVQ5x3CO34OBbJhwxgaxQVLq3g2tVn_29odX04p5IHOBJoStyhJnfF-Hw_W8eAg"
+        let license = LicenseVerifier.verify(token, publicKeyBase64: key)
         XCTAssertEqual(license?.email, "tester@stikki.ru")
         XCTAssertEqual(license?.tier, .pro)
         XCTAssertEqual(license?.issued, "2026-12-08")
-        let forged = "STIKKI1.eyJlbWFpbCI6InRlc3RlckBzdGlra2kucnUiLCJpc3N1ZWQiOiIyMDI2LTEyLTA4IiwidGllciI6InBybyJ9.uwoMqdfBqK4wu3RsuE2ze6qEpNfpuUl3QjwKgt-ORIVpHXuDZ1YFyxal021Y_vJomHfii9lc-pml88boKBMNCA"
-        XCTAssertNil(LicenseVerifier.verify(forged))
-        let extended = "STIKKI1.eyJlbWFpbCI6ImJ1eWVyQHN0aWtraS5ydSIsImlzc3VlZCI6IjIwMjYtMTItMDgiLCJ0aWVyIjoiZXh0ZW5kZWQifQ.NOL0NMsJUbtqz6XcXc2I8FEQAXtoclpyEaMrvHaKaTIDPEChawOMfh4UgA0xLPPV9Lnk6IdJNjqHoUXJP0C1Dg"
-        XCTAssertEqual(LicenseVerifier.verify(extended)?.tier, .extended)
-        XCTAssertNil(LicenseVerifier.verify("STIKKI1.not-json.aaaa"))
+        let forged = "STIKKI1.eyJlbWFpbCI6InRlc3RlckBzdGlra2kucnUiLCJpc3N1ZWQiOiIyMDI2LTEyLTA4IiwidGllciI6InBybyJ9.P4xHUVueUa9iMtM1IucXCd5FVQ5x3CO34OBbJhwxgaxQVLq3g2tVn_29odX04p5IHOBJoStyhJnfF-Hw_W8eAa"
+        XCTAssertNil(LicenseVerifier.verify(forged, publicKeyBase64: key))
+        let extended = "STIKKI1.eyJlbWFpbCI6ImJ1eWVyQHN0aWtraS5ydSIsImlzc3VlZCI6IjIwMjYtMTItMDgiLCJ0aWVyIjoiZXh0ZW5kZWQifQ.D2LyaJOD2eD6urnPMfpHc8YHO-ZK1WxSGH2puFn1TN60biykjavhRbszumuUp6lvW1jF1c0ep5SKefIrCh0MDg"
+        XCTAssertEqual(LicenseVerifier.verify(extended, publicKeyBase64: key)?.tier, .extended)
+        XCTAssertNil(LicenseVerifier.verify("STIKKI1.not-json.aaaa", publicKeyBase64: key))
+        XCTAssertNil(LicenseVerifier.verify(token))
     }
 }
 

@@ -39,23 +39,19 @@ extension AppDelegate {
 
     func dollDirectory(for source: CharacterSource) -> URL? {
         guard source.kind == .vectorDoll, let name = source.path else { return nil }
-        if let packID = source.packID,
-           let pack = packs.first(where: { $0.manifest.id == packID }),
-           let character = pack.characters.first(where: { $0.id == name }) {
-            return character.directory
+        if let directory = PackLibrary.characterDirectory(in: packs, source: source, isPro: store.isPro, bundledIDs: bundledPackIDs) {
+            return directory
         }
-        for pack in packs {
-            if let character = pack.characters.first(where: { $0.id == name }) {
-                return character.directory
-            }
-        }
+        if source.packID != nil { return nil }
         let loose = AppResources.dollsDirectory().appendingPathComponent(name, isDirectory: true)
         if FileManager.default.fileExists(atPath: loose.path) { return loose }
         return nil
     }
 
     func openTarget(_ sticker: StickerController) {
-        AppLaunch.open(sticker.record)
+        AppLaunch.open(sticker.record) { [weak sticker] opened in
+            if !opened { sticker?.playAlert() }
+        }
         let from = LookPoint(x: sticker.panel.frame.midX, y: sticker.panel.frame.midY)
         let destination = landing(for: sticker, from: from)
         let category = CategoryTable.category(bundleIdentifier: sticker.record.bundleIdentifier, displayName: sticker.record.displayName)
@@ -122,17 +118,26 @@ extension AppDelegate {
         panel.onImportPack = { [weak self] url in self?.importPacks([url]) }
         panel.onCreate = { [weak self] record in self?.commitNew(record) }
         let limit = StickerLimits.maxFreeStickers
-        panel.show(packs: packs, isPro: license != nil || store.isPro, used: store.config.stickers.count, limit: limit)
+        panel.show(packs: packs, isPro: license != nil || store.isPro, used: store.config.visibleStickers.count, limit: limit)
     }
 
     func presentPro() {
         let panel = proPanel ?? ProWindowController()
         proPanel = panel
         panel.onActivate = { [weak self] token in
-            guard let self, let unlocked = LicenseFile.save(token) else { return false }
-            self.license = unlocked
-            self.store.isPro = true
-            return true
+            guard let self else { return .rejected }
+            switch LicenseFile.save(token) {
+            case .accepted(let unlocked):
+                self.license = unlocked
+                self.store.isPro = true
+                self.store.reapplyCeiling()
+                self.installSuspendedStickers()
+                return .accepted
+            case .rejected:
+                return .rejected
+            case .notWritten:
+                return .notWritten
+            }
         }
         panel.show(unlocked: license != nil)
     }
@@ -194,11 +199,165 @@ extension AppDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        importPacks(urls)
+        if store == nil { store = openStore() }
+        let commands = urls.filter { $0.scheme?.lowercased() == "stikki" }
+        let files = urls.filter { $0.scheme?.lowercased() != "stikki" }
+        for url in commands {
+            handle(url)
+        }
+        if !files.isEmpty { importPacks(files) }
+    }
+
+    private func handle(_ url: URL) {
+        guard let command = StikkiCommandParser.parse(url) else {
+            NSLog("Stikki: не понял ссылку %@", url.absoluteString)
+            return
+        }
+        switch command {
+        case .demo:
+            placeDemo()
+        case .addApplication(let target, let packID, let characterID):
+            guard let resolved = resolveApplication(target) else { return }
+            let source = dollSource(packID: packID, characterID: characterID, fallback: "mochi")
+            addLinked(StickerRecord(
+                id: UUID().uuidString,
+                bundleIdentifier: resolved.bundle,
+                bookmarkBase64: AppLaunch.bookmark(for: resolved.url),
+                appPath: resolved.url.path,
+                displayName: resolved.name,
+                character: source,
+                targetKind: .application
+            ))
+        case .addFolder(let path):
+            let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+                NSLog("Stikki: нет папки %@", path)
+                return
+            }
+            let source = dollSource(packID: nil, characterID: nil, fallback: "docs")
+            addLinked(StickerRecord(
+                id: UUID().uuidString,
+                bundleIdentifier: nil,
+                bookmarkBase64: AppLaunch.bookmark(for: url),
+                appPath: url.path,
+                displayName: url.lastPathComponent,
+                character: source,
+                targetKind: .folder
+            ))
+        }
+    }
+
+    private func placeDemo() {
+        addApplication(path: "/System/Library/CoreServices/Finder.app", bundle: "com.apple.finder", name: "Finder", character: "mochi")
+        if let telegram = telegramApplication() {
+            addApplication(path: telegram.url.path, bundle: telegram.bundle, name: "Telegram", character: "boxy")
+        } else {
+            addApplication(path: "/Applications/Safari.app", bundle: "com.apple.Safari", name: "Safari", character: "boxy")
+        }
+        let downloads = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads", isDirectory: true)
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: downloads.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            NSLog("Stikki: нет папки Downloads")
+            return
+        }
+        let source = dollSource(packID: "folders", characterID: "docs", fallback: "sprout")
+        addLinked(StickerRecord(
+            id: UUID().uuidString,
+            bundleIdentifier: nil,
+            bookmarkBase64: AppLaunch.bookmark(for: downloads),
+            appPath: downloads.path,
+            displayName: "Downloads",
+            character: source,
+            targetKind: .folder
+        ))
+    }
+
+    private func addApplication(path: String, bundle: String, name: String, character: String) {
+        let url = URL(fileURLWithPath: path)
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            NSLog("Stikki: нет приложения %@", path)
+            return
+        }
+        let source = dollSource(packID: "starter", characterID: character, fallback: character)
+        addLinked(StickerRecord(
+            id: UUID().uuidString,
+            bundleIdentifier: bundle,
+            bookmarkBase64: AppLaunch.bookmark(for: url),
+            appPath: url.path,
+            displayName: name,
+            character: source,
+            targetKind: .application
+        ))
+    }
+
+    private func resolveApplication(_ target: String) -> (url: URL, bundle: String?, name: String)? {
+        if target.hasPrefix("/") || target.contains("/") || target.hasSuffix(".app") {
+            let url = URL(fileURLWithPath: (target as NSString).expandingTildeInPath)
+            guard FileManager.default.fileExists(atPath: url.path) else {
+                NSLog("Stikki: нет приложения %@", target)
+                return nil
+            }
+            let row = ApplicationCatalog.describe(url)
+            return (url, row.bundleIdentifier, row.name)
+        }
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: target) else {
+            NSLog("Stikki: нет приложения %@", target)
+            return nil
+        }
+        let row = ApplicationCatalog.describe(url)
+        return (url, target, row.name)
+    }
+
+    private func telegramApplication() -> (url: URL, bundle: String)? {
+        for bundle in ["ru.keepcoder.Telegram", "com.tdesktop.Telegram"] {
+            if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundle) {
+                return (url, bundle)
+            }
+        }
+        let home = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications/Telegram.app").path
+        for path in ["/Applications/Telegram.app", home] where FileManager.default.fileExists(atPath: path) {
+            return (URL(fileURLWithPath: path), "ru.keepcoder.Telegram")
+        }
+        return nil
+    }
+
+    private func dollSource(packID: String?, characterID: String?, fallback: String) -> CharacterSource {
+        if let characterID {
+            if let packID,
+               let pack = packs.first(where: { $0.manifest.id == packID }),
+               PackLibrary.allows(pack, isPro: store.isPro, bundledIDs: bundledPackIDs),
+               pack.characters.contains(where: { $0.id == characterID }) {
+                return .vectorDoll(named: characterID, pack: packID)
+            }
+            if packID != nil {
+                NSLog("Stikki: персонаж %@/%@ недоступен", packID ?? "", characterID)
+            }
+            if let source = characterSource(named: characterID) { return source }
+        }
+        return characterSource(named: fallback) ?? characterSource(named: "mochi") ?? .builtin
+    }
+
+    private func addLinked(_ record: StickerRecord) {
+        guard canAdd(alert: true) else { return }
+        var stored = record
+        stored.side = store.config.defaultSide
+        stored.stayOnTop = store.config.defaultStayOnTop
+        stored.suspendedByLimit = false
+        do {
+            try store.add(stored)
+        } catch {
+            Alerts.show(text: L10n.text("limit.free", "Бесплатно три стикера. Pro снимает лимит."))
+            return
+        }
+        install(stored, placeAt: store.config.visibleStickers.count - 1)
+        refreshPolicy()
     }
 
     private func reloadPacks() {
-        packs = PackLibrary.loadAll(roots: AppResources.packRoots())
+        let roots = AppResources.packRoots()
+        packs = PackLibrary.loadAll(userRoots: roots.user, bundledRoots: roots.bundled)
+        bundledPackIDs = Set(packs.filter { $0.origin == .bundled }.map(\.manifest.id))
     }
 
     private func applyHotkey() {
@@ -288,7 +447,7 @@ extension AppDelegate {
     }
 
     private func characterSource(named name: String) -> CharacterSource? {
-        for pack in packs {
+        for pack in packs where PackLibrary.allows(pack, isPro: store.isPro, bundledIDs: bundledPackIDs) {
             if pack.characters.contains(where: { $0.id == name }) {
                 return .vectorDoll(named: name, pack: pack.manifest.id)
             }

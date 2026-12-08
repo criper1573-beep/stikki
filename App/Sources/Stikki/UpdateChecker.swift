@@ -11,7 +11,6 @@ enum UpdateChecker {
             completion(nil)
             return
         }
-        UserDefaults.standard.set(now, forKey: defaultsKey)
         guard let url = URL(string: "https://api.github.com/repos/\(Product.repository)/releases/latest") else {
             completion(nil)
             return
@@ -19,20 +18,33 @@ enum UpdateChecker {
         var request = URLRequest(url: url)
         request.setValue("Stikki/\(localVersion)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 20
-        URLSession.shared.dataTask(with: request) { data, _, _ in
-            guard let data,
-                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let tag = json["tag_name"] as? String,
-                  VersionNumber.isNewer(tag, than: localVersion),
-                  let page = json["html_url"] as? String,
-                  let release = URL(string: page)
-            else {
-                DispatchQueue.main.async { completion(nil) }
-                return
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            let result = UpdateCheck.interpret(
+                data: error == nil ? data : nil,
+                statusCode: error == nil ? status : 0,
+                localVersion: localVersion
+            )
+            DispatchQueue.main.async {
+                switch result {
+                case .retry:
+                    completion(nil)
+                case .current:
+                    UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: defaultsKey)
+                    completion(nil)
+                case .newer(let page):
+                    UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: defaultsKey)
+                    completion(page)
+                }
             }
-            DispatchQueue.main.async { completion(release) }
         }.resume()
     }
+}
+
+enum LicenseWrite {
+    case accepted(License)
+    case rejected
+    case notWritten
 }
 
 enum LicenseFile {
@@ -45,10 +57,15 @@ enum LicenseFile {
         return LicenseVerifier.verify(text.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
-    static func save(_ token: String) -> License? {
+    static func save(_ token: String) -> LicenseWrite {
         let trimmed = token.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let license = LicenseVerifier.verify(trimmed) else { return nil }
-        try? trimmed.write(to: url(), atomically: true, encoding: .utf8)
-        return license
+        guard let license = LicenseVerifier.verify(trimmed) else { return .rejected }
+        do {
+            try trimmed.write(to: url(), atomically: true, encoding: .utf8)
+            return .accepted(license)
+        } catch {
+            NSLog("Stikki: не удалось записать лицензию: %@", error.localizedDescription)
+            return .notWritten
+        }
     }
 }

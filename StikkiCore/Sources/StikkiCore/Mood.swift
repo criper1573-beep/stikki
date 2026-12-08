@@ -22,6 +22,8 @@ public struct MoodSample: Equatable {
     public var happyAfterLaunch: Double
     /// Dock badge on the bound app. Stays false when Accessibility is off, so mood never becomes `.alert` by accident.
     public var badgeActive: Bool
+    /// The last attempt to open this sticker's target failed.
+    public var launchFailed: Bool
 
     public init(
         hovering: Bool,
@@ -31,7 +33,8 @@ public struct MoodSample: Equatable {
         sleepyAfter: Double = 600,
         neglectedAfter: Double = 7_200,
         happyAfterLaunch: Double = 8,
-        badgeActive: Bool = false
+        badgeActive: Bool = false,
+        launchFailed: Bool = false
     ) {
         self.hovering = hovering
         self.secondsSinceLastInput = secondsSinceLastInput
@@ -41,6 +44,7 @@ public struct MoodSample: Equatable {
         self.neglectedAfter = neglectedAfter
         self.happyAfterLaunch = happyAfterLaunch
         self.badgeActive = badgeActive
+        self.launchFailed = launchFailed
     }
 }
 
@@ -49,6 +53,7 @@ public enum MoodMachine {
     public static func mood(for sample: MoodSample) -> Mood {
         let sinceInput = max(0, sample.secondsSinceLastInput)
         let sinceOpen = sample.secondsSinceOwnAppOpened.map { max(0, $0) }
+        if sample.launchFailed { return .alert }
         if sample.hovering { return .happy }
         if sample.badgeActive { return .alert }
         if let sinceOpen, sinceOpen <= max(0, sample.happyAfterLaunch) { return .happy }

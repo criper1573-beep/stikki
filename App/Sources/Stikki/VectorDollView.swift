@@ -29,8 +29,10 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         self.character = character
         self.directory = directory
         let controller = WKUserContentController()
+        controller.addUserScript(WKUserScript(source: VectorDollPage.script, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = controller
+        configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
         webView = WKWebView(frame: frame, configuration: configuration)
         blinkClock = BlinkClock(now: CACurrentMediaTime(), unit: Double.random(in: 0...1))
         super.init(frame: frame)
@@ -134,7 +136,24 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         decidePolicyFor navigationAction: WKNavigationAction,
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
-        decisionHandler(navigationAction.navigationType == .other ? .allow : .cancel)
+        if navigationAction.targetFrame?.isMainFrame == false {
+            decisionHandler(.cancel)
+            return
+        }
+        if !pageReady {
+            decisionHandler(.allow)
+            return
+        }
+        decisionHandler(.cancel)
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        createWebViewWith configuration: WKWebViewConfiguration,
+        for navigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        nil
     }
 
     override func layout() {
@@ -193,7 +212,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     }
 
     private func push(_ svg: String, into layer: String) {
-        let literal = Self.jsString(svg)
+        let literal = Self.jsString(SVGSanitizer.sanitize(svg))
         webView.evaluateJavaScript("window.stikki&&window.stikki.setLayer('\(layer)', \(literal))", completionHandler: nil)
     }
 
@@ -253,24 +272,7 @@ private final class DollBridge: NSObject, WKScriptMessageHandler {
 }
 
 private enum VectorDollPage {
-    static let html = """
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <style>
-    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
-    #stage { position: absolute; inset: 0; }
-    .layer { position: absolute; inset: 0; opacity: 0; }
-    .layer svg { width: 100%; height: 100%; display: block; }
-    </style>
-    </head>
-    <body>
-    <div id="stage">
-      <div id="layerA" class="layer"></div>
-      <div id="layerB" class="layer"></div>
-    </div>
-    <script>
+    static let script = """
     (function () {
       function layer(id) { return document.getElementById(id); }
       function svgRoot(id) {
@@ -314,8 +316,6 @@ private enum VectorDollPage {
         if (which === 'layerA' && root) {
           try {
             var xml = new XMLSerializer().serializeToString(root);
-            var blob = new Blob([xml], {type:'image/svg+xml;charset=utf-8'});
-            var url = URL.createObjectURL(blob);
             var img = new Image();
             img.onload = function () {
               var canvas = document.createElement('canvas');
@@ -327,11 +327,10 @@ private enum VectorDollPage {
               var alpha = [];
               for (var i = 3; i < pixels.length; i += 4) alpha.push(pixels[i]);
               payload.mask = alpha;
-              URL.revokeObjectURL(url);
               deliver(payload);
             };
-            img.onerror = function () { URL.revokeObjectURL(url); deliver(payload); };
-            img.src = url;
+            img.onerror = function () { deliver(payload); };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
           } catch (error) { deliver(payload); }
         } else {
           deliver(payload);
@@ -406,7 +405,26 @@ private enum VectorDollPage {
         }
       };
     })();
-    </script>
+    """
+
+    static let html = """
+    <!doctype html>
+    <html>
+    <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
+    <style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+    #stage { position: absolute; inset: 0; }
+    .layer { position: absolute; inset: 0; opacity: 0; }
+    .layer svg { width: 100%; height: 100%; display: block; }
+    </style>
+    </head>
+    <body>
+    <div id="stage">
+      <div id="layerA" class="layer"></div>
+      <div id="layerB" class="layer"></div>
+    </div>
     </body>
     </html>
     """

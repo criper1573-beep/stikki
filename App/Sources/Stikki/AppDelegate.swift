@@ -15,6 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var controllers: [String: StickerController] = [:]
     var order: [String] = []
     var packs: [LoadedPack] = []
+    var bundledPackIDs: Set<String> = []
     var license: License?
     var chatClock: ChatClock?
     var chatPanels: [NSPanel] = []
@@ -46,6 +47,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastAnimate: CFTimeInterval = 0
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if ProcessInfo.processInfo.environment["STIKKI_SMOKE"] == "1" {
+            store = openStore()
+            return
+        }
         store = openStore()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let image = MenuGlyph.image()
@@ -72,7 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         installObservers()
         installMonitors()
         bootstrapSession()
-        for (index, record) in store.config.stickers.enumerated() {
+        for (index, record) in store.config.stickers.enumerated() where !record.suspendedByLimit {
             install(record, placeAt: record.placement == nil ? index : nil)
         }
         housekeeping = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
@@ -218,7 +223,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         refreshPolicy()
     }
 
-    private func openStore() -> ConfigStore {
+    func installSuspendedStickers() {
+        for (index, record) in store.config.stickers.enumerated() where controllers[record.id] == nil && !record.suspendedByLimit {
+            install(record, placeAt: record.placement == nil ? index : nil)
+        }
+    }
+
+    func openStore() -> ConfigStore {
         let directory = AppResources.supportDirectory()
         let unlimited = AppResources.devUnlimited
         if let store = try? ConfigStore(directory: directory, isPro: LicenseFile.load() != nil, devUnlimited: unlimited) { return store }

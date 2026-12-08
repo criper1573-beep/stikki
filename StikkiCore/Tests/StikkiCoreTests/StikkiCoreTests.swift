@@ -368,6 +368,15 @@ final class VectorDollTests: XCTestCase {
     }
 
     func testDevUnlimitedFitsSixStickers() throws {
+        // Release builds pass devUnlimited: false. The UserDefaults flag is not a config key.
+        let releaseDirectory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let releaseStore = try ConfigStore(directory: releaseDirectory, devUnlimited: false)
+        for index in 0..<3 {
+            try releaseStore.add(StickerRecord(id: "rel-\(index)", bundleIdentifier: nil, bookmarkBase64: nil, appPath: nil, displayName: "\(index)"))
+        }
+        XCTAssertThrowsError(try releaseStore.add(StickerRecord(id: "rel-3", bundleIdentifier: nil, bookmarkBase64: nil, appPath: nil, displayName: "3"))) { error in
+            XCTAssertEqual(error as? ConfigError, .freeLimitReached(3))
+        }
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let store = try ConfigStore(directory: directory, devUnlimited: true)
         for index in 0..<6 {

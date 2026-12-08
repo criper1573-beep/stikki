@@ -2,7 +2,7 @@ import AppKit
 import StikkiCore
 
 final class ProWindowController: NSObject {
-    var onActivate: ((String) -> Bool)?
+    var onActivate: ((String) -> LicenseWrite)?
     private let window: NSWindow
     private let keyField = NSTextField()
     private let status = NSTextField(labelWithString: "")
@@ -69,7 +69,13 @@ final class ProWindowController: NSObject {
     }
 
     @objc private func activate() {
-        let ok = onActivate?(keyField.stringValue) ?? false
-        status.stringValue = ok ? L10n.text("pro.ok", "Ключ принят") : L10n.text("pro.bad", "Ключ не подошёл")
+        switch onActivate?(keyField.stringValue) ?? .rejected {
+        case .accepted:
+            status.stringValue = L10n.text("pro.ok", "Ключ принят")
+        case .rejected:
+            status.stringValue = L10n.text("pro.bad", "Ключ не подошёл")
+        case .notWritten:
+            status.stringValue = L10n.text("pro.write", "Не удалось записать ключ")
+        }
     }
 }

@@ -144,21 +144,65 @@ public struct PackCharacter: Equatable {
     }
 }
 
+public enum PackOrigin: String, Equatable {
+    case bundled
+    case user
+}
+
 public struct LoadedPack: Equatable {
     public var manifest: PackManifest
     public var root: URL
     public var characters: [PackCharacter]
+    public var origin: PackOrigin
 
-    public init(manifest: PackManifest, root: URL, characters: [PackCharacter]) {
+    public init(manifest: PackManifest, root: URL, characters: [PackCharacter], origin: PackOrigin = .bundled) {
         self.manifest = manifest
         self.root = root
         self.characters = characters
+        self.origin = origin
     }
 }
 
 public enum PackLibrary {
     public static func allows(_ pack: PackManifest, isPro: Bool) -> Bool {
         pack.free || isPro
+    }
+
+    /// A user pack is free only when no bundled pack uses its id and its own `free` flag is set.
+    /// A user copy of a bundled id never counts as free. Pro unlocks every loaded pack.
+    public static func allows(_ pack: LoadedPack, isPro: Bool, bundledIDs: Set<String>) -> Bool {
+        if isPro { return true }
+        if pack.origin == .user {
+            if bundledIDs.contains(pack.manifest.id) { return false }
+            return pack.manifest.free
+        }
+        return pack.manifest.free
+    }
+
+    /// Paid and unknown packs do not resolve. A locked `packID` does not fall through to another folder.
+    public static func characterDirectory(
+        in packs: [LoadedPack],
+        source: CharacterSource,
+        isPro: Bool,
+        bundledIDs: Set<String>
+    ) -> URL? {
+        guard source.kind == .vectorDoll, let name = source.path else { return nil }
+        func allowed(_ pack: LoadedPack) -> Bool {
+            allows(pack, isPro: isPro, bundledIDs: bundledIDs)
+        }
+        if let packID = source.packID {
+            guard let pack = packs.first(where: { $0.manifest.id == packID }),
+                  allowed(pack),
+                  let character = pack.characters.first(where: { $0.id == name })
+            else { return nil }
+            return character.directory
+        }
+        for pack in packs where allowed(pack) {
+            if let character = pack.characters.first(where: { $0.id == name }) {
+                return character.directory
+            }
+        }
+        return nil
     }
 
     /// A broken `pack.json` or a folder with no idle file becomes `nil`. Callers skip it.
@@ -185,7 +229,23 @@ public enum PackLibrary {
         return LoadedPack(manifest: manifest, root: directory, characters: characters)
     }
 
-    /// Earlier roots win when two packs share an id. Pass the user folder first if imports should override the app.
+    /// Bundled roots win an id conflict. A user pack is kept only when its id is not already bundled.
+    public static func loadAll(userRoots: [URL], bundledRoots: [URL], fileManager: FileManager = .default) -> [LoadedPack] {
+        var seen = Set<String>()
+        var packs: [LoadedPack] = []
+        func take(_ roots: [URL], origin: PackOrigin) {
+            for var pack in loadAll(roots: roots, fileManager: fileManager) {
+                guard seen.insert(pack.manifest.id).inserted else { continue }
+                pack.origin = origin
+                packs.append(pack)
+            }
+        }
+        take(bundledRoots, origin: .bundled)
+        take(userRoots, origin: .user)
+        return packs
+    }
+
+    /// Earlier roots win when two packs share an id.
     public static func loadAll(roots: [URL], fileManager: FileManager = .default) -> [LoadedPack] {
         var packs: [LoadedPack] = []
         var seen = Set<String>()

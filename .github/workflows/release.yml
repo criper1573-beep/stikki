@@ -9,7 +9,7 @@ on:
       tag:
         description: Тег релиза, если его нельзя запушить из облака
         required: true
-        default: v1.0.0
+        default: v1.0.1
         type: string
 
 permissions:
@@ -25,22 +25,27 @@ jobs:
         run: bash scripts/select-xcode.sh
       - name: Build app
         run: bash scripts/build.sh
+      - name: Bundle and smoke
+        run: bash scripts/smoke-app.sh dist/Stikki.app
       - name: DMG and zip
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
+          version="${RELEASE_TAG#v}"
           stage="$(mktemp -d)"
           cp -R dist/Stikki.app "$stage/Stikki.app"
           ln -s /Applications "$stage/Applications"
-          hdiutil create -volname Stikki -srcfolder "$stage" -ov -format UDZO dist/Stikki-1.0.0.dmg
-          ditto -c -k --keepParent dist/Stikki.app dist/Stikki-1.0.0.zip
+          hdiutil create -volname Stikki -srcfolder "$stage" -ov -format UDZO "dist/Stikki-${version}.dmg"
+          ditto -c -k --keepParent dist/Stikki.app "dist/Stikki-${version}.zip"
           rm -rf "$stage"
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           files: |
-            dist/Stikki-1.0.0.dmg
-            dist/Stikki-1.0.0.zip
+            dist/Stikki-*.dmg
+            dist/Stikki-*.zip
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

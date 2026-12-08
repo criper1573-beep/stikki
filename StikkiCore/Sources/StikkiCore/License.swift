@@ -21,7 +21,7 @@ public struct License: Equatable {
 
 public enum LicenseVerifier {
     /// Raw Ed25519 public key. The matching seed lives outside the repository.
-    public static let publicKeyBase64 = "bnqQ+TO4NCgJZH0dthh5Iso2vyf679QEGKQ2CvOoQUc="
+    public static let publicKeyBase64 = "DrrLCOTlE4i793lOxS4HtBT47v1CNk01UpQYJhbE6YE="
 
     public static func verify(_ token: String, publicKeyBase64: String = LicenseVerifier.publicKeyBase64) -> License? {
         let parts = token.split(separator: ".", omittingEmptySubsequences: false)

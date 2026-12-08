@@ -112,6 +112,60 @@ else
   echo "Только x86_64."
 fi
 chmod +x "$app/Contents/MacOS/Stikki"
+
+embed_rive() {
+  local dest="$app/Contents/Frameworks"
+  mkdir -p "$dest"
+  local -a found=()
+  while IFS= read -r path; do
+    found+=("$path")
+  done < <(find .build -type d -name 'RiveRuntime.framework' ! -path '*.dSYM/*' ! -path '*/Versions/*')
+  if [[ "${#found[@]}" -eq 0 ]]; then
+    echo "RiveRuntime.framework не найден в App/.build." >&2
+    exit 1
+  fi
+  local base="${found[0]}"
+  rm -rf "$dest/RiveRuntime.framework"
+  cp -R "$base" "$dest/RiveRuntime.framework"
+  local bin=""
+  if [[ -f "$dest/RiveRuntime.framework/Versions/A/RiveRuntime" ]]; then
+    bin="$dest/RiveRuntime.framework/Versions/A/RiveRuntime"
+  else
+    bin="$(find "$dest/RiveRuntime.framework" -type f -name RiveRuntime ! -path '*.dSYM/*' -print -quit)"
+  fi
+  if [[ -z "$bin" ]]; then
+    echo "Внутри RiveRuntime.framework нет бинарника." >&2
+    exit 1
+  fi
+  local slices=()
+  local fw
+  for fw in "${found[@]}"; do
+    local slice=""
+    if [[ -f "$fw/Versions/A/RiveRuntime" ]]; then
+      slice="$fw/Versions/A/RiveRuntime"
+    else
+      slice="$(find "$fw" -type f -name RiveRuntime ! -path '*.dSYM/*' -print -quit)"
+    fi
+    if [[ -n "$slice" ]]; then
+      slices+=("$slice")
+    fi
+  done
+  if [[ "${#slices[@]}" -ge 2 ]]; then
+    if lipo -create "${slices[@]}" -output "$bin"; then
+      echo "RiveRuntime.framework: universal"
+    else
+      echo "RiveRuntime.framework: срезы не склеились, остаётся первый." >&2
+      cp "${slices[0]}" "$bin"
+    fi
+  else
+    echo "RiveRuntime.framework: один срез"
+  fi
+  if ! otool -l "$app/Contents/MacOS/Stikki" | grep -A2 LC_RPATH | grep -q '@executable_path/../Frameworks'; then
+    install_name_tool -add_rpath @executable_path/../Frameworks "$app/Contents/MacOS/Stikki"
+  fi
+}
+
+embed_rive
 cp "$root/App/Support/Info.plist" "$app/Contents/Info.plist"
 cp "$root/App/Sources/Stikki/Resources/Dot.riv" "$app/Contents/Resources/Dot.riv"
 cp -R "$root/Packs" "$app/Contents/Resources/Packs"
@@ -131,6 +185,13 @@ if [[ -n "$bundle" ]]; then
   cp -R "$bundle" "$app/Contents/Resources/"
 fi
 
-codesign -s - --force --deep "$app"
+fw="$app/Contents/Frameworks/RiveRuntime.framework"
+while IFS= read -r file; do
+  if file "$file" | grep -q 'Mach-O'; then
+    codesign -s - --force "$file"
+  fi
+done < <(find "$fw" -type f -print | awk '{ print length, $0 }' | sort -nr | cut -d' ' -f2-)
+codesign -s - --force "$fw"
+codesign -s - --force "$app"
 echo "Собрано и подписано ad-hoc: $app"
 echo "xcodebuild не использовался. Первый запуск: контекстное меню → Открыть."

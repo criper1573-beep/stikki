@@ -118,6 +118,8 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
     public var openingAnimation: String?
     public var lastWindowX: Double?
     public var lastWindowY: Double?
+    /// Kept on disk when a free account has more than three stickers. Not shown and not deleted.
+    public var suspendedByLimit: Bool
 
     public init(
         id: String,
@@ -136,7 +138,8 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         pinned: Bool = false,
         openingAnimation: String? = nil,
         lastWindowX: Double? = nil,
-        lastWindowY: Double? = nil
+        lastWindowY: Double? = nil,
+        suspendedByLimit: Bool = false
     ) {
         self.id = id
         self.bundleIdentifier = bundleIdentifier
@@ -155,11 +158,13 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         self.openingAnimation = openingAnimation
         self.lastWindowX = lastWindowX
         self.lastWindowY = lastWindowY
+        self.suspendedByLimit = suspendedByLimit
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, bundleIdentifier, bookmarkBase64, appPath, displayName, character, placement, side, stayOnTop
         case hiddenUntil, lastOpenedAt, targetKind, linkURL, pinned, openingAnimation, lastWindowX, lastWindowY
+        case suspendedByLimit
     }
 
     public init(from decoder: Decoder) throws {
@@ -181,6 +186,7 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         openingAnimation = try container.decodeIfPresent(String.self, forKey: .openingAnimation)
         lastWindowX = try container.decodeIfPresent(Double.self, forKey: .lastWindowX)
         lastWindowY = try container.decodeIfPresent(Double.self, forKey: .lastWindowY)
+        suspendedByLimit = try container.decodeIfPresent(Bool.self, forKey: .suspendedByLimit) ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -202,6 +208,7 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         try container.encodeIfPresent(openingAnimation, forKey: .openingAnimation)
         try container.encodeIfPresent(lastWindowX, forKey: .lastWindowX)
         try container.encodeIfPresent(lastWindowY, forKey: .lastWindowY)
+        try container.encode(suspendedByLimit, forKey: .suspendedByLimit)
     }
 }
 
@@ -217,6 +224,7 @@ public struct StikkiConfig: Codable, Equatable {
     public var neglectedAfterSeconds: Double
     public var happyAfterLaunchSeconds: Double
     public var stickers: [StickerRecord]
+    public var visibleStickers: [StickerRecord] { stickers.filter { !$0.suspendedByLimit } }
     public var openingAnimationsEnabled: Bool
     public var characterChatEnabled: Bool
     public var hotkeyKeyCode: Int
@@ -358,6 +366,8 @@ public final class ConfigStore {
             } catch {
                 throw ConfigError.unreadable
             }
+            applyFreeCeiling()
+            try? write()
         } else {
             config = StikkiConfig()
             try write()
@@ -373,6 +383,7 @@ public final class ConfigStore {
             throw ConfigError.technicalLimitReached(cap)
         }
         config.stickers.append(sticker)
+        applyFreeCeiling()
         try write()
     }
 
@@ -389,12 +400,27 @@ public final class ConfigStore {
             throw ConfigError.stickerNotFound
         }
         config.stickers.remove(at: index)
+        applyFreeCeiling()
         try write()
     }
 
     public func replaceConfig(_ config: StikkiConfig) throws {
         self.config = config
+        applyFreeCeiling()
         try write()
+    }
+
+    /// Call after `isPro` changes so stickers past the free cap show or hide without being removed.
+    public func reapplyCeiling() {
+        applyFreeCeiling()
+        try? write()
+    }
+
+    private func applyFreeCeiling() {
+        let cap = StickerLimits.maximum(isPro: isPro, devUnlimited: devUnlimited)
+        for index in config.stickers.indices {
+            config.stickers[index].suspendedByLimit = !isPro && index >= cap
+        }
     }
 
     private func write() throws {

@@ -11,6 +11,7 @@ final class StickerController: NSObject {
     var badgeActive = false
     var partnerLook: LookVector?
     var partnerUntil: CFTimeInterval = 0
+    var launchFailedUntil: CFTimeInterval = 0
     private let caption = PassThroughLabel(labelWithString: "")
 
     init(record: StickerRecord, owner: AppDelegate) {
@@ -149,10 +150,21 @@ final class StickerController: NSObject {
             sleepyAfter: config.sleepyAfterSeconds,
             neglectedAfter: config.neglectedAfterSeconds,
             happyAfterLaunch: config.happyAfterLaunchSeconds,
-            badgeActive: badgeActive
+            badgeActive: badgeActive,
+            launchFailed: now < launchFailedUntil
         ))
         canvas.apply(look: look, hovering: hovered, mood: mood, click: false)
         canvas.advance(dt: dt)
+    }
+
+    func playAlert() {
+        launchFailedUntil = CACurrentMediaTime() + 2.5
+        canvas.apply(
+            look: LookVector(x: 0, y: 0),
+            hovering: false,
+            mood: .alert,
+            click: false
+        )
     }
 
     func activateApp() {
