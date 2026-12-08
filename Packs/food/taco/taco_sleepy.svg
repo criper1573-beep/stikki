@@ -4,40 +4,50 @@
   <g id="shadow">
     <ellipse id="shadowShape" cx="256" cy="426" rx="123.9" ry="15.8" fill="#1B1B2B" opacity="0.2"/>
   </g>
-  <g id="character" transform="translate(256 405) rotate(4) scale(1.030 0.950) translate(-256 -405)">
+  <g id="character" transform="translate(248 405) rotate(4) scale(1.030 0.950) translate(-256 -405)">
     <g id="parts">
-      <path id="lettuce" d="M112 236 C108 214 128 196 146 206 C150 184 178 176 192 192 C206 170 238 168 250 188 C264 168 296 168 308 190 C322 172 354 178 360 202 C378 194 404 214 400 236 Z" fill="#7CCB3F" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
-      <path id="tomato0" d="M159 206 H173 Q180 206 180 213 V225 Q180 232 173 232 H159 Q152 232 152 225 V213 Q152 206 159 206 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
-      <path id="tomato1" d="M239 190 H253 Q260 190 260 197 V209 Q260 216 253 216 H239 Q232 216 232 209 V197 Q232 190 239 190 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
-      <path id="tomato2" d="M329 204 H343 Q350 204 350 211 V223 Q350 230 343 230 H329 Q322 230 322 223 V211 Q322 204 329 204 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
-      <path id="cheese1" d="M196 210 L226 224" fill="none" stroke="#FFE07A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path id="cheese2" d="M284 214 L314 202" fill="none" stroke="#FFE07A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="backShell" d="M138.1 233.4 L374.5 128.2 C406.4 200 377.4 272.3 310.3 302.1 C243.3 332 170.1 305.2 138.1 233.4 Z" fill="#E6B25A" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="lettuce" d="M113.7 286.5 Q102.5 250.3 125.9 228.9 Q127.3 204.7 155.3 214.5 Q181 195.5 196.7 223.3 Q222.4 204.3 238.1 232.1 Q263.8 213.1 279.5 240.9 Q305.2 221.9 320.9 249.7 Q346.6 230.7 362.3 258.5 Q388 239.5 403.7 267.3 Q429.6 269 420.7 293.4 Q427.2 324.9 405.2 348.5 L113.7 286.5 Z" fill="#7CCB3F" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="tomato0" d="M184 183 L219 181.8 L220.1 213.1 L185.1 214.3 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="6.1" stroke-linejoin="round"/>
+      <path id="tomato1" d="M279.2 177.6 L313.4 191.4 L300.9 222.1 L266.8 208.3 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="6.1" stroke-linejoin="round"/>
+      <path id="tomato2" d="M351.6 214.5 L386.3 210.9 L389.6 242 L354.8 245.6 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="6.1" stroke-linejoin="round"/>
+      <path id="cheese1" d="M224.7 226 L245.4 194.3 L261.4 228.6 Z" fill="#F0A020" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
+      <path id="cheese2" d="M307.4 219.2 L340.8 194.1 L344.4 235.6 Z" fill="#F0A020" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
+      <path id="cheese3" d="M388.7 261.5 L406.3 232.3 L421.8 262.7 Z" fill="#F0A020" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
+      
     </g>
     <g id="body">
-      <path id="bodyShape" d="M118 232 H394 A138 173 0 0 1 118 232 Z" fill="#FFC24B"/>
-      <path id="rim" d="M138 258 A118 144 0 0 0 374 258" fill="none" stroke="#E69A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="gloss" d="M150 270 C152 296 164 318 180 332" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-      <path id="bodyOutline" d="M118 232 H394 A138 173 0 0 1 118 232 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="bodyShape" d="M134.9 230.8 Q267.1 281.5 408.5 289 C395.5 376.5 319.2 416.7 241.8 400.3 C164.5 383.8 111.1 316.1 134.9 230.8 Z" fill="#F5D58A"/>
+      <path id="gloss" d="M168.7 302 C165.6 316.4 168.3 330.1 175.4 341" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+      <path id="spot0" d="M150.9 309.7 A11 7.4 52 1 0 164.5 327.1 A11 7.4 52 1 0 150.9 309.7 Z" fill="#C97F2A" opacity="0.9"/>
+      <path id="spot1" d="M139 326.7 A7.4 4.6 72 1 0 143.5 340.7 A7.4 4.6 72 1 0 139 326.7 Z" fill="#C97F2A" opacity="0.9"/>
+      <path id="spot2" d="M342.4 366.6 A12 7.4 -23 1 0 364.5 357.2 A12 7.4 -23 1 0 342.4 366.6 Z" fill="#C97F2A" opacity="0.9"/>
+      <path id="spot3" d="M301.4 397.3 A9.2 5.5 -8 1 0 319.6 394.8 A9.2 5.5 -8 1 0 301.4 397.3 Z" fill="#C97F2A" opacity="0.9"/>
+      <path id="spot4" d="M149.9 272.1 A7.4 5.5 82 1 0 151.9 286.7 A7.4 5.5 82 1 0 149.9 272.1 Z" fill="#C97F2A" opacity="0.9"/>
+      <path id="bodyOutline" d="M134.9 230.8 Q267.1 281.5 408.5 289 C395.5 376.5 319.2 416.7 241.8 400.3 C164.5 383.8 111.1 316.1 134.9 230.8 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="lettuceHangL" d="M153 225.3 Q116.5 228.8 116.1 266.3 Q99.1 292.8 126.4 306.1 Q144.9 298.8 148.5 273.2 Z" fill="#7CCB3F" stroke="#6A3E2B" stroke-width="7.7" stroke-linejoin="round"/>
+      <path id="lettuceHangR" d="M393 281.9 Q427.5 296.8 410.9 330.9 Q418.5 356.9 388.5 356.2 Q373.6 338 384.4 313.9 Z" fill="#7CCB3F" stroke="#6A3E2B" stroke-width="7.7" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
-      <ellipse id="cheekL" cx="190" cy="330" rx="13" ry="8" fill="#FF7A6B" opacity="0.5"/>
-      <ellipse id="cheekR" cx="322" cy="330" rx="13" ry="8" fill="#FF7A6B" opacity="0.5"/>
+      <ellipse id="cheekL" cx="184" cy="354" rx="13" ry="8" fill="#FF7A6B" opacity="0.5"/>
+      <ellipse id="cheekR" cx="330" cy="354" rx="13" ry="8" fill="#FF7A6B" opacity="0.5"/>
     </g>
     <g id="eyes">
-      <circle id="eyeL" cx="214" cy="290" r="27" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
-      <circle id="eyeR" cx="298" cy="290" r="27" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeL" cx="214" cy="322" r="27" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeR" cx="298" cy="322" r="27" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
     </g>
     <g id="pupils">
-      <g id="pupilL" data-eye-center="214 290" data-max-travel="3.5"><circle id="pupilLDot" cx="214" cy="287.9" r="18" fill="#3A2218"/><circle id="pupilLGlint" cx="208.2" cy="281.4" r="6.1" fill="#FFFFFF"/></g>
-      <g id="pupilR" data-eye-center="298 290" data-max-travel="3.5"><circle id="pupilRDot" cx="298" cy="287.9" r="18" fill="#3A2218"/><circle id="pupilRGlint" cx="292.2" cy="281.4" r="6.1" fill="#FFFFFF"/></g>
+      <g id="pupilL" data-eye-center="214 322" data-max-travel="3.5"><circle id="pupilLDot" cx="214" cy="319.9" r="18" fill="#3A2218"/><circle id="pupilLGlint" cx="208.2" cy="313.4" r="6.1" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="298 322" data-max-travel="3.5"><circle id="pupilRDot" cx="298" cy="319.9" r="18" fill="#3A2218"/><circle id="pupilRGlint" cx="292.2" cy="313.4" r="6.1" fill="#FFFFFF"/></g>
     </g>
     <g id="eyelids">
-      <circle id="lidLTop" cx="214" cy="290" r="31.5" fill="#FFC24B"/><path id="lidLTopLine" d="M192.9 288.6 Q214 306.7 235.1 288.6" fill="none" stroke="#6A3E2B" stroke-width="7.7" stroke-linecap="round"/>
-      <path id="lidLBottom" d="M202.2 314.3 A27 27 0 0 1 225.8 314.3 Z" fill="#FFC24B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <circle id="lidRTop" cx="298" cy="290" r="31.5" fill="#FFC24B"/><path id="lidRTopLine" d="M276.9 288.6 Q298 306.7 319.1 288.6" fill="none" stroke="#6A3E2B" stroke-width="7.7" stroke-linecap="round"/>
-      <path id="lidRBottom" d="M286.2 314.3 A27 27 0 0 1 309.8 314.3 Z" fill="#FFC24B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <circle id="lidLTop" cx="214" cy="322" r="31.5" fill="#F5D58A"/><path id="lidLTopLine" d="M192.9 320.6 Q214 338.7 235.1 320.6" fill="none" stroke="#6A3E2B" stroke-width="7.7" stroke-linecap="round"/>
+      <path id="lidLBottom" d="M202.2 346.3 A27 27 0 0 1 225.8 346.3 Z" fill="#F5D58A" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <circle id="lidRTop" cx="298" cy="322" r="31.5" fill="#F5D58A"/><path id="lidRTopLine" d="M276.9 320.6 Q298 338.7 319.1 320.6" fill="none" stroke="#6A3E2B" stroke-width="7.7" stroke-linecap="round"/>
+      <path id="lidRBottom" d="M286.2 346.3 A27 27 0 0 1 309.8 346.3 Z" fill="#F5D58A" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
     </g>
     <g id="mouth">
-      <ellipse id="mouthShape" cx="256" cy="339" rx="6" ry="7.8" fill="#7A2E32" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse id="mouthShape" cx="256" cy="366.6" rx="5.2" ry="6.8" fill="#7A2E32" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
   <g id="fx" transform="translate(-22 14)">
