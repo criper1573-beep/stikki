@@ -4,9 +4,9 @@
   <g id="shadow">
     <ellipse id="shadowShape" cx="256" cy="426" rx="123.9" ry="15.8" fill="#1B1B2B" opacity="0.2"/>
   </g>
-  <g id="character" transform="translate(256 405) rotate(4) scale(0.783 0.722) translate(-256 -405)">
+  <g id="character" transform="translate(256 405) rotate(4) scale(0.948 0.874) translate(-256 -405)">
     <g id="parts">
-      <path id="bhStar1" d="M420 114 Q424.5 125.5 436 130 Q424.5 134.5 420 146 Q415.5 134.5 404 130 Q415.5 125.5 420 114 Z" fill="#FFE6A3"/><path id="bhStar2" d="M96 367 Q99.6 376.4 109 380 Q99.6 383.6 96 393 Q92.4 383.6 83 380 Q92.4 376.4 96 367 Z" fill="#FFE6A3"/>
+      <path id="bhStar1" d="M404 130 Q408.5 141.5 420 146 Q408.5 150.5 404 162 Q399.5 150.5 388 146 Q399.5 141.5 404 130 Z" fill="#FFE6A3"/><path id="bhStar2" d="M110 359 Q113.6 368.4 123 372 Q113.6 375.6 110 385 Q106.4 375.6 97 372 Q106.4 368.4 110 359 Z" fill="#FFE6A3"/>
     </g>
     <g id="body">
       <circle id="coronaOuter" cx="256" cy="258" r="138" fill="#FF9F2E" stroke="#FFE6A3" stroke-width="12"/><circle id="coronaInner" cx="256" cy="258" r="110" fill="#1B1533" stroke="#FFE6A3" stroke-width="7"/>

@@ -4,14 +4,14 @@
   <g id="shadow">
     <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
   </g>
-  <g id="character" transform="translate(246 397) rotate(0) scale(0.877 0.877) translate(-256 -405)">
+  <g id="character" transform="translate(246 397) rotate(0) scale(0.938 0.938) translate(-256 -405)">
     <g id="parts">
-      <path id="tail" d="M262 226 C210 190 150 160 92 128 C130 190 170 236 206 262 C170 270 130 268 96 256 C150 312 206 340 244 352 Z" fill="#7C8CF8" stroke="#15706A" stroke-width="9.6" stroke-linejoin="round"/>
-      <path id="tailCore" d="M250 250 C214 230 180 214 146 196 C176 236 204 262 228 276 Z" fill="#B9C3FF"/>
+      <path id="tail" d="M262 226 C224 201 182 180 142 158 C168 201 196 233 222 251 C197 257 169 255 145 247 C183 286 222 306 249 314 Z" fill="#7C8CF8" stroke="#15706A" stroke-width="9.6" stroke-linejoin="round"/>
+      <path id="tailCore" d="M250 250 C225 236 201 225 177 212 C198 240 218 258 234 268 Z" fill="#B9C3FF"/>
     </g>
     <g id="body">
-      <path id="bodyShape" d="M220 300 A92 92 0 1 0 404 300 A92 92 0 1 0 220 300 Z" fill="#3FD1C5"/>
-      <path id="bodyOutline" d="M220 300 A92 92 0 1 0 404 300 A92 92 0 1 0 220 300 Z" fill="none" stroke="#15706A" stroke-width="12" stroke-linejoin="round"/>
+      <path id="bodyShape" d="M204 300 A108 108 0 1 0 420 300 A108 108 0 1 0 204 300 Z" fill="#3FD1C5"/>
+      <path id="bodyOutline" d="M204 300 A108 108 0 1 0 420 300 A108 108 0 1 0 204 300 Z" fill="none" stroke="#15706A" stroke-width="12" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
       <ellipse id="cheekL" cx="262" cy="326" rx="13" ry="7" fill="#FF8FB0" opacity="0.95"/>

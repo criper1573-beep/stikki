@@ -4,15 +4,15 @@
   <g id="shadow">
     <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
   </g>
-  <g id="character" transform="translate(256 399) rotate(0) scale(0.737 0.790) translate(-256 -405)">
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.892 0.957) translate(-256 -405)">
     <g id="parts">
-      <path id="ringBackOutline" d="M69.6 322.6 A196 60 -18 0 1 442.4 201.4" fill="none" stroke="#3A2486" stroke-width="49.2" stroke-linecap="round" stroke-linejoin="round"/><path id="ringBack" d="M69.6 322.6 A196 60 -18 0 1 442.4 201.4" fill="none" stroke="#FFD45A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="ringBackOutline" d="M105.7 310.8 A158 52 -18 0 1 406.3 213.2" fill="none" stroke="#3A2486" stroke-width="49.2" stroke-linecap="round" stroke-linejoin="round"/><path id="ringBack" d="M105.7 310.8 A158 52 -18 0 1 406.3 213.2" fill="none" stroke="#FFD45A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g id="body">
       <path id="bodyShape" d="M138 258 A118 118 0 1 0 374 258 A118 118 0 1 0 138 258 Z" fill="#7B5CF0"/>
       <path id="band" d="M150 318 Q256 346 362 318" fill="none" stroke="#A48BFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
       <path id="bodyOutline" d="M138 258 A118 118 0 1 0 374 258 A118 118 0 1 0 138 258 Z" fill="none" stroke="#3A2486" stroke-width="12" stroke-linejoin="round"/>
-      <path id="ringFrontOutline" d="M69.6 322.6 A196 60 -18 0 0 442.4 201.4" fill="none" stroke="#3A2486" stroke-width="49.2" stroke-linecap="round" stroke-linejoin="round"/><path id="ringFront" d="M69.6 322.6 A196 60 -18 0 0 442.4 201.4" fill="none" stroke="#FFD45A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="ringFrontOutline" d="M105.7 310.8 A158 52 -18 0 0 406.3 213.2" fill="none" stroke="#3A2486" stroke-width="49.2" stroke-linecap="round" stroke-linejoin="round"/><path id="ringFront" d="M105.7 310.8 A158 52 -18 0 0 406.3 213.2" fill="none" stroke="#FFD45A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
       <ellipse id="cheekL" cx="176" cy="278" rx="16" ry="9" fill="#FF8FB0" opacity="0.35"/>
