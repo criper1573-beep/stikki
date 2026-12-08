@@ -38,9 +38,7 @@ final class StickerController: NSObject {
         panel.animationBehavior = .none
         panel.isReleasedWhenClosed = false
         panel.contentView = canvas
-        panel.isOpaque = StickerWindowStyle.isOpaque
-        panel.backgroundColor = .clear
-        panel.hasShadow = StickerWindowStyle.hasShadow
+        clearWindowChrome()
         canvas.onDollFailed = { [weak self] in self?.playAlert() }
         applyLevel()
         caption.alignment = .center
@@ -80,9 +78,19 @@ final class StickerController: NSObject {
         if panel.frame.width < 48 || panel.frame.height < 48 {
             placeOnDesktop(occupied: [])
         }
+        clearWindowChrome()
         layoutCaption()
         panel.orderFrontRegardless()
         panel.setFrame(panel.frame, display: true)
+    }
+
+    private func clearWindowChrome() {
+        panel.isOpaque = StickerWindowStyle.isOpaque
+        panel.backgroundColor = .clear
+        panel.hasShadow = StickerWindowStyle.hasShadow
+        panel.contentView?.wantsLayer = true
+        panel.contentView?.layer?.isOpaque = false
+        panel.contentView?.layer?.backgroundColor = NSColor.clear.cgColor
     }
 
     func hide() {

@@ -28,3 +28,5 @@ jobs:
         run: bash scripts/build.sh
       - name: Bundle and smoke
         run: bash scripts/smoke-app.sh dist/Stikki.app
+      - name: Sticker window pixels
+        run: swift test --package-path App --filter StickerWindowTransparencyTests

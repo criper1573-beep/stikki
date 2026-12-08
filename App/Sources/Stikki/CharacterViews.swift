@@ -7,6 +7,7 @@ import MetalKit
 import QuartzCore
 import RiveRuntime
 import StikkiCore
+import StikkiDoll
 
 /// Hosts either a legacy Rive view or a GIF/APNG and answers hit tests.
 /// The legacy `RiveViewModel` is what still exposes `lookX` / `hover` / `click`.
@@ -149,6 +150,8 @@ protocol CharacterSurface: NSView {
 extension CharacterSurface {
     func advance(dt: Double) {}
 }
+
+extension VectorDollView: CharacterSurface {}
 
 private final class RiveCharacterView: NSView, CharacterSurface {
     private let viewModel: RiveViewModel

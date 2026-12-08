@@ -9,7 +9,7 @@ on:
       tag:
         description: Тег релиза, если его нельзя запушить из облака
         required: true
-        default: v1.1.0
+        default: v1.1.1
         type: string
 
 permissions:
@@ -27,6 +27,8 @@ jobs:
         run: bash scripts/build.sh
       - name: Bundle and smoke
         run: bash scripts/smoke-app.sh dist/Stikki.app
+      - name: Sticker window pixels
+        run: swift test --package-path App --filter StickerWindowTransparencyTests
       - name: DMG and zip
         env:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}

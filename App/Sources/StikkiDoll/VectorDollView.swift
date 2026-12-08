@@ -4,7 +4,7 @@ import WebKit
 import StikkiCore
 
 /// SVG doll in a transparent web view. Motion numbers come from StikkiCore; WebKit only draws.
-final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
+public final class VectorDollView: NSView, WKNavigationDelegate {
     private let character: String
     private let directory: URL
     private let webView: WKWebView
@@ -27,11 +27,11 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     private var measuredSize = CGSize.zero
     private var loadedHTML = false
     private var reportedMissing = false
-    var onMissing: (() -> Void)?
+    public var onMissing: (() -> Void)?
 
-    override var isOpaque: Bool { false }
+    public override var isOpaque: Bool { false }
 
-    init(frame: NSRect, character: String, directory: URL) {
+    public init(frame: NSRect, character: String, directory: URL) {
         self.character = character
         self.directory = directory
         let controller = WKUserContentController()
@@ -41,7 +41,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
         configuration.processPool = WKProcessPool()
         WebKitOcclusion.disable(on: configuration.preferences)
-        webView = WKWebView(frame: frame, configuration: configuration)
+        webView = ClearWebView(frame: frame, configuration: configuration)
         blinkClock = BlinkClock(now: CACurrentMediaTime(), unit: Double.random(in: 0...1))
         super.init(frame: frame)
         bridge.owner = self
@@ -49,13 +49,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         wantsLayer = true
         layer?.isOpaque = false
         layer?.backgroundColor = NSColor.clear.cgColor
-        webView.wantsLayer = true
-        webView.layer?.isOpaque = false
-        webView.layer?.backgroundColor = NSColor.clear.cgColor
-        webView.underPageBackgroundColor = .clear
-        if webView.responds(to: Selector(("setDrawsBackground:"))) {
-            webView.setValue(false, forKey: "drawsBackground")
-        }
+        WebKitBackground.prepare(webView)
         webView.navigationDelegate = self
         webView.allowsMagnification = false
         webView.allowsBackForwardNavigationGestures = false
@@ -64,33 +58,35 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         addSubview(webView)
     }
 
-    required init?(coder: NSCoder) { return nil }
+    public required init?(coder: NSCoder) { return nil }
 
-    override func viewDidMoveToWindow() {
+    public override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         guard window != nil else { return }
+        WebKitBackground.prepare(webView)
         loadPageIfNeeded()
     }
 
     private func loadPageIfNeeded() {
         guard !loadedHTML, bounds.width > 1, bounds.height > 1 else { return }
         loadedHTML = true
+        WebKitBackground.prepare(webView)
         webView.loadHTMLString(VectorDollPage.html, baseURL: directory)
     }
 
-    func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
+    public func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
         self.look = look
         self.hovering = hovering
         self.mood = mood
         if click { clickStarted = CACurrentMediaTime() }
     }
 
-    func setAnimating(_ animating: Bool, framesPerSecond: Double) {
+    public func setAnimating(_ animating: Bool, framesPerSecond: Double) {
         _ = framesPerSecond
         self.animating = animating
     }
 
-    func isOpaque(at local: NSPoint) -> Bool {
+    public func isOpaque(at local: NSPoint) -> Bool {
         guard bounds.width > 1, bounds.height > 1 else { return false }
         if mask.count >= AlphaMask.side * AlphaMask.side {
             let nx = local.x / bounds.width
@@ -102,7 +98,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         return HitTest.circle(point: LookPoint(x: local.x, y: local.y), center: center, radius: radius)
     }
 
-    func advance(dt: Double) {
+    public func advance(dt: Double) {
         _ = dt
         guard animating, pageReady else { return }
         let now = CACurrentMediaTime()
@@ -149,13 +145,14 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         webView.evaluateJavaScript(script, completionHandler: nil)
     }
 
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+    public func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        WebKitBackground.prepare(webView)
         pageReady = true
         shownURL = nil
         syncMood(now: CACurrentMediaTime())
     }
 
-    func webView(
+    public func webView(
         _ webView: WKWebView,
         decidePolicyFor navigationAction: WKNavigationAction,
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
@@ -171,7 +168,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
         decisionHandler(.cancel)
     }
 
-    func webView(
+    public func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,
         for navigationAction: WKNavigationAction,
@@ -250,7 +247,7 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     }
 
     private func push(_ svg: String, into layer: String) {
-        let literal = Self.jsString(SVGSanitizer.sanitize(svg))
+        let literal = Self.jsString(SVGSanitizer.sanitize(SVGFrame.fitted(svg)))
         webView.evaluateJavaScript("window.stikki&&window.stikki.setLayer('\(layer)', \(literal))", completionHandler: nil)
     }
 
@@ -292,6 +289,59 @@ final class VectorDollView: NSView, CharacterSurface, WKNavigationDelegate {
     }
 }
 
+final class ClearWebView: WKWebView {
+    override var isOpaque: Bool { false }
+}
+
+enum WebKitBackground {
+    /// `drawsBackground` is private. The public selector is absent, so the old
+    /// `responds(to: setDrawsBackground:)` check never turned the white backing off.
+    static func prepare(_ webView: WKWebView) {
+        webView.wantsLayer = true
+        webView.layer?.isOpaque = false
+        webView.layer?.backgroundColor = NSColor.clear.cgColor
+        webView.underPageBackgroundColor = .clear
+        turnOffDrawsBackground(webView)
+        strip(webView)
+    }
+
+    private static func turnOffDrawsBackground(_ webView: WKWebView) {
+        let names = ["_setDrawsBackground:", "setDrawsBackground:"]
+        if names.contains(where: { webView.responds(to: NSSelectorFromString($0)) }) {
+            webView.setValue(false, forKey: "drawsBackground")
+        }
+        for name in names {
+            let selector = NSSelectorFromString(name)
+            guard webView.responds(to: selector),
+                  let method = class_getInstanceMethod(type(of: webView), selector) else { continue }
+            typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
+            unsafeBitCast(method_getImplementation(method), to: Setter.self)(webView, selector, false)
+            return
+        }
+    }
+
+    private static func strip(_ view: NSView) {
+        if let effect = view as? NSVisualEffectView, effect.subviews.isEmpty {
+            effect.alphaValue = 0
+            effect.isHidden = true
+        }
+        if let scroll = view as? NSScrollView {
+            scroll.drawsBackground = false
+            scroll.backgroundColor = .clear
+            scroll.contentView.drawsBackground = false
+            scroll.contentView.backgroundColor = .clear
+            scroll.hasVerticalScroller = false
+            scroll.hasHorizontalScroller = false
+        }
+        view.wantsLayer = true
+        view.layer?.isOpaque = false
+        view.layer?.backgroundColor = NSColor.clear.cgColor
+        for subview in view.subviews {
+            strip(subview)
+        }
+    }
+}
+
 enum WebKitOcclusion {
     /// A non-key panel at desktop level is treated as covered, and WebKit then stops painting.
     static func disable(on preferences: WKPreferences) {
@@ -325,6 +375,23 @@ private final class DollBridge: NSObject, WKScriptMessageHandler {
 private enum VectorDollPage {
     static let script = """
     (function () {
+      function fitSVG(node) {
+        var root = node.querySelector('svg');
+        if (!root) return;
+        root.removeAttribute('width');
+        root.removeAttribute('height');
+        root.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        root.style.position = 'absolute';
+        root.style.left = '0';
+        root.style.top = '0';
+        root.style.width = '100%';
+        root.style.height = '100%';
+        root.style.overflow = 'visible';
+        if (document.scrollingElement) {
+          document.scrollingElement.scrollTop = 0;
+          document.scrollingElement.scrollLeft = 0;
+        }
+      }
       function layer(id) { return document.getElementById(id); }
       function svgRoot(id) {
         var node = layer(id);
@@ -436,6 +503,7 @@ private enum VectorDollPage {
           var node = layer(which);
           if (!node) return;
           node.innerHTML = svg;
+          fitSVG(node);
           measure(which);
         },
         remeasure: function () {
@@ -465,10 +533,10 @@ private enum VectorDollPage {
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
     <style>
-    html, body { margin: 0; padding: 0; background: \(StickerWindowStyle.htmlBackground); overflow: hidden; width: 100%; height: 100%; }
-    #stage { position: absolute; inset: 0; }
-    .layer { position: absolute; inset: 0; opacity: 0; }
-    .layer svg { width: 100%; height: 100%; display: block; }
+    html, body, #stage, .layer { margin: 0; padding: 0; \(StickerWindowStyle.pageBackgroundCSS) width: 100%; height: 100%; overflow: hidden; }
+    #stage, .layer { position: absolute; inset: 0; }
+    .layer { opacity: 0; }
+    .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
     </style>
     </head>
     <body>

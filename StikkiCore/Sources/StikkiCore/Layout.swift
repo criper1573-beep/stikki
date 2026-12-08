@@ -187,6 +187,8 @@ public enum StickerWindowStyle {
     public static let isOpaque = false
     public static let hasShadow = false
     public static let htmlBackground = "transparent"
+    /// `!important` wins over a user-agent background on `html` and `body`.
+    public static let pageBackgroundCSS = "background: transparent !important; background-color: transparent !important;"
 }
 
 public enum FullScreenHeuristic {

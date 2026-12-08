@@ -47,7 +47,7 @@ scripts/install.sh
 
 ## Что лежит в репозитории
 
-- `StikkiCore` — взгляд, настроение, восстановление положения по дисплеям, энергия, конфиг, паки, лицензия. Только Foundation. `swift test --package-path StikkiCore` выполняет 69 тестов.
+- `StikkiCore` — взгляд, настроение, восстановление положения по дисплеям, энергия, конфиг, паки, лицензия. Только Foundation. `swift test --package-path StikkiCore` выполняет 70 тестов.
 - `App` — AppKit: панели, меню-бар, настройки, Rive, GIF. Писалось по документации Apple и исходникам Rive. Собрать его здесь нельзя.
 - `App/Sources/Stikki/Resources/Dot.riv` — встроенный персонаж. Тот же файл лежит в фикстуре тестов.
 - `scripts/build.sh` — одна команда на Маке: universal `.app` без подписи.
@@ -59,7 +59,7 @@ scripts/install.sh
 scripts/test.sh
 ```
 
-Нужен Swift 5.9 или новее. Команда `swift test --package-path StikkiCore` выполняет 69 тестов. На CI это macOS с уже установленным Xcode, без `setup-swift`.
+Нужен Swift 5.9 или новее. Команда `swift test --package-path StikkiCore` выполняет 70 тестов. На CI это macOS с уже установленным Xcode, без `setup-swift`. После сборки `.app` CI ещё гоняет `StickerWindowTransparencyTests`: альфа угловых пикселей окна стикера равна 0.
 
 Тесты специально падают, если взгляд забыть обрезать до −1…1 или если пропавший дисплей вернёт старый абсолютный frame. Положение хранится как идентификатор дисплея и доли центра внутри его `visibleFrame`. После сна, смены экранов или пропажи монитора стикер садится в текущий `visibleFrame` того же дисплея, а если дисплея нет — на основной.
 
@@ -71,9 +71,9 @@ scripts/test.sh
 scripts/build.sh
 ```
 
-Скрипт требует macOS. Он вызывает `swift build -c release` для `arm64-apple-macosx14.0` и, если получится, для `x86_64-apple-macosx14.0`, склеивает бинарник через `lipo` и складывает `dist/Stikki.app`. Если Intel-срез не собрался, в `.app` остаётся arm64. В бандл попадают `Packs`, строки `ru.lproj`/`en.lproj`, `Stikki.icns` и `Contents/Frameworks/RiveRuntime.framework`. У бинарника есть rpath `@executable_path/../Frameworks`. Идентификатор `app.stikki.mac`, версия 1.1.0, минимальная система 14.0, агент без иконки в Dock (`LSUIElement`). Подпись ad-hoc: сначала framework, затем `.app`, без `--deep`. `xcodebuild` не используется. Перед сборкой скрипт выбирает инструменты: уже заданный `DEVELOPER_DIR`, иначе Xcode из `xcode-select`, иначе `/Applications/Xcode-beta.app`.
+Скрипт требует macOS. Он вызывает `swift build -c release` для `arm64-apple-macosx14.0` и, если получится, для `x86_64-apple-macosx14.0`, склеивает бинарник через `lipo` и складывает `dist/Stikki.app`. Если Intel-срез не собрался, в `.app` остаётся arm64. В бандл попадают `Packs`, строки `ru.lproj`/`en.lproj`, `Stikki.icns` и `Contents/Frameworks/RiveRuntime.framework`. У бинарника есть rpath `@executable_path/../Frameworks`. Идентификатор `app.stikki.mac`, версия 1.1.1, минимальная система 14.0. В `Packs` копируется каждая папка с `pack.json`, агент без иконки в Dock (`LSUIElement`). Подпись ad-hoc: сначала framework, затем `.app`, без `--deep`. `xcodebuild` не используется. Перед сборкой скрипт выбирает инструменты: уже заданный `DEVELOPER_DIR`, иначе Xcode из `xcode-select`, иначе `/Applications/Xcode-beta.app`.
 
-Образ для релиза собирает `.github/workflows/release.yml`: тег `v*` или ручной запуск с полем тега (по умолчанию `v1.1.0`). В релиз кладутся `Stikki-<версия>.dmg` и `Stikki-<версия>.zip`, для 1.1.0 это `Stikki-1.1.0.dmg` и `Stikki-1.1.0.zip`. Перед публикацией CI проверяет, что каждый `@rpath` из `otool -L` лежит в бандле, и что `STIKKI_SMOKE=1` держит процесс живым 6 секунд.
+Образ для релиза собирает `.github/workflows/release.yml`: тег `v*` или ручной запуск с полем тега (по умолчанию `v1.1.1`). В релиз кладутся `Stikki-<версия>.dmg` и `Stikki-<версия>.zip`, для 1.1.1 это `Stikki-1.1.1.dmg` и `Stikki-1.1.1.zip`. Перед публикацией CI проверяет, что каждый `@rpath` из `otool -L` лежит в бандле, что `STIKKI_SMOKE=1` держит процесс живым 6 секунд, и что углы окна стикера прозрачные.
 
 Ключ Pro выпускается так, приватный seed только в окружении, в репозиторий он не входит:
 

@@ -1,5 +1,6 @@
 import AppKit
 import StikkiCore
+import StikkiDoll
 
 final class NewStickerController: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSSearchFieldDelegate {
     var onCreate: ((StickerRecord) -> Void)?

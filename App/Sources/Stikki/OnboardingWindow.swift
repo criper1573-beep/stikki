@@ -1,5 +1,6 @@
 import AppKit
 import StikkiCore
+import StikkiDoll
 
 final class OnboardingController: NSObject {
     var onFinish: ((String?) -> Void)?

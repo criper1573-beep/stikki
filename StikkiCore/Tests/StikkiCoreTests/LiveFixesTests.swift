@@ -6,6 +6,26 @@ final class LiveFixesTests: XCTestCase {
         XCTAssertFalse(StickerWindowStyle.isOpaque)
         XCTAssertFalse(StickerWindowStyle.hasShadow)
         XCTAssertEqual(StickerWindowStyle.htmlBackground, "transparent")
+        XCTAssertTrue(StickerWindowStyle.pageBackgroundCSS.contains("transparent !important"))
+    }
+
+    func testSVGFrameKeepsTheWholeDrawingInsideAPaddedViewBox() throws {
+        let source = """
+        <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+          <rect id="body" x="80" y="112" width="300" height="300" fill="#E23D3D"/>
+        </svg>
+        """
+        let fitted = SVGFrame.fitted(source)
+        let expanded = try XCTUnwrap(SVGFrame.viewBox(of: fitted))
+        let drawing = SVGBox(x: 80, y: 112, width: 300, height: 300)
+        XCTAssertTrue(expanded.contains(drawing))
+        XCTAssertLessThan(expanded.x, 0)
+        XCTAssertLessThan(expanded.y, 0)
+        XCTAssertGreaterThan(expanded.width, 512)
+        XCTAssertGreaterThan(expanded.height, 512)
+        XCTAssertFalse(fitted.contains("width=\"512\""))
+        XCTAssertFalse(fitted.contains("height=\"512\""))
+        XCTAssertTrue(fitted.contains("preserveAspectRatio=\"xMidYMid meet\""))
     }
 
     func testFramePumpTicksWhileOccludedAndIdleKeepsMoving() {
@@ -115,7 +135,16 @@ final class LiveFixesTests: XCTestCase {
         let packsRoot = repoRoot().appendingPathComponent("Packs")
         let loaded = PackLibrary.loadAll(roots: [packsRoot])
         let ids = Set(loaded.map(\.manifest.id))
-        for id in ["starter", "pals", "folders", "studio", "bots", "animals", "tech"] {
+        let onDisk = try FileManager.default.contentsOfDirectory(
+            at: packsRoot,
+            includingPropertiesForKeys: [.isDirectoryKey],
+            options: [.skipsHiddenFiles]
+        ).filter { url in
+            (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+                && FileManager.default.fileExists(atPath: url.appendingPathComponent("pack.json").path)
+        }.map(\.lastPathComponent)
+        XCTAssertFalse(onDisk.isEmpty)
+        for id in onDisk {
             XCTAssertTrue(ids.contains(id), id)
         }
         let bundled = Set(loaded.map(\.manifest.id))
@@ -137,6 +166,14 @@ final class LiveFixesTests: XCTestCase {
         XCTAssertEqual(title("bots", "orb")?.locked, true)
         XCTAssertEqual(title("studio", "quill")?.title, "Перо")
         XCTAssertEqual(title("studio", "quill")?.locked, true)
+        XCTAssertEqual(title("apps", "messenger")?.title, "Мессенджер")
+        XCTAssertEqual(title("apps", "messenger")?.locked, true)
+        XCTAssertEqual(title("space", "rocket")?.title, "Ракета")
+        XCTAssertEqual(title("space", "rocket")?.locked, true)
+        XCTAssertEqual(title("monsters", "fluffy")?.title, "Пушистик")
+        XCTAssertEqual(title("monsters", "fluffy")?.locked, true)
+        XCTAssertEqual(title("food", "donut")?.title, "Пончик")
+        XCTAssertEqual(title("food", "donut")?.locked, true)
         let unlocked = GalleryCatalog.entries(packs: loaded, isPro: true, bundledIDs: bundled)
         XCTAssertTrue(unlocked.allSatisfy { !$0.locked })
     }
