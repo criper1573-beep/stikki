@@ -177,7 +177,7 @@ public final class VectorDollView: NSView, WKNavigationDelegate {
         nil
     }
 
-    override func layout() {
+    public override func layout() {
         super.layout()
         webView.frame = bounds
         loadPageIfNeeded()
