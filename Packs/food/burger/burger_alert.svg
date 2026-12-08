@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>burger — alert</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.970 1.040) translate(-256 -405)">
+    <g id="parts">
+      <path id="bunBottom" d="M120 358 H392 V380 Q392 405 366 405 H146 Q120 405 120 380 Z" fill="#F2A650" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="patty" d="M144 318 H368 Q390 318 390 340 V340 Q390 362 368 362 H144 Q122 362 122 340 V340 Q122 318 144 318 Z" fill="#7A4126" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="cheese" d="M130 312 H382 L362 338 L336 324 L302 344 L272 324 L240 338 L208 324 L176 342 L152 324 Z" fill="#FFC83D" stroke="#6A3E2B" stroke-width="7.7" stroke-linejoin="round"/>
+      <path id="lettuce" d="M104 292 C104 304 118 320 134 314 C148 324 166 320 178 314 C192 326 212 320 222 314 C236 326 256 320 266 314 C280 326 300 320 310 314 C324 324 344 320 356 314 C372 322 408 314 408 292 Z" fill="#7CCB3F" stroke="#6A3E2B" stroke-width="8.8" stroke-linejoin="round"/>
+      
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M114 292 C114 196 176 150 256 150 C336 150 398 196 398 292 Z" fill="#F2A650"/>
+      <path id="seed0" d="M211.5 179.1 A9 5 -20 1 0 228.5 172.9 A9 5 -20 1 0 211.5 179.1 Z" fill="#FFF1D0"/><path id="seed1" d="M263.3 163.7 A9 5 15 1 0 280.7 168.3 A9 5 15 1 0 263.3 163.7 Z" fill="#FFF1D0"/><path id="seed2" d="M311.1 178.2 A9 5 40 1 0 324.9 189.8 A9 5 40 1 0 311.1 178.2 Z" fill="#FFF1D0"/><path id="seed3" d="M168.6 203.2 A9 5 -35 1 0 183.4 192.8 A9 5 -35 1 0 168.6 203.2 Z" fill="#FFF1D0"/><path id="seed4" d="M347.5 218.2 A9 5 60 1 0 356.5 233.8 A9 5 60 1 0 347.5 218.2 Z" fill="#FFF1D0"/>
+      <path id="gloss" d="M144 238 C146 210 166 186 196 174" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+      <path id="bodyOutline" d="M114 292 C114 196 176 150 256 150 C336 150 398 196 398 292 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="172" cy="256" rx="13" ry="8" fill="#FF7A6B" opacity="0.35"/>
+      <ellipse id="cheekR" cx="340" cy="256" rx="13" ry="8" fill="#FF7A6B" opacity="0.35"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="210" cy="226" r="29.6" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeR" cx="302" cy="226" r="29.6" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="210 226" data-max-travel="11.9"><circle id="pupilLDot" cx="210" cy="226" r="12.2" fill="#3A2218"/><circle id="pupilLGlint" cx="206.1" cy="221.6" r="4.2" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="302 226" data-max-travel="11.9"><circle id="pupilRDot" cx="302" cy="226" r="12.2" fill="#3A2218"/><circle id="pupilRGlint" cx="298.1" cy="221.6" r="4.2" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M197.1 199.3 A29.6 29.6 0 0 1 222.9 199.3 Z" fill="#F2A650" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M197.1 252.7 A29.6 29.6 0 0 1 222.9 252.7 Z" fill="#F2A650" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M289.1 199.3 A29.6 29.6 0 0 1 314.9 199.3 Z" fill="#F2A650" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M289.1 252.7 A29.6 29.6 0 0 1 314.9 252.7 Z" fill="#F2A650" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="256" cy="267" rx="8.4" ry="11.8" fill="#7A2E32" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(8 -6)">
+    <rect x="394" y="96" width="20" height="50" rx="10" fill="#FF4E5E" stroke="#6A3E2B" stroke-width="5"/><circle cx="404" cy="168" r="11" fill="#FF4E5E" stroke="#6A3E2B" stroke-width="5"/><path d="M372 96 L360 80 M438 124 L452 116 M364 128 L346 126" fill="none" stroke="#6A3E2B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

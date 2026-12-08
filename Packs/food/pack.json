@@ -1,0 +1,242 @@
+{
+  "id": "food",
+  "name": "Вкусняшки",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "еда"
+  ],
+  "characters": [
+    "donut",
+    "pizza",
+    "burger",
+    "sushi",
+    "croissant",
+    "icecream",
+    "watermelon",
+    "avocado",
+    "coffee",
+    "cupcake",
+    "taco",
+    "strawberry"
+  ],
+  "characterInfo": [
+    {
+      "id": "donut",
+      "name": "Пончик",
+      "idea": "Пончик с розовой глазурью, разноцветной посыпкой и тёмной дыркой сверху.",
+      "colors": [
+        "#FF9EC4",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "donut/donut_idle.svg",
+        "happy": "donut/donut_happy.svg",
+        "bored": "donut/donut_bored.svg",
+        "sleepy": "donut/donut_sleepy.svg",
+        "alert": "donut/donut_alert.svg"
+      },
+      "preview": "donut/donut.svg",
+      "emotionsSheet": "donut/donut_emotions.png"
+    },
+    {
+      "id": "pizza",
+      "name": "Пицца",
+      "idea": "Кусок пиццы: золотой сыр, румяный бортик и три красных пепперони.",
+      "colors": [
+        "#FFC83D",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "pizza/pizza_idle.svg",
+        "happy": "pizza/pizza_happy.svg",
+        "bored": "pizza/pizza_bored.svg",
+        "sleepy": "pizza/pizza_sleepy.svg",
+        "alert": "pizza/pizza_alert.svg"
+      },
+      "preview": "pizza/pizza.svg",
+      "emotionsSheet": "pizza/pizza_emotions.png"
+    },
+    {
+      "id": "burger",
+      "name": "Бургер",
+      "idea": "Бургер: булочка с кунжутом, салат, сыр, котлета и нижняя булочка.",
+      "colors": [
+        "#F2A650",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "burger/burger_idle.svg",
+        "happy": "burger/burger_happy.svg",
+        "bored": "burger/burger_bored.svg",
+        "sleepy": "burger/burger_sleepy.svg",
+        "alert": "burger/burger_alert.svg"
+      },
+      "preview": "burger/burger.svg",
+      "emotionsSheet": "burger/burger_emotions.png"
+    },
+    {
+      "id": "sushi",
+      "name": "Суши",
+      "idea": "Суши-нигири: лосось с белыми прожилками на рисе, полоска нори и капля васаби.",
+      "colors": [
+        "#FF8A6B",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "sushi/sushi_idle.svg",
+        "happy": "sushi/sushi_happy.svg",
+        "bored": "sushi/sushi_bored.svg",
+        "sleepy": "sushi/sushi_sleepy.svg",
+        "alert": "sushi/sushi_alert.svg"
+      },
+      "preview": "sushi/sushi.svg",
+      "emotionsSheet": "sushi/sushi_emotions.png"
+    },
+    {
+      "id": "croissant",
+      "name": "Круассан",
+      "idea": "Золотистый круассан-полумесяц с тёмными сегментами.",
+      "colors": [
+        "#F4B35A",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "croissant/croissant_idle.svg",
+        "happy": "croissant/croissant_happy.svg",
+        "bored": "croissant/croissant_bored.svg",
+        "sleepy": "croissant/croissant_sleepy.svg",
+        "alert": "croissant/croissant_alert.svg"
+      },
+      "preview": "croissant/croissant.svg",
+      "emotionsSheet": "croissant/croissant_emotions.png"
+    },
+    {
+      "id": "icecream",
+      "name": "Мороженое",
+      "idea": "Розовое мороженое в вафельном рожке с посыпкой и вишенкой.",
+      "colors": [
+        "#FF9EC4",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "icecream/icecream_idle.svg",
+        "happy": "icecream/icecream_happy.svg",
+        "bored": "icecream/icecream_bored.svg",
+        "sleepy": "icecream/icecream_sleepy.svg",
+        "alert": "icecream/icecream_alert.svg"
+      },
+      "preview": "icecream/icecream.svg",
+      "emotionsSheet": "icecream/icecream_emotions.png"
+    },
+    {
+      "id": "watermelon",
+      "name": "Арбуз",
+      "idea": "Долька арбуза: зелёная корка, красная мякоть и тёмные семечки.",
+      "colors": [
+        "#FF5C6E",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "watermelon/watermelon_idle.svg",
+        "happy": "watermelon/watermelon_happy.svg",
+        "bored": "watermelon/watermelon_bored.svg",
+        "sleepy": "watermelon/watermelon_sleepy.svg",
+        "alert": "watermelon/watermelon_alert.svg"
+      },
+      "preview": "watermelon/watermelon.svg",
+      "emotionsSheet": "watermelon/watermelon_emotions.png"
+    },
+    {
+      "id": "avocado",
+      "name": "Авокадо",
+      "idea": "Половинка авокадо с коричневой косточкой.",
+      "colors": [
+        "#3E8A3A",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "avocado/avocado_idle.svg",
+        "happy": "avocado/avocado_happy.svg",
+        "bored": "avocado/avocado_bored.svg",
+        "sleepy": "avocado/avocado_sleepy.svg",
+        "alert": "avocado/avocado_alert.svg"
+      },
+      "preview": "avocado/avocado.svg",
+      "emotionsSheet": "avocado/avocado_emotions.png"
+    },
+    {
+      "id": "coffee",
+      "name": "Кофе",
+      "idea": "Бумажный стаканчик кофе без надписей: тёмная крышка, карамельная манжета с сердечком, пар.",
+      "colors": [
+        "#FFF4DF",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "coffee/coffee_idle.svg",
+        "happy": "coffee/coffee_happy.svg",
+        "bored": "coffee/coffee_bored.svg",
+        "sleepy": "coffee/coffee_sleepy.svg",
+        "alert": "coffee/coffee_alert.svg"
+      },
+      "preview": "coffee/coffee.svg",
+      "emotionsSheet": "coffee/coffee_emotions.png"
+    },
+    {
+      "id": "cupcake",
+      "name": "Кекс",
+      "idea": "Кекс с ванильным кремом, разноцветной посыпкой, вишенкой и бирюзовой формочкой.",
+      "colors": [
+        "#FFE9A8",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "cupcake/cupcake_idle.svg",
+        "happy": "cupcake/cupcake_happy.svg",
+        "bored": "cupcake/cupcake_bored.svg",
+        "sleepy": "cupcake/cupcake_sleepy.svg",
+        "alert": "cupcake/cupcake_alert.svg"
+      },
+      "preview": "cupcake/cupcake.svg",
+      "emotionsSheet": "cupcake/cupcake_emotions.png"
+    },
+    {
+      "id": "taco",
+      "name": "Тако",
+      "idea": "Тако: золотая хрустящая лепёшка с салатом, помидорами и сыром.",
+      "colors": [
+        "#FFC24B",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "taco/taco_idle.svg",
+        "happy": "taco/taco_happy.svg",
+        "bored": "taco/taco_bored.svg",
+        "sleepy": "taco/taco_sleepy.svg",
+        "alert": "taco/taco_alert.svg"
+      },
+      "preview": "taco/taco.svg",
+      "emotionsSheet": "taco/taco_emotions.png"
+    },
+    {
+      "id": "strawberry",
+      "name": "Клубника",
+      "idea": "Красная клубника с жёлтыми семечками и зелёной шапочкой.",
+      "colors": [
+        "#FF4F5E",
+        "#6A3E2B"
+      ],
+      "files": {
+        "idle": "strawberry/strawberry_idle.svg",
+        "happy": "strawberry/strawberry_happy.svg",
+        "bored": "strawberry/strawberry_bored.svg",
+        "sleepy": "strawberry/strawberry_sleepy.svg",
+        "alert": "strawberry/strawberry_alert.svg"
+      },
+      "preview": "strawberry/strawberry.svg",
+      "emotionsSheet": "strawberry/strawberry_emotions.png"
+    }
+  ]
+}

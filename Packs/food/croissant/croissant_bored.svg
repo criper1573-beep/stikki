@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>croissant — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(-3) scale(1.010 0.980) translate(-256 -405)">
+    <g id="parts">
+      
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M110 370 C100 310 140 216 256 210 C372 216 412 310 402 370 C396 398 366 404 340 380 C320 362 292 352 256 352 C220 352 192 362 172 380 C146 404 116 398 110 370 Z" fill="#F4B35A"/>
+      <path id="seg1" d="M170 230 Q146 262 142 306" fill="none" stroke="#C8741F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="seg2" d="M128 316 Q140 344 152 374" fill="none" stroke="#C8741F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="seg3" d="M342 230 Q366 262 370 306" fill="none" stroke="#C8741F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="seg4" d="M384 316 Q372 344 360 374" fill="none" stroke="#C8741F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="seg5" d="M214 216 Q190 226 176 244" fill="none" stroke="#C8741F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="seg6" d="M298 216 Q322 226 336 244" fill="none" stroke="#C8741F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="gloss" d="M148 276 C152 250 168 232 192 222" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+      <path id="bodyOutline" d="M110 370 C100 310 140 216 256 210 C372 216 412 310 402 370 C396 398 366 404 340 380 C320 362 292 352 256 352 C220 352 192 362 172 380 C146 404 116 398 110 370 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="192" cy="304" rx="13" ry="8" fill="#FF8A7A" opacity="0.3"/>
+      <ellipse id="cheekR" cx="320" cy="304" rx="13" ry="8" fill="#FF8A7A" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="218" cy="268" r="26" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeR" cx="294" cy="268" r="26" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="218 268" data-max-travel="3.4"><circle id="pupilLDot" cx="216" cy="269" r="17.1" fill="#3A2218"/><circle id="pupilLGlint" cx="210.5" cy="262.9" r="5.8" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="294 268" data-max-travel="3.4"><circle id="pupilRDot" cx="292" cy="269" r="17.1" fill="#3A2218"/><circle id="pupilRGlint" cx="286.5" cy="262.9" r="5.8" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M192.1 265.4 A26 26 0 0 1 243.9 265.4 Z" fill="#F4B35A" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M206.7 291.4 A26 26 0 0 1 229.3 291.4 Z" fill="#F4B35A" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M268.1 265.4 A26 26 0 0 1 319.9 265.4 Z" fill="#F4B35A" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M282.7 291.4 A26 26 0 0 1 305.3 291.4 Z" fill="#F4B35A" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M245.1 315 Q253.4 308 258.6 315 T267.7 313" fill="none" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#6A3E2B"/><circle cx="402" cy="120" r="6.5" fill="#6A3E2B"/><circle cx="424" cy="120" r="6.5" fill="#6A3E2B"/>
+  </g>
+</svg>

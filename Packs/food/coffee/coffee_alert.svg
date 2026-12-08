@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>coffee — alert</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.970 1.040) translate(-256 -405)">
+    <g id="parts">
+      <path id="steamL" d="M222 142 C210 130 232 124 222 112" fill="none" stroke="#CDB59F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="steamR" d="M288 142 C276 130 298 124 288 112" fill="none" stroke="#CDB59F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="lid" d="M146 170 H366 Q384 170 384 188 V194 Q384 212 366 212 H146 Q128 212 128 194 V188 Q128 170 146 170 Z" fill="#B8733F" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="lidCap" d="M196 152 H316 Q328 152 328 164 V170 Q328 182 316 182 H196 Q184 182 184 170 V164 Q184 152 196 152 Z" fill="#B8733F" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="lidGloss" d="M150 186 H198" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M146 200 H366 L342 392 Q338 405 322 405 H190 Q174 405 170 392 Z" fill="#FFF4DF"/>
+      <path id="sleeve" d="M163 334 H349 L343 392 H169 Z" fill="#D98E4A" stroke="#6A3E2B" stroke-width="6.6" stroke-linejoin="round"/>
+      
+      <path id="heart" d="M256 386 C238 374 232 364 238 358 C244 352 252 356 256 362 C260 356 268 352 274 358 C280 364 274 374 256 386 Z" fill="#FFF4DF"/>
+      <path id="gloss" d="M172 226 L180 300" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+      <path id="bodyOutline" d="M146 200 H366 L342 392 Q338 405 322 405 H190 Q174 405 170 392 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="184" cy="290" rx="13" ry="8" fill="#FF9FB0" opacity="0.35"/>
+      <ellipse id="cheekR" cx="328" cy="290" rx="13" ry="8" fill="#FF9FB0" opacity="0.35"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="212" cy="250" r="30.8" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeR" cx="300" cy="250" r="30.8" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="212 250" data-max-travel="12.3"><circle id="pupilLDot" cx="212" cy="250" r="13" fill="#3A2218"/><circle id="pupilLGlint" cx="207.9" cy="245.3" r="4.4" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="300 250" data-max-travel="12.3"><circle id="pupilRDot" cx="300" cy="250" r="13" fill="#3A2218"/><circle id="pupilRGlint" cx="295.9" cy="245.3" r="4.4" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M198.6 222.3 A30.8 30.8 0 0 1 225.4 222.3 Z" fill="#FFF4DF" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M198.6 277.7 A30.8 30.8 0 0 1 225.4 277.7 Z" fill="#FFF4DF" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M286.6 222.3 A30.8 30.8 0 0 1 313.4 222.3 Z" fill="#FFF4DF" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M286.6 277.7 A30.8 30.8 0 0 1 313.4 277.7 Z" fill="#FFF4DF" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="256" cy="301" rx="8.4" ry="11.8" fill="#7A2E32" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(8 -6)">
+    <rect x="394" y="96" width="20" height="50" rx="10" fill="#FF4E5E" stroke="#6A3E2B" stroke-width="5"/><circle cx="404" cy="168" r="11" fill="#FF4E5E" stroke="#6A3E2B" stroke-width="5"/><path d="M372 96 L360 80 M438 124 L452 116 M364 128 L346 126" fill="none" stroke="#6A3E2B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

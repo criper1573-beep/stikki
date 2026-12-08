@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>yeti — sleepy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="123.9" ry="15.8" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(4) scale(1.030 0.950) translate(-256 -405)">
+    <g id="parts">
+      <circle id="earL" cx="150" cy="190" r="26" fill="#A9D6FF" stroke="#2C5AA0" stroke-width="12"/><circle id="earR" cx="362" cy="190" r="26" fill="#A9D6FF" stroke="#2C5AA0" stroke-width="12"/><circle id="earInL" cx="150" cy="190" r="11" fill="#FF9FB8"/><circle id="earInR" cx="362" cy="190" r="11" fill="#FF9FB8"/><ellipse id="footL" cx="190" cy="400" rx="46" ry="18" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="12"/><ellipse id="footR" cx="322" cy="400" rx="46" ry="18" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="12"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 168.1 L281.6 184.7 L313.3 178.4 L327.2 205 L359.3 211.2 L360.4 240 L382.3 259.2 L371.1 285 L382.8 310.9 L360.6 330.1 L360 359.3 L327.1 364.8 L313.4 391.7 L281.4 384.6 L256 403.2 L230.1 386.8 L199.1 390.8 L184.8 364.9 L154.6 357.4 L152.9 329.5 L129.5 310.9 L141.6 285 L129.8 259.2 L152.7 240.4 L151.3 210.2 L183.6 203.8 L198.5 178 L230.5 184.8 Z" fill="#A9D6FF"/>
+      <ellipse id="facePatch" cx="256" cy="292" rx="106" ry="84" fill="#F2FAFF"/>
+      <path id="bodyOutline" d="M256 168.1 L281.6 184.7 L313.3 178.4 L327.2 205 L359.3 211.2 L360.4 240 L382.3 259.2 L371.1 285 L382.8 310.9 L360.6 330.1 L360 359.3 L327.1 364.8 L313.4 391.7 L281.4 384.6 L256 403.2 L230.1 386.8 L199.1 390.8 L184.8 364.9 L154.6 357.4 L152.9 329.5 L129.5 310.9 L141.6 285 L129.8 259.2 L152.7 240.4 L151.3 210.2 L183.6 203.8 L198.5 178 L230.5 184.8 Z" fill="none" stroke="#2C5AA0" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="176" cy="322" rx="13" ry="8" fill="#FF9FB8" opacity="0.5"/>
+      <ellipse id="cheekR" cx="336" cy="322" rx="13" ry="8" fill="#FF9FB8" opacity="0.5"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="212" cy="282" r="27" fill="#FFFFFF" stroke="#2C5AA0" stroke-width="7"/>
+      <circle id="eyeR" cx="300" cy="282" r="27" fill="#FFFFFF" stroke="#2C5AA0" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="212 282" data-max-travel="3.5"><circle id="pupilLDot" cx="212" cy="279.9" r="18" fill="#1E1A3A"/><circle id="pupilLGlint" cx="206.2" cy="273.4" r="6.1" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="300 282" data-max-travel="3.5"><circle id="pupilRDot" cx="300" cy="279.9" r="18" fill="#1E1A3A"/><circle id="pupilRGlint" cx="294.2" cy="273.4" r="6.1" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <circle id="lidLTop" cx="212" cy="282" r="31.5" fill="#F2FAFF"/><path id="lidLTopLine" d="M190.9 280.6 Q212 298.7 233.1 280.6" fill="none" stroke="#2C5AA0" stroke-width="7.7" stroke-linecap="round"/>
+      <path id="lidLBottom" d="M200.2 306.3 A27 27 0 0 1 223.8 306.3 Z" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <circle id="lidRTop" cx="300" cy="282" r="31.5" fill="#F2FAFF"/><path id="lidRTopLine" d="M278.9 280.6 Q300 298.7 321.1 280.6" fill="none" stroke="#2C5AA0" stroke-width="7.7" stroke-linecap="round"/>
+      <path id="lidRBottom" d="M288.2 306.3 A27 27 0 0 1 311.8 306.3 Z" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="256" cy="333" rx="6" ry="7.8" fill="#4A1A3A" stroke="#2C5AA0" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M384 138 h28 l-28 28 h28" fill="none" stroke="#2C5AA0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M414 100 h18 l-18 18 h18" fill="none" stroke="#2C5AA0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

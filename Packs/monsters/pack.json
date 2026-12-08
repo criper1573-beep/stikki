@@ -1,0 +1,242 @@
+{
+  "id": "monsters",
+  "name": "Монстрики",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "монстры"
+  ],
+  "characters": [
+    "fluffy",
+    "cyclops",
+    "horned",
+    "slime",
+    "ghost",
+    "yeti",
+    "dragon",
+    "onetooth",
+    "tentacle",
+    "mushroom",
+    "sock",
+    "cloud"
+  ],
+  "characterInfo": [
+    {
+      "id": "fluffy",
+      "name": "Пушистик",
+      "idea": "Оранжевая пушистая клякса с зубчатым мехом, хохолком и двумя лапками.",
+      "colors": [
+        "#FFA13D",
+        "#8A3B07"
+      ],
+      "files": {
+        "idle": "fluffy/fluffy_idle.svg",
+        "happy": "fluffy/fluffy_happy.svg",
+        "bored": "fluffy/fluffy_bored.svg",
+        "sleepy": "fluffy/fluffy_sleepy.svg",
+        "alert": "fluffy/fluffy_alert.svg"
+      },
+      "preview": "fluffy/fluffy.svg",
+      "emotionsSheet": "fluffy/fluffy_emotions.png"
+    },
+    {
+      "id": "cyclops",
+      "name": "Одноглазик",
+      "idea": "Лаймовый одноглазик с одним большим глазом, двумя усиками-шариками и ручками.",
+      "colors": [
+        "#B7EA3C",
+        "#3E6A0E"
+      ],
+      "files": {
+        "idle": "cyclops/cyclops_idle.svg",
+        "happy": "cyclops/cyclops_happy.svg",
+        "bored": "cyclops/cyclops_bored.svg",
+        "sleepy": "cyclops/cyclops_sleepy.svg",
+        "alert": "cyclops/cyclops_alert.svg"
+      },
+      "preview": "cyclops/cyclops.svg",
+      "emotionsSheet": "cyclops/cyclops_emotions.png"
+    },
+    {
+      "id": "horned",
+      "name": "Рогатик",
+      "idea": "Малиновый рогатик со светлыми рогами, маленькими клыками и круглыми лапками.",
+      "colors": [
+        "#FF5FA2",
+        "#8A1B52"
+      ],
+      "files": {
+        "idle": "horned/horned_idle.svg",
+        "happy": "horned/horned_happy.svg",
+        "bored": "horned/horned_bored.svg",
+        "sleepy": "horned/horned_sleepy.svg",
+        "alert": "horned/horned_alert.svg"
+      },
+      "preview": "horned/horned.svg",
+      "emotionsSheet": "horned/horned_emotions.png"
+    },
+    {
+      "id": "slime",
+      "name": "Слизень",
+      "idea": "Аквамариновый слизень с усиками, длинным хвостом и пузырьками.",
+      "colors": [
+        "#3FD8E6",
+        "#12687A"
+      ],
+      "files": {
+        "idle": "slime/slime_idle.svg",
+        "happy": "slime/slime_happy.svg",
+        "bored": "slime/slime_bored.svg",
+        "sleepy": "slime/slime_sleepy.svg",
+        "alert": "slime/slime_alert.svg"
+      },
+      "preview": "slime/slime.svg",
+      "emotionsSheet": "slime/slime_emotions.png"
+    },
+    {
+      "id": "ghost",
+      "name": "Призрачок",
+      "idea": "Жемчужный призрачок с волнистым низом, завитком на макушке и ручками.",
+      "colors": [
+        "#ECEBFF",
+        "#5A52A8"
+      ],
+      "files": {
+        "idle": "ghost/ghost_idle.svg",
+        "happy": "ghost/ghost_happy.svg",
+        "bored": "ghost/ghost_bored.svg",
+        "sleepy": "ghost/ghost_sleepy.svg",
+        "alert": "ghost/ghost_alert.svg"
+      },
+      "preview": "ghost/ghost.svg",
+      "emotionsSheet": "ghost/ghost_emotions.png"
+    },
+    {
+      "id": "yeti",
+      "name": "Йети",
+      "idea": "Голубой йети с зубчатой шерстью, светлой мордочкой, ушками и большими лапами.",
+      "colors": [
+        "#A9D6FF",
+        "#2C5AA0"
+      ],
+      "files": {
+        "idle": "yeti/yeti_idle.svg",
+        "happy": "yeti/yeti_happy.svg",
+        "bored": "yeti/yeti_bored.svg",
+        "sleepy": "yeti/yeti_sleepy.svg",
+        "alert": "yeti/yeti_alert.svg"
+      },
+      "preview": "yeti/yeti.svg",
+      "emotionsSheet": "yeti/yeti_emotions.png"
+    },
+    {
+      "id": "dragon",
+      "name": "Дракончик",
+      "idea": "Изумрудный дракончик с коралловыми крылышками, гребнем, хвостиком и кремовым пузиком.",
+      "colors": [
+        "#43CC76",
+        "#17663A"
+      ],
+      "files": {
+        "idle": "dragon/dragon_idle.svg",
+        "happy": "dragon/dragon_happy.svg",
+        "bored": "dragon/dragon_bored.svg",
+        "sleepy": "dragon/dragon_sleepy.svg",
+        "alert": "dragon/dragon_alert.svg"
+      },
+      "preview": "dragon/dragon.svg",
+      "emotionsSheet": "dragon/dragon_emotions.png"
+    },
+    {
+      "id": "onetooth",
+      "name": "Зубастик",
+      "idea": "Васильковый зубастик с жёлтым гребнем и одним большим белым зубом.",
+      "colors": [
+        "#6C7BFF",
+        "#2A2F91"
+      ],
+      "files": {
+        "idle": "onetooth/onetooth_idle.svg",
+        "happy": "onetooth/onetooth_happy.svg",
+        "bored": "onetooth/onetooth_bored.svg",
+        "sleepy": "onetooth/onetooth_sleepy.svg",
+        "alert": "onetooth/onetooth_alert.svg"
+      },
+      "preview": "onetooth/onetooth.svg",
+      "emotionsSheet": "onetooth/onetooth_emotions.png"
+    },
+    {
+      "id": "tentacle",
+      "name": "Щупальчик",
+      "idea": "Коралловое щупальце с завитком на макушке и кремовыми присосками.",
+      "colors": [
+        "#FF7A59",
+        "#8A2C1A"
+      ],
+      "files": {
+        "idle": "tentacle/tentacle_idle.svg",
+        "happy": "tentacle/tentacle_happy.svg",
+        "bored": "tentacle/tentacle_bored.svg",
+        "sleepy": "tentacle/tentacle_sleepy.svg",
+        "alert": "tentacle/tentacle_alert.svg"
+      },
+      "preview": "tentacle/tentacle.svg",
+      "emotionsSheet": "tentacle/tentacle_emotions.png"
+    },
+    {
+      "id": "mushroom",
+      "name": "Грибной монстр",
+      "idea": "Грибной монстр: сиреневая шляпка в кремовых пятнах и толстая ножка с лицом.",
+      "colors": [
+        "#B687FF",
+        "#4A2490"
+      ],
+      "files": {
+        "idle": "mushroom/mushroom_idle.svg",
+        "happy": "mushroom/mushroom_happy.svg",
+        "bored": "mushroom/mushroom_bored.svg",
+        "sleepy": "mushroom/mushroom_sleepy.svg",
+        "alert": "mushroom/mushroom_alert.svg"
+      },
+      "preview": "mushroom/mushroom.svg",
+      "emotionsSheet": "mushroom/mushroom_emotions.png"
+    },
+    {
+      "id": "sock",
+      "name": "Монстр-носок",
+      "idea": "Жёлтый носок-монстр с сиреневой манжетой и полосками на носке.",
+      "colors": [
+        "#FFD84A",
+        "#8A5A00"
+      ],
+      "files": {
+        "idle": "sock/sock_idle.svg",
+        "happy": "sock/sock_happy.svg",
+        "bored": "sock/sock_bored.svg",
+        "sleepy": "sock/sock_sleepy.svg",
+        "alert": "sock/sock_alert.svg"
+      },
+      "preview": "sock/sock.svg",
+      "emotionsSheet": "sock/sock_emotions.png"
+    },
+    {
+      "id": "cloud",
+      "name": "Облачный монстрик",
+      "idea": "Розовое облачко с пухлыми бугорками.",
+      "colors": [
+        "#FFC4DC",
+        "#A8457C"
+      ],
+      "files": {
+        "idle": "cloud/cloud_idle.svg",
+        "happy": "cloud/cloud_happy.svg",
+        "bored": "cloud/cloud_bored.svg",
+        "sleepy": "cloud/cloud_sleepy.svg",
+        "alert": "cloud/cloud_alert.svg"
+      },
+      "preview": "cloud/cloud.svg",
+      "emotionsSheet": "cloud/cloud_emotions.png"
+    }
+  ]
+}

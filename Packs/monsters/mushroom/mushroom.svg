@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>mushroom — idle</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(0) scale(1.000 1.000) translate(-256 -405)">
+    <g id="parts">
+      
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M150 262 H362 V382 Q362 405 338 405 H174 Q150 405 150 382 Z" fill="#FFF1D6"/>
+      <path id="bodyOutline" d="M150 262 H362 V382 Q362 405 338 405 H174 Q150 405 150 382 Z" fill="none" stroke="#4A2490" stroke-width="12" stroke-linejoin="round"/>
+      <path id="cap" d="M108 262 C108 188 168 134 256 134 C344 134 404 188 404 262 C404 276 392 282 378 280 C354 284 338 272 318 280 C296 288 276 276 256 282 C236 276 216 288 194 280 C174 272 158 284 134 280 C120 282 108 276 108 262 Z" fill="#B687FF" stroke="#4A2490" stroke-width="12" stroke-linejoin="round"/><circle id="spot1" cx="170" cy="206" r="20" fill="#FFF1D6" stroke="#4A2490" stroke-width="6"/><circle id="spot2" cx="264" cy="172" r="16" fill="#FFF1D6" stroke="#4A2490" stroke-width="6"/><circle id="spot3" cx="350" cy="212" r="22" fill="#FFF1D6" stroke="#4A2490" stroke-width="6"/><circle id="spot4" cx="300" cy="238" r="10" fill="#FFF1D6" stroke="#4A2490" stroke-width="5"/><circle id="spot5" cx="208" cy="246" r="9" fill="#FFF1D6" stroke="#4A2490" stroke-width="5"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="172" cy="352" rx="14" ry="8" fill="#FF9FC4" opacity="0.55"/>
+      <ellipse id="cheekR" cx="340" cy="352" rx="14" ry="8" fill="#FF9FC4" opacity="0.55"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="210" cy="324" r="28" fill="#FFFFFF" stroke="#4A2490" stroke-width="7"/>
+      <circle id="eyeR" cx="302" cy="324" r="28" fill="#FFFFFF" stroke="#4A2490" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="210 324" data-max-travel="3.5"><circle id="pupilLDot" cx="210" cy="324" r="19" fill="#1E1A3A"/><circle id="pupilLGlint" cx="203.9" cy="317.2" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="302 324" data-max-travel="3.5"><circle id="pupilRDot" cx="302" cy="324" r="19" fill="#1E1A3A"/><circle id="pupilRGlint" cx="295.9" cy="317.2" r="6.5" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M197.8 298.8 A28 28 0 0 1 222.2 298.8 Z" fill="#FFF1D6" stroke="#4A2490" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M197.8 349.2 A28 28 0 0 1 222.2 349.2 Z" fill="#FFF1D6" stroke="#4A2490" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M289.8 298.8 A28 28 0 0 1 314.2 298.8 Z" fill="#FFF1D6" stroke="#4A2490" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M289.8 349.2 A28 28 0 0 1 314.2 349.2 Z" fill="#FFF1D6" stroke="#4A2490" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M242 368 Q256 383.4 270 368" fill="none" stroke="#4A2490" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>taco — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(-3) scale(1.010 0.980) translate(-256 -405)">
+    <g id="parts">
+      <path id="lettuce" d="M112 236 C108 214 128 196 146 206 C150 184 178 176 192 192 C206 170 238 168 250 188 C264 168 296 168 308 190 C322 172 354 178 360 202 C378 194 404 214 400 236 Z" fill="#7CCB3F" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="tomato0" d="M159 206 H173 Q180 206 180 213 V225 Q180 232 173 232 H159 Q152 232 152 225 V213 Q152 206 159 206 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
+      <path id="tomato1" d="M239 190 H253 Q260 190 260 197 V209 Q260 216 253 216 H239 Q232 216 232 209 V197 Q232 190 239 190 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
+      <path id="tomato2" d="M329 204 H343 Q350 204 350 211 V223 Q350 230 343 230 H329 Q322 230 322 223 V211 Q322 204 329 204 Z" fill="#FF5A4A" stroke="#6A3E2B" stroke-width="5.5" stroke-linejoin="round"/>
+      <path id="cheese1" d="M196 210 L226 224" fill="none" stroke="#FFE07A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path id="cheese2" d="M284 214 L314 202" fill="none" stroke="#FFE07A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M118 232 H394 A138 173 0 0 1 118 232 Z" fill="#FFC24B"/>
+      <path id="rim" d="M138 258 A118 144 0 0 0 374 258" fill="none" stroke="#E69A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="gloss" d="M150 270 C152 296 164 318 180 332" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+      <path id="bodyOutline" d="M118 232 H394 A138 173 0 0 1 118 232 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="190" cy="330" rx="13" ry="8" fill="#FF7A6B" opacity="0.3"/>
+      <ellipse id="cheekR" cx="322" cy="330" rx="13" ry="8" fill="#FF7A6B" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="214" cy="290" r="27" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeR" cx="298" cy="290" r="27" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="214 290" data-max-travel="4.4"><circle id="pupilLDot" cx="211.4" cy="291.3" r="17.1" fill="#3A2218"/><circle id="pupilLGlint" cx="205.9" cy="285.2" r="5.8" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="298 290" data-max-travel="4.4"><circle id="pupilRDot" cx="295.4" cy="291.3" r="17.1" fill="#3A2218"/><circle id="pupilRGlint" cx="289.9" cy="285.2" r="5.8" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M187.1 287.3 A27 27 0 0 1 240.9 287.3 Z" fill="#FFC24B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M202.2 314.3 A27 27 0 0 1 225.8 314.3 Z" fill="#FFC24B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M271.1 287.3 A27 27 0 0 1 324.9 287.3 Z" fill="#FFC24B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M286.2 314.3 A27 27 0 0 1 309.8 314.3 Z" fill="#FFC24B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M243.4 339 Q253 332 259 339 T269.5 337" fill="none" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#6A3E2B"/><circle cx="402" cy="120" r="6.5" fill="#6A3E2B"/><circle cx="424" cy="120" r="6.5" fill="#6A3E2B"/>
+  </g>
+</svg>

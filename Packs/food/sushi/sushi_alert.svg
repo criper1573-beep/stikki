@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>sushi — alert</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.970 1.040) translate(-256 -405)">
+    <g id="parts">
+      <path id="rice" d="M186 262 H326 Q378 262 378 314 V353 Q378 405 326 405 H186 Q134 405 134 353 V314 Q134 262 186 262 Z" fill="#FFF8EC" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+      <path id="nori" d="M135 346 H377 Q382 346 382 351 V371 Q382 376 377 376 H135 Q130 376 130 371 V351 Q130 346 135 346 Z" fill="#34423C" stroke="#6A3E2B" stroke-width="7.7" stroke-linejoin="round"/>
+      <path id="noriGloss" d="M150 356 H206" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M108 262 C108 196 170 170 256 170 C342 170 404 196 404 262 C404 296 384 312 352 308 C322 304 292 318 256 318 C220 318 190 304 160 308 C128 312 108 296 108 262 Z" fill="#FF8A6B"/>
+      <path id="fat1" d="M146 224 Q154 206 178 194" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/><path id="fat2" d="M366 224 Q358 206 334 194" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/><path id="fat3" d="M232 188 Q256 180 280 188" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+      <ellipse id="wasabi" cx="346" cy="196" rx="15" ry="10" fill="#8FD14F" stroke="#6A3E2B" stroke-width="5"/>
+      <path id="bodyOutline" d="M108 262 C108 196 170 170 256 170 C342 170 404 196 404 262 C404 296 384 312 352 308 C322 304 292 318 256 318 C220 318 190 304 160 308 C128 312 108 296 108 262 Z" fill="none" stroke="#6A3E2B" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="166" cy="274" rx="15" ry="8" fill="#FF5F7A" opacity="0.35"/>
+      <ellipse id="cheekR" cx="346" cy="274" rx="15" ry="8" fill="#FF5F7A" opacity="0.35"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="208" cy="232" r="31.9" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+      <circle id="eyeR" cx="304" cy="232" r="31.9" fill="#FFFFFF" stroke="#6A3E2B" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="208 232" data-max-travel="12.7"><circle id="pupilLDot" cx="208" cy="232" r="13.7" fill="#3A2218"/><circle id="pupilLGlint" cx="203.6" cy="227.1" r="4.7" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="304 232" data-max-travel="12.7"><circle id="pupilRDot" cx="304" cy="232" r="13.7" fill="#3A2218"/><circle id="pupilRGlint" cx="299.6" cy="227.1" r="4.7" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M194.1 203.3 A31.9 31.9 0 0 1 221.9 203.3 Z" fill="#FF8A6B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M194.1 260.7 A31.9 31.9 0 0 1 221.9 260.7 Z" fill="#FF8A6B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M290.1 203.3 A31.9 31.9 0 0 1 317.9 203.3 Z" fill="#FF8A6B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M290.1 260.7 A31.9 31.9 0 0 1 317.9 260.7 Z" fill="#FF8A6B" stroke="#6A3E2B" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="256" cy="285" rx="8.4" ry="11.8" fill="#7A2E32" stroke="#6A3E2B" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(8 -6)">
+    <rect x="394" y="96" width="20" height="50" rx="10" fill="#FF4E5E" stroke="#6A3E2B" stroke-width="5"/><circle cx="404" cy="168" r="11" fill="#FF4E5E" stroke="#6A3E2B" stroke-width="5"/><path d="M372 96 L360 80 M438 124 L452 116 M364 128 L346 126" fill="none" stroke="#6A3E2B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

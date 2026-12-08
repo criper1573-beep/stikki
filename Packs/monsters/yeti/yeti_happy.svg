@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>yeti — happy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 397) rotate(0) scale(1.020 1.020) translate(-256 -405)">
+    <g id="parts">
+      <circle id="earL" cx="150" cy="190" r="26" fill="#A9D6FF" stroke="#2C5AA0" stroke-width="12"/><circle id="earR" cx="362" cy="190" r="26" fill="#A9D6FF" stroke="#2C5AA0" stroke-width="12"/><circle id="earInL" cx="150" cy="190" r="11" fill="#FF9FB8"/><circle id="earInR" cx="362" cy="190" r="11" fill="#FF9FB8"/><ellipse id="footL" cx="190" cy="400" rx="46" ry="18" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="12"/><ellipse id="footR" cx="322" cy="400" rx="46" ry="18" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="12"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 168.1 L281.6 184.7 L313.3 178.4 L327.2 205 L359.3 211.2 L360.4 240 L382.3 259.2 L371.1 285 L382.8 310.9 L360.6 330.1 L360 359.3 L327.1 364.8 L313.4 391.7 L281.4 384.6 L256 403.2 L230.1 386.8 L199.1 390.8 L184.8 364.9 L154.6 357.4 L152.9 329.5 L129.5 310.9 L141.6 285 L129.8 259.2 L152.7 240.4 L151.3 210.2 L183.6 203.8 L198.5 178 L230.5 184.8 Z" fill="#A9D6FF"/>
+      <ellipse id="facePatch" cx="256" cy="292" rx="106" ry="84" fill="#F2FAFF"/>
+      <path id="bodyOutline" d="M256 168.1 L281.6 184.7 L313.3 178.4 L327.2 205 L359.3 211.2 L360.4 240 L382.3 259.2 L371.1 285 L382.8 310.9 L360.6 330.1 L360 359.3 L327.1 364.8 L313.4 391.7 L281.4 384.6 L256 403.2 L230.1 386.8 L199.1 390.8 L184.8 364.9 L154.6 357.4 L152.9 329.5 L129.5 310.9 L141.6 285 L129.8 259.2 L152.7 240.4 L151.3 210.2 L183.6 203.8 L198.5 178 L230.5 184.8 Z" fill="none" stroke="#2C5AA0" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="176" cy="322" rx="13" ry="8" fill="#FF9FB8" opacity="0.95"/>
+      <ellipse id="cheekR" cx="336" cy="322" rx="13" ry="8" fill="#FF9FB8" opacity="0.95"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="212" cy="282" r="28.4" fill="#FFFFFF" stroke="#2C5AA0" stroke-width="7"/>
+      <circle id="eyeR" cx="300" cy="282" r="28.4" fill="#FFFFFF" stroke="#2C5AA0" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="212 282" data-max-travel="2.7"><circle id="pupilLDot" cx="212" cy="282.3" r="20.2" fill="#1E1A3A"/><circle id="pupilLGlint" cx="205.5" cy="275" r="6.9" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="300 282" data-max-travel="2.7"><circle id="pupilRDot" cx="300" cy="282.3" r="20.2" fill="#1E1A3A"/><circle id="pupilRGlint" cx="293.5" cy="275" r="6.9" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M199.6 256.5 A28.4 28.4 0 0 1 224.4 256.5 Z" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M186 293.3 A28.4 28.4 0 0 1 238 293.3 Z" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRTop" d="M287.6 256.5 A28.4 28.4 0 0 1 312.4 256.5 Z" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M274 293.3 A28.4 28.4 0 0 1 326 293.3 Z" fill="#F2FAFF" stroke="#2C5AA0" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M238 330 L274 330 C272.5 358.5 239.5 358.5 238 330 Z" fill="#4A1A3A" stroke="#2C5AA0" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="256" cy="345.6" rx="9" ry="3.9" fill="#FF8FA3"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#FFD84A" stroke="#2C5AA0" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#FFD84A" stroke="#2C5AA0" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#FFD84A" stroke="#2C5AA0" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>
