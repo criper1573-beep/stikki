@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>human — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(-3) scale(0.889 0.862) translate(-256 -405)">
+    <g id="parts">
+      <rect id="neck" x="232" y="270" width="48" height="22" rx="6" fill="#1A1E25" stroke="#6F7B8C" stroke-width="6.3"/><rect id="armL" x="118" y="300" width="44" height="84" rx="22" fill="#1A1E25" stroke="#6F7B8C" stroke-width="7.2"/><rect id="armR" x="350" y="300" width="44" height="84" rx="22" fill="#1A1E25" stroke="#6F7B8C" stroke-width="7.2"/><path id="antenna" d="M256 112 V88" fill="none" stroke="#9AA5B6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle id="antennaGlow" cx="256" cy="76" r="19.6" fill="#9B7BFF" opacity=".18"/><circle id="antennaBall" cx="256" cy="76" r="14" fill="#9B7BFF" stroke="#6F7B8C" stroke-width="7.2"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M212 286 H300 Q336 286 336 322 V369 Q336 405 300 405 H212 Q176 405 176 369 V322 Q176 286 212 286 Z" fill="#2A2F38"/><path id="bodyOutline" d="M212 286 H300 Q336 286 336 322 V369 Q336 405 300 405 H212 Q176 405 176 369 V322 Q176 286 212 286 Z" fill="none" stroke="#6F7B8C" stroke-width="9" stroke-linejoin="round"/><path id="headShape" d="M202 108 H310 Q366 108 366 164 V222 Q366 278 310 278 H202 Q146 278 146 222 V164 Q146 108 202 108 Z" fill="#2A2F38"/><path id="headOutline" d="M202 108 H310 Q366 108 366 164 V222 Q366 278 310 278 H202 Q146 278 146 222 V164 Q146 108 202 108 Z" fill="none" stroke="#6F7B8C" stroke-width="9" stroke-linejoin="round"/>
+      <path id="faceScreen" d="M208 132 H304 Q344 132 344 172 V214 Q344 254 304 254 H208 Q168 254 168 214 V172 Q168 132 208 132 Z" fill="#0E1116" stroke="#6F7B8C" stroke-width="6.3" stroke-linejoin="round"/>
+      <circle cx="216" cy="188" r="41.9" fill="#9B7BFF" opacity=".14"/><circle cx="216" cy="188" r="33.8" fill="#9B7BFF" opacity=".18"/><circle cx="296" cy="188" r="41.9" fill="#9B7BFF" opacity=".14"/><circle cx="296" cy="188" r="33.8" fill="#9B7BFF" opacity=".18"/>
+      <circle id="chestLight" cx="256" cy="336" r="16" fill="#9B7BFF" stroke="#6F7B8C" stroke-width="6.3"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="0" cy="0" rx="0" ry="0" fill="#9B7BFF" opacity="0.3"/>
+      <ellipse id="cheekR" cx="0" cy="0" rx="0" ry="0" fill="#9B7BFF" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="216" cy="188" r="28" fill="#9B7BFF"/>
+      <circle id="eyeR" cx="296" cy="188" r="28" fill="#9B7BFF"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="216 188" data-max-travel="12.7"><circle id="pupilLDot" cx="208.4" cy="191.8" r="13.3" fill="#0B0D11"/><circle id="pupilLGlint" cx="204.1" cy="187" r="4.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="296 188" data-max-travel="12.7"><circle id="pupilRDot" cx="288.4" cy="191.8" r="13.3" fill="#0B0D11"/><circle id="pupilRGlint" cx="284.1" cy="187" r="4.5" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M188.1 185.2 A28 28 0 0 1 243.9 185.2 Z" fill="#9B7BFF" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M203.8 213.2 A28 28 0 0 1 228.2 213.2 Z" fill="#9B7BFF" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M268.1 185.2 A28 28 0 0 1 323.9 185.2 Z" fill="#9B7BFF" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M283.8 213.2 A28 28 0 0 1 308.2 213.2 Z" fill="#9B7BFF" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M245.1 231 Q253.4 224 258.6 231 T267.7 229" fill="none" stroke="#9B7BFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#5B6472"/><circle cx="402" cy="120" r="6.5" fill="#5B6472"/><circle cx="424" cy="120" r="6.5" fill="#5B6472"/>
+  </g>
+</svg>

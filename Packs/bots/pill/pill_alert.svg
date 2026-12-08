@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>pill — alert</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="108.6" ry="13.8" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(256 399) rotate(0) scale(0.921 0.988) translate(-256 -405)">
+    <g id="parts">
+      <path id="knobStem" d="M256 190 V166" stroke="#9AA5B6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle id="knob" cx="256" cy="156" r="18" fill="#FF8A3D" stroke="#6F7B8C" stroke-width="7.2"/><rect id="footL" x="176" y="396" width="50" height="16" rx="8" fill="#1A1E25" stroke="#6F7B8C" stroke-width="7.2"/><rect id="footR" x="286" y="396" width="50" height="16" rx="8" fill="#1A1E25" stroke="#6F7B8C" stroke-width="7.2"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M201 186 H311 Q420 186 420 295 V296 Q420 405 311 405 H201 Q92 405 92 296 V295 Q92 186 201 186 Z" fill="#232830"/>
+      <path id="bodyShine" d="M126 250 C132 226 148 210 168 202" fill="none" stroke="#9AA5B6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+      <path id="bodyOutline" d="M201 186 H311 Q420 186 420 295 V296 Q420 405 311 405 H201 Q92 405 92 296 V295 Q92 186 201 186 Z" fill="none" stroke="#6F7B8C" stroke-width="9" stroke-linejoin="round"/>
+      <path id="faceScreen" d="M203 210 H309 Q384 210 384 285 V285 Q384 360 309 360 H203 Q128 360 128 285 V285 Q128 210 203 210 Z" fill="#0E1116" stroke="#6F7B8C" stroke-width="6.3" stroke-linejoin="round"/>
+      <circle cx="210" cy="276" r="43.4" fill="#FF8A3D" opacity=".14"/><circle cx="210" cy="276" r="35" fill="#FF8A3D" opacity=".18"/><circle cx="302" cy="276" r="43.4" fill="#FF8A3D" opacity=".14"/><circle cx="302" cy="276" r="35" fill="#FF8A3D" opacity=".18"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="0" cy="0" rx="0" ry="0" fill="#FF8A3D" opacity="0.35"/>
+      <ellipse id="cheekR" cx="0" cy="0" rx="0" ry="0" fill="#FF8A3D" opacity="0.35"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="210" cy="276" r="33.1" fill="#FF8A3D"/>
+      <circle id="eyeR" cx="302" cy="276" r="33.1" fill="#FF8A3D"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="210 276" data-max-travel="21"><circle id="pupilLDot" cx="210" cy="276" r="10.1" fill="#0B0D11"/><circle id="pupilLGlint" cx="206.8" cy="272.4" r="3.4" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="302 276" data-max-travel="21"><circle id="pupilRDot" cx="302" cy="276" r="10.1" fill="#0B0D11"/><circle id="pupilRGlint" cx="298.8" cy="272.4" r="3.4" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M195.6 246.2 A33.1 33.1 0 0 1 224.4 246.2 Z" fill="#FF8A3D" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M195.6 305.8 A33.1 33.1 0 0 1 224.4 305.8 Z" fill="#FF8A3D" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M287.6 246.2 A33.1 33.1 0 0 1 316.4 246.2 Z" fill="#FF8A3D" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M287.6 305.8 A33.1 33.1 0 0 1 316.4 305.8 Z" fill="#FF8A3D" stroke="#6F7B8C" stroke-width="0" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <ellipse id="mouthShape" cx="256" cy="327" rx="8.4" ry="11.8" fill="#0B0D11" stroke="#FF8A3D" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(8 -6)">
+    <rect x="394" y="96" width="20" height="50" rx="10" fill="#FF5A4E" stroke="#5B6472" stroke-width="5"/><circle cx="404" cy="168" r="11" fill="#FF5A4E" stroke="#5B6472" stroke-width="5"/><path d="M372 96 L360 80 M438 124 L452 116 M364 128 L346 126" fill="none" stroke="#5B6472" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

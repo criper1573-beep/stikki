@@ -1,0 +1,242 @@
+{
+  "id": "bots",
+  "name": "Ботики",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "боты"
+  ],
+  "characters": [
+    "orb",
+    "cube",
+    "capsule",
+    "drone",
+    "human",
+    "tv",
+    "roller",
+    "cans",
+    "hex",
+    "pill",
+    "drop",
+    "saucer"
+  ],
+  "characterInfo": [
+    {
+      "id": "orb",
+      "name": "Шар",
+      "idea": "Круглый графитовый шар с круглой экранной мордочкой, антенной и двумя неоновыми «ушками»-точками по бокам.",
+      "colors": [
+        "#2B3038",
+        "#3DF2FF"
+      ],
+      "files": {
+        "idle": "orb/orb_idle.svg",
+        "happy": "orb/orb_happy.svg",
+        "bored": "orb/orb_bored.svg",
+        "sleepy": "orb/orb_sleepy.svg",
+        "alert": "orb/orb_alert.svg"
+      },
+      "preview": "orb/orb.svg",
+      "emotionsSheet": "orb/orb_emotions.png"
+    },
+    {
+      "id": "cube",
+      "name": "Кубик",
+      "idea": "Квадратный графитовый корпус со скруглёнными углами, экран-лицо, боковые «уши», вентиляционные полоски и ножки.",
+      "colors": [
+        "#262B33",
+        "#A6FF4D"
+      ],
+      "files": {
+        "idle": "cube/cube_idle.svg",
+        "happy": "cube/cube_happy.svg",
+        "bored": "cube/cube_bored.svg",
+        "sleepy": "cube/cube_sleepy.svg",
+        "alert": "cube/cube_alert.svg"
+      },
+      "preview": "cube/cube.svg",
+      "emotionsSheet": "cube/cube_emotions.png"
+    },
+    {
+      "id": "capsule",
+      "name": "Капсула",
+      "idea": "Вертикальная капсула, вытянутый экран-лицо и неоновая кнопка на животе.",
+      "colors": [
+        "#2E333C",
+        "#FF4FD8"
+      ],
+      "files": {
+        "idle": "capsule/capsule_idle.svg",
+        "happy": "capsule/capsule_happy.svg",
+        "bored": "capsule/capsule_bored.svg",
+        "sleepy": "capsule/capsule_sleepy.svg",
+        "alert": "capsule/capsule_alert.svg"
+      },
+      "preview": "capsule/capsule.svg",
+      "emotionsSheet": "capsule/capsule_emotions.png"
+    },
+    {
+      "id": "drone",
+      "name": "Дрон",
+      "idea": "Округлый дрон-яйцо с двумя пропеллерами на рычагах сверху.",
+      "colors": [
+        "#242931",
+        "#FFB020"
+      ],
+      "files": {
+        "idle": "drone/drone_idle.svg",
+        "happy": "drone/drone_happy.svg",
+        "bored": "drone/drone_bored.svg",
+        "sleepy": "drone/drone_sleepy.svg",
+        "alert": "drone/drone_alert.svg"
+      },
+      "preview": "drone/drone.svg",
+      "emotionsSheet": "drone/drone_emotions.png"
+    },
+    {
+      "id": "human",
+      "name": "Мини-гуманоид",
+      "idea": "Мини-гуманоид: квадратная голова с экраном, туловище с неоновой лампочкой на груди, руки и антенна.",
+      "colors": [
+        "#2A2F38",
+        "#9B7BFF"
+      ],
+      "files": {
+        "idle": "human/human_idle.svg",
+        "happy": "human/human_happy.svg",
+        "bored": "human/human_bored.svg",
+        "sleepy": "human/human_sleepy.svg",
+        "alert": "human/human_alert.svg"
+      },
+      "preview": "human/human.svg",
+      "emotionsSheet": "human/human_emotions.png"
+    },
+    {
+      "id": "tv",
+      "name": "Телевизор",
+      "idea": "Телевизор-экран с двумя V-образными антеннами с неоновыми шариками и ножками.",
+      "colors": [
+        "#22272F",
+        "#4D8DFF"
+      ],
+      "files": {
+        "idle": "tv/tv_idle.svg",
+        "happy": "tv/tv_happy.svg",
+        "bored": "tv/tv_bored.svg",
+        "sleepy": "tv/tv_sleepy.svg",
+        "alert": "tv/tv_alert.svg"
+      },
+      "preview": "tv/tv.svg",
+      "emotionsSheet": "tv/tv_emotions.png"
+    },
+    {
+      "id": "roller",
+      "name": "Колобок",
+      "idea": "Колобок: круглый корпус на одном большом колесе с неоновой ступицей, боковые болты.",
+      "colors": [
+        "#2C313A",
+        "#FFE14D"
+      ],
+      "files": {
+        "idle": "roller/roller_idle.svg",
+        "happy": "roller/roller_happy.svg",
+        "bored": "roller/roller_bored.svg",
+        "sleepy": "roller/roller_sleepy.svg",
+        "alert": "roller/roller_alert.svg"
+      },
+      "preview": "roller/roller.svg",
+      "emotionsSheet": "roller/roller_emotions.png"
+    },
+    {
+      "id": "cans",
+      "name": "Наушник",
+      "idea": "Шар в больших наушниках: дужка над головой и чашки с неоновыми полосками.",
+      "colors": [
+        "#252A32",
+        "#FF6B6B"
+      ],
+      "files": {
+        "idle": "cans/cans_idle.svg",
+        "happy": "cans/cans_happy.svg",
+        "bored": "cans/cans_bored.svg",
+        "sleepy": "cans/cans_sleepy.svg",
+        "alert": "cans/cans_alert.svg"
+      },
+      "preview": "cans/cans.svg",
+      "emotionsSheet": "cans/cans_emotions.png"
+    },
+    {
+      "id": "hex",
+      "name": "Шестигранник",
+      "idea": "Шестигранный корпус с шестигранным экраном и антенной.",
+      "colors": [
+        "#2B3039",
+        "#2EE6A6"
+      ],
+      "files": {
+        "idle": "hex/hex_idle.svg",
+        "happy": "hex/hex_happy.svg",
+        "bored": "hex/hex_bored.svg",
+        "sleepy": "hex/hex_sleepy.svg",
+        "alert": "hex/hex_alert.svg"
+      },
+      "preview": "hex/hex.svg",
+      "emotionsSheet": "hex/hex_emotions.png"
+    },
+    {
+      "id": "pill",
+      "name": "Таблетка",
+      "idea": "Горизонтальная таблетка со скруглёнными торцами, неоновой кнопкой сверху и ножками.",
+      "colors": [
+        "#232830",
+        "#FF8A3D"
+      ],
+      "files": {
+        "idle": "pill/pill_idle.svg",
+        "happy": "pill/pill_happy.svg",
+        "bored": "pill/pill_bored.svg",
+        "sleepy": "pill/pill_sleepy.svg",
+        "alert": "pill/pill_alert.svg"
+      },
+      "preview": "pill/pill.svg",
+      "emotionsSheet": "pill/pill_emotions.png"
+    },
+    {
+      "id": "drop",
+      "name": "Капля",
+      "idea": "Капля-помощник с острым верхом и круглым экраном.",
+      "colors": [
+        "#293038",
+        "#C8F54A"
+      ],
+      "files": {
+        "idle": "drop/drop_idle.svg",
+        "happy": "drop/drop_happy.svg",
+        "bored": "drop/drop_bored.svg",
+        "sleepy": "drop/drop_sleepy.svg",
+        "alert": "drop/drop_alert.svg"
+      },
+      "preview": "drop/drop.svg",
+      "emotionsSheet": "drop/drop_emotions.png"
+    },
+    {
+      "id": "saucer",
+      "name": "Тарелка",
+      "idea": "Летающая тарелка: купол-лицо, диск с тремя неоновыми лампами и две ножки.",
+      "colors": [
+        "#262C35",
+        "#5CE1E6"
+      ],
+      "files": {
+        "idle": "saucer/saucer_idle.svg",
+        "happy": "saucer/saucer_happy.svg",
+        "bored": "saucer/saucer_bored.svg",
+        "sleepy": "saucer/saucer_sleepy.svg",
+        "alert": "saucer/saucer_alert.svg"
+      },
+      "preview": "saucer/saucer.svg",
+      "emotionsSheet": "saucer/saucer_emotions.png"
+    }
+  ]
+}
