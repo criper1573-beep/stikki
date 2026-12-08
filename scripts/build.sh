@@ -116,50 +116,25 @@ chmod +x "$app/Contents/MacOS/Stikki"
 embed_rive() {
   local dest="$app/Contents/Frameworks"
   mkdir -p "$dest"
-  local -a found=()
-  while IFS= read -r path; do
-    found+=("$path")
-  done < <(find .build -type d -name 'RiveRuntime.framework' ! -path '*.dSYM/*' ! -path '*/Versions/*')
-  if [[ "${#found[@]}" -eq 0 ]]; then
-    echo "RiveRuntime.framework не найден в App/.build." >&2
+  # xcframework also contains iOS and tvOS. Only the macOS slice has Versions/A.
+  local base=""
+  base="$(find .build -type d -path '*macos*/RiveRuntime.framework' ! -path '*simulator*' ! -path '*.dSYM/*' ! -path '*/Versions/*' -print -quit)"
+  if [[ -z "$base" ]]; then
+    base="$(find .build -type d -name 'RiveRuntime.framework' -path '*macos*' ! -path '*.dSYM/*' ! -path '*/Versions/*' -print -quit)"
+  fi
+  if [[ -z "$base" || ! -f "$base/Versions/A/RiveRuntime" ]]; then
+    echo "macOS RiveRuntime.framework/Versions/A/RiveRuntime не найден в App/.build." >&2
+    find .build -type d -name 'RiveRuntime.framework' ! -path '*/Versions/*' -print >&2 || true
     exit 1
   fi
-  local base="${found[0]}"
   rm -rf "$dest/RiveRuntime.framework"
   cp -R "$base" "$dest/RiveRuntime.framework"
-  local bin=""
-  if [[ -f "$dest/RiveRuntime.framework/Versions/A/RiveRuntime" ]]; then
-    bin="$dest/RiveRuntime.framework/Versions/A/RiveRuntime"
-  else
-    bin="$(find "$dest/RiveRuntime.framework" -type f -name RiveRuntime ! -path '*.dSYM/*' -print -quit)"
-  fi
-  if [[ -z "$bin" ]]; then
-    echo "Внутри RiveRuntime.framework нет бинарника." >&2
+  local bin="$dest/RiveRuntime.framework/Versions/A/RiveRuntime"
+  if [[ ! -f "$bin" ]]; then
+    echo "После копирования нет $bin" >&2
     exit 1
   fi
-  local slices=()
-  local fw
-  for fw in "${found[@]}"; do
-    local slice=""
-    if [[ -f "$fw/Versions/A/RiveRuntime" ]]; then
-      slice="$fw/Versions/A/RiveRuntime"
-    else
-      slice="$(find "$fw" -type f -name RiveRuntime ! -path '*.dSYM/*' -print -quit)"
-    fi
-    if [[ -n "$slice" ]]; then
-      slices+=("$slice")
-    fi
-  done
-  if [[ "${#slices[@]}" -ge 2 ]]; then
-    if lipo -create "${slices[@]}" -output "$bin"; then
-      echo "RiveRuntime.framework: universal"
-    else
-      echo "RiveRuntime.framework: срезы не склеились, остаётся первый." >&2
-      cp "${slices[0]}" "$bin"
-    fi
-  else
-    echo "RiveRuntime.framework: один срез"
-  fi
+  echo "RiveRuntime.framework: $(lipo -info "$bin" 2>/dev/null || echo macos)"
   if ! otool -l "$app/Contents/MacOS/Stikki" | grep -A2 LC_RPATH | grep -q '@executable_path/../Frameworks'; then
     install_name_tool -add_rpath @executable_path/../Frameworks "$app/Contents/MacOS/Stikki"
   fi
