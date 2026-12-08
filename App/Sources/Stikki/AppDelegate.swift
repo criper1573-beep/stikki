@@ -47,6 +47,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastAnimate: CFTimeInterval = 0
     private var peekUntil: CFTimeInterval = 0
     private var lastRaised: Bool?
+    var desktopIconSize = FinderDesktop.fallbackIconSize
+    var desktopTextSize = FinderDesktop.fallbackTextSize
+    private var desktopPollAt: TimeInterval = 0
 
     var isPeeking: Bool { CACurrentMediaTime() < peekUntil }
 
@@ -60,6 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         store = openStore()
+        noteDesktopMetrics()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let image = MenuGlyph.image()
         image.isTemplate = true
@@ -88,13 +92,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         for record in store.config.stickers where !record.suspendedByLimit {
             install(record, autoplace: record.placement == nil)
         }
+        applyDesktopSizes()
         housekeeping = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             guard let self else { return }
             self.updatePassthrough(NSEvent.mouseLocation)
             self.pulseEnvironment()
             self.refreshPolicy()
+            self.refreshDesktopIconMetrics()
         }
         refreshPolicy()
+    }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        desktopPollAt = 0
+        refreshDesktopIconMetrics()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -238,6 +249,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    func noteDesktopMetrics() {
+        let metrics = FinderDesktopReader.current()
+        desktopIconSize = metrics.iconSize
+        desktopTextSize = metrics.textSize
+    }
+
+    func applyDesktopSizes() {
+        desktopPollAt = Date().timeIntervalSinceReferenceDate
+        for sticker in controllers.values where sticker.record.matchDesktop {
+            sticker.applyMatchDesktop(iconSize: desktopIconSize, textSize: desktopTextSize)
+        }
+    }
+
+    func refreshDesktopIconMetrics() {
+        let now = Date().timeIntervalSinceReferenceDate
+        if now - desktopPollAt < 30 { return }
+        desktopPollAt = now
+        let previousIcon = desktopIconSize
+        let previousText = desktopTextSize
+        noteDesktopMetrics()
+        guard previousIcon != desktopIconSize || previousText != desktopTextSize else { return }
+        for sticker in controllers.values where sticker.record.matchDesktop {
+            sticker.applyMatchDesktop(iconSize: desktopIconSize, textSize: desktopTextSize)
+        }
+    }
+
     func openStore() -> ConfigStore {
         let directory = AppResources.supportDirectory()
         let unlimited = AppResources.devUnlimited
@@ -262,6 +299,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if sticker.panel.frame.width < 48 || sticker.panel.frame.height < 48 {
                 sticker.placeOnDesktop(occupied: occupied)
             }
+        }
+        if sticker.record.matchDesktop {
+            sticker.applyMatchDesktop(iconSize: desktopIconSize, textSize: desktopTextSize)
+        } else {
+            sticker.ensureLabelBelow()
         }
         if sticker.shouldBeVisible {
             sticker.show()
@@ -454,13 +496,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func create(_ row: ApplicationCatalog.Row) {
         guard canAdd(alert: true) else { return }
+        let match = store.config.defaultMatchDesktop
         let record = StickerRecord(
             id: UUID().uuidString,
             bundleIdentifier: row.bundleIdentifier,
             bookmarkBase64: AppLaunch.bookmark(for: row.url),
             appPath: row.url.path,
             displayName: row.name,
-            character: pendingCharacter
+            character: pendingCharacter,
+            side: match ? DesktopFit.viewportSide(iconSize: desktopIconSize) : store.config.defaultSide,
+            stayOnTop: store.config.defaultStayOnTop,
+            matchDesktop: match
         )
         do {
             try store.add(record)

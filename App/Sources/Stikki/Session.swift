@@ -3,7 +3,7 @@ import StikkiCore
 
 extension AppDelegate {
     /// One shared frame clock, hidden stickers are not advanced, the alpha mask is a single replaced buffer,
-    /// the flight overlay and speech panels are dismissed instead of accumulated, and the WebKit page is not reloaded per frame.
+    /// speech panels are dismissed instead of accumulated, and the WebKit page is not reloaded per frame.
     func bootstrapSession() {
         license = LicenseFile.load()
         store.isPro = license != nil
@@ -52,16 +52,13 @@ extension AppDelegate {
         AppLaunch.open(sticker.record) { [weak sticker] opened in
             if !opened { sticker?.playAlert() }
         }
-        let from = LookPoint(x: sticker.panel.frame.midX, y: sticker.panel.frame.midY)
-        let destination = landing(for: sticker, from: from)
-        let category = CategoryTable.category(bundleIdentifier: sticker.record.bundleIdentifier, displayName: sticker.record.displayName)
-        let kind = OpeningPlanner.resolve(
-            manual: sticker.record.openingAnimation,
-            characterOpening: opening(for: sticker.record.character),
-            category: category
+        let bounce = ClickFeedback.choose(
+            animationsEnabled: store.config.openingAnimationsEnabled,
+            reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         )
-        let shot = OpeningPlanner.shot(kind: kind, from: from, to: destination, enabled: store.config.openingAnimationsEnabled)
-        OpeningOverlay.play(shot)
+        if bounce == .bounce {
+            sticker.playOpenBounce()
+        }
     }
 
     func pickTarget(for sticker: StickerController, kind: LaunchTargetKind) {
@@ -158,7 +155,16 @@ extension AppDelegate {
         panel.onFlag = { [weak self] keyPath, value in
             self?.setFlag { $0[keyPath: keyPath] = value }
         }
-        panel.onSide = { [weak self] side in self?.setFlag { $0.defaultSide = side } }
+        panel.onSide = { [weak self] side in
+            self?.setFlag {
+                if side <= 0 {
+                    $0.defaultMatchDesktop = true
+                } else {
+                    $0.defaultMatchDesktop = false
+                    $0.defaultSide = side
+                }
+            }
+        }
         panel.onHotkey = { [weak self] code, modifiers in
             self?.setFlag {
                 $0.hotkeyKeyCode = code
@@ -277,6 +283,7 @@ extension AppDelegate {
             }
             let source = dollSource(packID: item.packID, characterID: item.characterID, fallback: item.fallbackCharacterID)
             let url = URL(fileURLWithPath: item.appPath)
+            let match = store.config.defaultMatchDesktop
             records.append(StickerRecord(
                 id: UUID().uuidString,
                 bundleIdentifier: item.bundleIdentifier,
@@ -284,9 +291,10 @@ extension AppDelegate {
                 appPath: item.appPath,
                 displayName: item.displayName,
                 character: source,
-                side: DesktopGrid.standardSide,
+                side: match ? DesktopFit.viewportSide(iconSize: desktopIconSize) : store.config.defaultSide,
                 stayOnTop: store.config.stickersAboveWindows,
-                targetKind: item.targetKind
+                targetKind: item.targetKind,
+                matchDesktop: match
             ))
         }
         for sticker in controllers.values {
@@ -378,7 +386,8 @@ extension AppDelegate {
     private func addLinked(_ record: StickerRecord) {
         guard canAdd(alert: true) else { return }
         var stored = record
-        stored.side = store.config.defaultSide
+        stored.matchDesktop = store.config.defaultMatchDesktop
+        stored.side = stored.matchDesktop ? DesktopFit.viewportSide(iconSize: desktopIconSize) : store.config.defaultSide
         stored.stayOnTop = store.config.defaultStayOnTop
         stored.suspendedByLimit = false
         do {
@@ -411,9 +420,10 @@ extension AppDelegate {
             appPath: finder.path,
             displayName: "Finder",
             character: source,
-            side: store.config.defaultSide,
+            side: store.config.defaultMatchDesktop ? DesktopFit.viewportSide(iconSize: desktopIconSize) : store.config.defaultSide,
             stayOnTop: store.config.defaultStayOnTop,
-            targetKind: .application
+            targetKind: .application,
+            matchDesktop: store.config.defaultMatchDesktop
         )
         guard (try? store.add(record)) != nil else { return }
         install(record, autoplace: true)
@@ -437,7 +447,8 @@ extension AppDelegate {
     private func commitNew(_ record: StickerRecord) {
         guard canAdd(alert: true) else { return }
         var stored = record
-        stored.side = store.config.defaultSide
+        stored.matchDesktop = store.config.defaultMatchDesktop
+        stored.side = stored.matchDesktop ? DesktopFit.viewportSide(iconSize: desktopIconSize) : store.config.defaultSide
         stored.stayOnTop = store.config.defaultStayOnTop
         do {
             try store.add(stored)
@@ -468,17 +479,6 @@ extension AppDelegate {
         }
     }
 
-    private func opening(for source: CharacterSource) -> OpeningAnimation? {
-        guard source.kind == .vectorDoll, let name = source.path else { return nil }
-        if let packID = source.packID, let pack = packs.first(where: { $0.manifest.id == packID }) {
-            return pack.characters.first { $0.id == name }?.opening
-        }
-        for pack in packs {
-            if let character = pack.characters.first(where: { $0.id == name }) { return character.opening }
-        }
-        return nil
-    }
-
     private func characterSource(named name: String) -> CharacterSource? {
         for pack in packs where PackLibrary.allows(pack, isPro: store.isPro, bundledIDs: bundledPackIDs) {
             if pack.characters.contains(where: { $0.id == name }) {
@@ -486,15 +486,6 @@ extension AppDelegate {
             }
         }
         return nil
-    }
-
-    private func landing(for sticker: StickerController, from: LookPoint) -> LookPoint {
-        if let x = sticker.record.lastWindowX, let y = sticker.record.lastWindowY {
-            return LookPoint(x: x, y: y)
-        }
-        let screen = sticker.panel.screen ?? NSScreen.main ?? NSScreen.screens.first
-        guard let screen else { return from }
-        return LookPoint(x: screen.frame.midX, y: screen.frame.midY)
     }
 
     private func closeChat() {

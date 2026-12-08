@@ -13,21 +13,29 @@ final class StickerController: NSObject {
     var partnerUntil: CFTimeInterval = 0
     var launchFailedUntil: CFTimeInterval = 0
     private let caption = PassThroughLabel(labelWithString: "")
+    private var captionTextSize: CGFloat = 12
 
     init(record: StickerRecord, owner: AppDelegate) {
         var record = record
-        record.side = DesktopGrid.resolvedSide(record.side)
+        if record.matchDesktop {
+            let fitted = DesktopFit.viewportSide(iconSize: owner.desktopIconSize)
+            record.side = min(800, max(48, fitted.isFinite ? fitted : FinderDesktop.fallbackIconSize))
+        } else {
+            record.side = DesktopGrid.resolvedSide(record.side)
+        }
+        let textSize = owner.desktopTextSize
+        let chrome = StickerChrome.layout(characterSide: record.side, textSize: textSize)
         self.record = record
         self.owner = owner
-        let side = record.side
         panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: side, height: side),
+            contentRect: NSRect(x: 0, y: 0, width: chrome.windowWidth, height: chrome.windowHeight),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
-        canvas = StickerCanvas(frame: NSRect(x: 0, y: 0, width: side, height: side))
+        canvas = StickerCanvas(frame: NSRect(x: 0, y: 0, width: chrome.windowWidth, height: chrome.windowHeight))
         super.init()
+        captionTextSize = CGFloat(textSize)
         panel.title = record.displayName
         panel.hidesOnDeactivate = false
         panel.becomesKeyOnlyIfNeeded = true
@@ -42,15 +50,12 @@ final class StickerController: NSObject {
         canvas.onDollFailed = { [weak self] in self?.playAlert() }
         applyLevel()
         caption.alignment = .center
-        caption.font = .systemFont(ofSize: 11, weight: .semibold)
-        caption.textColor = .labelColor
-        caption.backgroundColor = NSColor.white.withAlphaComponent(0.92)
-        caption.drawsBackground = true
+        caption.textColor = .white
+        caption.backgroundColor = .clear
+        caption.drawsBackground = false
         caption.isBezeled = false
         caption.isEditable = false
-        caption.wantsLayer = true
-        caption.layer?.cornerRadius = 6
-        caption.stringValue = record.displayName
+        applyCaptionStyle()
         canvas.addSubview(caption)
         canvas.load(record.character, dollDirectory: owner.dollDirectory(for: record.character))
         layoutCaption()
@@ -107,7 +112,10 @@ final class StickerController: NSObject {
         guard let screen = screens.first(where: \.isPrimary) ?? screens.first else { return }
         let side = DesktopGrid.resolvedSide(record.side)
         record.side = side
-        let frame = DesktopGrid.frame(side: side, screen: screen.visibleFrame, occupied: occupied)
+        let square = DesktopGrid.frame(side: side, screen: screen.visibleFrame, occupied: occupied)
+        let chrome = StickerChrome.layout(characterSide: side, textSize: Double(captionTextSize))
+        let extra = chrome.windowHeight - side
+        let frame = UnitRect(x: square.x, y: square.y - extra, width: chrome.windowWidth, height: chrome.windowHeight)
         record.placement = LayoutMath.capture(frame: frame, screens: screens)
         applyFrame(frame.nsRect)
         NSLog("Stikki: «%@» %.0f×%.0f at %.0f,%.0f", record.displayName, frame.width, frame.height, frame.x, frame.y)
@@ -192,7 +200,7 @@ final class StickerController: NSObject {
             ),
             hovering: true,
             mood: .happy,
-            click: true
+            click: false
         )
         record.lastOpenedAt = Date()
         persist()
@@ -204,12 +212,66 @@ final class StickerController: NSObject {
     }
 
     func setSide(_ side: Double) {
+        let chrome = StickerChrome.layout(characterSide: side, textSize: Double(captionTextSize))
         let center = NSPoint(x: panel.frame.midX, y: panel.frame.midY)
-        let frame = NSRect(x: center.x - side / 2, y: center.y - side / 2, width: side, height: side)
+        let frame = NSRect(
+            x: center.x - chrome.windowWidth / 2,
+            y: center.y - chrome.windowHeight / 2,
+            width: chrome.windowWidth,
+            height: chrome.windowHeight
+        )
         record.side = side
         panel.setFrame(frame, display: true)
         layoutCaption()
         savePlacement()
+    }
+
+    func applyMatchDesktop(iconSize: Double, textSize: Double) {
+        captionTextSize = CGFloat(textSize)
+        let fitted = DesktopFit.viewportSide(iconSize: iconSize)
+        let side = min(800, max(48, fitted.isFinite ? fitted : FinderDesktop.fallbackIconSize))
+        let chrome = StickerChrome.layout(characterSide: side, textSize: textSize)
+        let current = panel.frame
+        let next = NSRect(
+            x: current.midX - chrome.windowWidth / 2,
+            y: current.midY - chrome.windowHeight / 2,
+            width: chrome.windowWidth,
+            height: chrome.windowHeight
+        )
+        let changed = !record.matchDesktop
+            || abs(current.width - next.width) > 0.5
+            || abs(current.height - next.height) > 0.5
+        record.matchDesktop = true
+        record.side = side
+        if changed {
+            panel.setFrame(next, display: true)
+            layoutCaption()
+            savePlacement()
+        } else {
+            layoutCaption()
+        }
+    }
+
+    func ensureLabelBelow() {
+        let chrome = StickerChrome.layout(characterSide: record.side, textSize: Double(captionTextSize))
+        let frame = panel.frame
+        if abs(frame.width - chrome.windowWidth) < 1, frame.height + 0.5 >= chrome.windowHeight {
+            layoutCaption()
+            return
+        }
+        let next = NSRect(
+            x: frame.minX,
+            y: frame.minY - (chrome.windowHeight - frame.height),
+            width: chrome.windowWidth,
+            height: chrome.windowHeight
+        )
+        panel.setFrame(next, display: true)
+        layoutCaption()
+        savePlacement()
+    }
+
+    func playOpenBounce() {
+        canvas.playOpenBounce()
     }
 
     func setStayOnTop(_ on: Bool) {
@@ -261,28 +323,18 @@ final class StickerController: NSObject {
         let size = NSMenuItem(title: "Размер", action: nil, keyEquivalent: "")
         let sizeMenu = NSMenu()
         for choice in StickerSize.allCases {
-            let entry = NSMenuItem(title: choice.rawValue.uppercased(), action: #selector(sizeAction(_:)), keyEquivalent: "")
+            let entry = NSMenuItem(title: choice.titleRU, action: #selector(sizeAction(_:)), keyEquivalent: "")
             entry.target = self
             entry.tag = Int(choice.side)
-            entry.state = abs(record.side - choice.side) < 1 ? .on : .off
+            if choice == .desktop {
+                entry.state = record.matchDesktop ? .on : .off
+            } else {
+                entry.state = !record.matchDesktop && abs(record.side - choice.side) < 1 ? .on : .off
+            }
             sizeMenu.addItem(entry)
         }
         size.submenu = sizeMenu
         menu.addItem(size)
-        let flight = NSMenuItem(title: "Анимация открытия", action: nil, keyEquivalent: "")
-        let flightMenu = NSMenu()
-        let auto = item("Как у программы", #selector(openingAction(_:)))
-        auto.representedObject = ""
-        auto.state = record.openingAnimation == nil ? .on : .off
-        flightMenu.addItem(auto)
-        for kind in OpeningAnimation.allCases {
-            let entry = item(kind.titleRU, #selector(openingAction(_:)))
-            entry.representedObject = kind.rawValue
-            entry.state = record.openingAnimation == kind.rawValue ? .on : .off
-            flightMenu.addItem(entry)
-        }
-        flight.submenu = flightMenu
-        menu.addItem(flight)
         let locked = item(record.pinned ? "Открепить" : "Закрепить", #selector(toggleLocked))
         menu.addItem(locked)
         let pin = item("Поверх всех окон", #selector(togglePin))
@@ -294,10 +346,13 @@ final class StickerController: NSObject {
     }
 
     func layoutCaption() {
-        caption.stringValue = record.displayName
-        let textWidth = (caption.stringValue as NSString).size(withAttributes: [.font: caption.font as Any]).width
-        let width = min(panel.frame.width - 12, max(44, textWidth + 16))
-        caption.frame = NSRect(x: (panel.frame.width - width) / 2, y: 4, width: width, height: 18)
+        applyCaptionStyle()
+        let chrome = StickerChrome.layout(characterSide: max(record.side, 1), textSize: Double(captionTextSize))
+        let labelHeight = chrome.labelHeight
+        canvas.labelStrip = labelHeight + chrome.gap
+        caption.frame = NSRect(x: 2, y: 0, width: max(1, panel.frame.width - 4), height: labelHeight)
+        canvas.needsLayout = true
+        canvas.layoutSubtreeIfNeeded()
     }
 
     func reloadCharacter() {
@@ -328,6 +383,21 @@ final class StickerController: NSObject {
         }
     }
 
+    private func applyCaptionStyle() {
+        let shadow = NSShadow()
+        shadow.shadowColor = NSColor.black.withAlphaComponent(0.72)
+        shadow.shadowOffset = NSSize(width: 0, height: -1)
+        shadow.shadowBlurRadius = 1.5
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        caption.attributedStringValue = NSAttributedString(string: record.displayName, attributes: [
+            .font: NSFont.systemFont(ofSize: captionTextSize, weight: .regular),
+            .foregroundColor: NSColor.white,
+            .shadow: shadow,
+            .paragraphStyle: paragraph,
+        ])
+    }
+
     private func persist() {
         try? owner?.store.update(record)
     }
@@ -356,15 +426,21 @@ final class StickerController: NSObject {
     @objc private func importGifAction() { owner?.importCharacter(into: self, kind: .gif) }
     @objc private func importHoverAction() { owner?.importCharacter(into: self, kind: .hover) }
     @objc private func importClickAction() { owner?.importCharacter(into: self, kind: .click) }
-    @objc private func sizeAction(_ sender: NSMenuItem) { setSide(Double(sender.tag)) }
+    @objc private func sizeAction(_ sender: NSMenuItem) {
+        if sender.tag == 0 {
+            record.matchDesktop = true
+            let icon = owner?.desktopIconSize ?? FinderDesktop.fallbackIconSize
+            let text = owner?.desktopTextSize ?? FinderDesktop.fallbackTextSize
+            applyMatchDesktop(iconSize: icon, textSize: text)
+        } else {
+            record.matchDesktop = false
+            captionTextSize = 12
+            setSide(Double(sender.tag))
+        }
+    }
     @objc private func togglePin() { setStayOnTop(!record.stayOnTop) }
     @objc private func toggleLocked() {
         record.pinned.toggle()
-        persist()
-    }
-    @objc private func openingAction(_ sender: NSMenuItem) {
-        let raw = sender.representedObject as? String ?? ""
-        record.openingAnimation = raw.isEmpty ? nil : raw
         persist()
     }
     @objc private func bindFolderAction() { owner?.pickTarget(for: self, kind: .folder) }

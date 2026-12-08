@@ -53,8 +53,8 @@ final class SettingsPanel: NSObject {
         chat.action = #selector(toggleChat)
         badges.action = #selector(toggleBadges)
         above.action = #selector(toggleAbove)
-        let sizes = NSSegmentedControl(labels: ["S", "M", "L"], trackingMode: .selectOne, target: self, action: #selector(sizeChanged))
-        sizes.frame = NSRect(x: 24, y: 316, width: 180, height: 28)
+        let sizes = NSSegmentedControl(labels: ["Как на рабочем столе", "S 120", "M 180", "L 240"], trackingMode: .selectOne, target: self, action: #selector(sizeChanged))
+        sizes.frame = NSRect(x: 24, y: 316, width: 470, height: 28)
         sizes.selectedSegment = 1
         sizes.tag = 7
         content.addSubview(sizes)
@@ -107,9 +107,10 @@ final class SettingsPanel: NSObject {
         shiftBox.state = config.hotkeyModifiers & 512 != 0 ? .on : .off
         controlBox.state = config.hotkeyModifiers & 4096 != 0 ? .on : .off
         if let sizes = window.contentView?.viewWithTag(7) as? NSSegmentedControl {
-            if config.defaultSide <= 140 { sizes.selectedSegment = 0 }
-            else if config.defaultSide >= 220 { sizes.selectedSegment = 2 }
-            else { sizes.selectedSegment = 1 }
+            if config.defaultMatchDesktop { sizes.selectedSegment = 0 }
+            else if config.defaultSide <= 140 { sizes.selectedSegment = 1 }
+            else if config.defaultSide >= 220 { sizes.selectedSegment = 3 }
+            else { sizes.selectedSegment = 2 }
         }
         window.center()
         NSApp.activate()
@@ -133,8 +134,9 @@ final class SettingsPanel: NSObject {
     @objc private func toggleAbove() { onFlag?(\.stickersAboveWindows, above.state == .on) }
     @objc private func toggleBadges() { onBadges?(badges.state == .on) }
     @objc private func sizeChanged(_ sender: NSSegmentedControl) {
-        let sides = [120.0, 180.0, 240.0]
-        onSide?(sides[sender.selectedSegment])
+        let sides = [0.0, 120.0, 180.0, 240.0]
+        let index = min(max(0, sender.selectedSegment), sides.count - 1)
+        onSide?(sides[index])
     }
     @objc private func export() { onExport?() }
     @objc private func importLayout() { onImport?() }

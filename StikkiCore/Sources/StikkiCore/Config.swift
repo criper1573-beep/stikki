@@ -8,15 +8,26 @@ public enum LaunchTargetKind: String, Codable, Equatable {
 }
 
 public enum StickerSize: String, Codable, CaseIterable, Equatable {
+    case desktop
     case s
     case m
     case l
 
     public var side: Double {
         switch self {
+        case .desktop: return 0
         case .s: return 120
         case .m: return 180
         case .l: return 240
+        }
+    }
+
+    public var titleRU: String {
+        switch self {
+        case .desktop: return "Как на рабочем столе"
+        case .s: return "S 120"
+        case .m: return "M 180"
+        case .l: return "L 240"
         }
     }
 
@@ -120,6 +131,8 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
     public var lastWindowY: Double?
     /// Kept on disk when a free account has more than three stickers. Not shown and not deleted.
     public var suspendedByLimit: Bool
+    /// Follow Finder's desktop icon size. A fixed S/M/L choice sets this to false.
+    public var matchDesktop: Bool
 
     public init(
         id: String,
@@ -139,7 +152,8 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         openingAnimation: String? = nil,
         lastWindowX: Double? = nil,
         lastWindowY: Double? = nil,
-        suspendedByLimit: Bool = false
+        suspendedByLimit: Bool = false,
+        matchDesktop: Bool = true
     ) {
         self.id = id
         self.bundleIdentifier = bundleIdentifier
@@ -159,12 +173,13 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         self.lastWindowX = lastWindowX
         self.lastWindowY = lastWindowY
         self.suspendedByLimit = suspendedByLimit
+        self.matchDesktop = matchDesktop
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, bundleIdentifier, bookmarkBase64, appPath, displayName, character, placement, side, stayOnTop
         case hiddenUntil, lastOpenedAt, targetKind, linkURL, pinned, openingAnimation, lastWindowX, lastWindowY
-        case suspendedByLimit
+        case suspendedByLimit, matchDesktop
     }
 
     public init(from decoder: Decoder) throws {
@@ -187,6 +202,7 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         lastWindowX = try container.decodeIfPresent(Double.self, forKey: .lastWindowX)
         lastWindowY = try container.decodeIfPresent(Double.self, forKey: .lastWindowY)
         suspendedByLimit = try container.decodeIfPresent(Bool.self, forKey: .suspendedByLimit) ?? false
+        matchDesktop = try container.decodeIfPresent(Bool.self, forKey: .matchDesktop) ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -209,6 +225,7 @@ public struct StickerRecord: Codable, Equatable, Identifiable {
         try container.encodeIfPresent(lastWindowX, forKey: .lastWindowX)
         try container.encodeIfPresent(lastWindowY, forKey: .lastWindowY)
         try container.encode(suspendedByLimit, forKey: .suspendedByLimit)
+        try container.encode(matchDesktop, forKey: .matchDesktop)
     }
 }
 
@@ -238,6 +255,10 @@ public struct StikkiConfig: Codable, Equatable {
     public var defaultStayOnTop: Bool
     /// Every sticker draws above normal windows. Desktop level is the default.
     public var stickersAboveWindows: Bool
+    /// New stickers follow the Finder desktop icon size.
+    public var defaultMatchDesktop: Bool
+    /// Set after the one-time move of side 180 onto match-desktop. A later choice of 180 is kept.
+    public var didMigrateDesktopIconSize: Bool
 
     public init(
         version: Int = StikkiConfig.currentVersion,
@@ -260,7 +281,9 @@ public struct StikkiConfig: Codable, Equatable {
         animationsPaused: Bool = false,
         defaultSide: Double = 180,
         defaultStayOnTop: Bool = false,
-        stickersAboveWindows: Bool = false
+        stickersAboveWindows: Bool = false,
+        defaultMatchDesktop: Bool = true,
+        didMigrateDesktopIconSize: Bool = true
     ) {
         self.version = version
         self.launchAtLogin = launchAtLogin
@@ -283,6 +306,8 @@ public struct StikkiConfig: Codable, Equatable {
         self.defaultSide = defaultSide
         self.defaultStayOnTop = defaultStayOnTop
         self.stickersAboveWindows = stickersAboveWindows
+        self.defaultMatchDesktop = defaultMatchDesktop
+        self.didMigrateDesktopIconSize = didMigrateDesktopIconSize
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -290,6 +315,7 @@ public struct StikkiConfig: Codable, Equatable {
         case boredAfterSeconds, sleepyAfterSeconds, neglectedAfterSeconds, happyAfterLaunchSeconds, stickers
         case openingAnimationsEnabled, characterChatEnabled, hotkeyKeyCode, hotkeyModifiers
         case pauseOnLowPower, pauseOnCall, badgesEnabled, didCompleteOnboarding, animationsPaused, defaultSide, defaultStayOnTop, stickersAboveWindows
+        case defaultMatchDesktop, didMigrateDesktopIconSize
     }
 
     public init(from decoder: Decoder) throws {
@@ -316,6 +342,8 @@ public struct StikkiConfig: Codable, Equatable {
         defaultSide = try container.decodeIfPresent(Double.self, forKey: .defaultSide) ?? fresh.defaultSide
         defaultStayOnTop = try container.decodeIfPresent(Bool.self, forKey: .defaultStayOnTop) ?? fresh.defaultStayOnTop
         stickersAboveWindows = try container.decodeIfPresent(Bool.self, forKey: .stickersAboveWindows) ?? fresh.stickersAboveWindows
+        defaultMatchDesktop = try container.decodeIfPresent(Bool.self, forKey: .defaultMatchDesktop) ?? false
+        didMigrateDesktopIconSize = try container.decodeIfPresent(Bool.self, forKey: .didMigrateDesktopIconSize) ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -341,6 +369,8 @@ public struct StikkiConfig: Codable, Equatable {
         try container.encode(defaultSide, forKey: .defaultSide)
         try container.encode(defaultStayOnTop, forKey: .defaultStayOnTop)
         try container.encode(stickersAboveWindows, forKey: .stickersAboveWindows)
+        try container.encode(defaultMatchDesktop, forKey: .defaultMatchDesktop)
+        try container.encode(didMigrateDesktopIconSize, forKey: .didMigrateDesktopIconSize)
     }
 }
 
@@ -372,6 +402,7 @@ public final class ConfigStore {
             } catch {
                 throw ConfigError.unreadable
             }
+            DesktopSizeMigration.apply(&config)
             applyFreeCeiling()
             try? write()
         } else {

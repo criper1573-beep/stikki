@@ -16,6 +16,8 @@ final class StickerCanvas: NSView {
     var onDrop: (([URL]) -> Void)?
     var onDollFailed: (() -> Void)?
     private var surface: CharacterSurface?
+    /// Height reserved under the character for the Finder-style label. Hits in this strip pass through.
+    var labelStrip: CGFloat = 0
     private let fallback = NSTextField(labelWithString: "")
 
     override init(frame frameRect: NSRect) {
@@ -94,8 +96,13 @@ final class StickerCanvas: NSView {
     }
 
     func accepts(local: NSPoint) -> Bool {
-        guard bounds.contains(local) else { return false }
-        return surface?.isOpaque(at: local) ?? false
+        guard let surface, surface.frame.contains(local) else { return false }
+        let point = convert(local, to: surface)
+        return surface.isOpaque(at: point)
+    }
+
+    func playOpenBounce() {
+        (surface as? VectorDollView)?.playOpenBounce()
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? {
@@ -104,8 +111,10 @@ final class StickerCanvas: NSView {
 
     override func layout() {
         super.layout()
-        surface?.frame = bounds
-        fallback.frame = bounds.insetBy(dx: 8, dy: bounds.height * 0.4)
+        let strip = min(max(0, labelStrip), bounds.height * 0.45)
+        let character = NSRect(x: 0, y: strip, width: bounds.width, height: max(1, bounds.height - strip))
+        surface?.frame = character
+        fallback.frame = character.insetBy(dx: 8, dy: character.height * 0.35)
     }
 
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation { .copy }

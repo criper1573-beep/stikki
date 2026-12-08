@@ -88,15 +88,14 @@ enum AppLaunch {
             let opened = NSWorkspace.shared.open(url)
             finish(opened, opened ? nil : "Stikki: не удалось открыть \(url.path)")
         case .application:
-            if let bundleID = sticker.bundleIdentifier {
-                let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
-                if let application = running.first(where: { !$0.isTerminated }) {
-                    let activated = application.activate(options: [.activateAllWindows])
-                    finish(activated, activated ? nil : "Stikki: не удалось активировать \(bundleID)")
-                    return
-                }
-            }
-            guard let url = resolve(sticker) else {
+            let bookmarkURL = bookmarkURLIfExists(sticker)
+            let bundleURL = sticker.bundleIdentifier.flatMap { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }
+            guard let url = AppTarget.resolve(
+                bookmarkURL: bookmarkURL,
+                path: sticker.appPath,
+                bundleURL: bundleURL,
+                fileExists: { FileManager.default.fileExists(atPath: $0) }
+            ) else {
                 finish(false, "Stikki: нет приложения «\(sticker.displayName)»")
                 return
             }
@@ -112,6 +111,22 @@ enum AppLaunch {
                 }
             }
         }
+    }
+
+    /// A bookmark that points at a moved or deleted app is ignored so the path and bundle id can still launch it.
+    static func bookmarkURLIfExists(_ sticker: StickerRecord) -> URL? {
+        guard let base64 = sticker.bookmarkBase64, let data = Data(base64Encoded: base64) else { return nil }
+        var stale = false
+        guard let url = try? URL(
+            resolvingBookmarkData: data,
+            options: [.withSecurityScope],
+            relativeTo: nil,
+            bookmarkDataIsStale: &stale
+        ), FileManager.default.fileExists(atPath: url.path) else {
+            return nil
+        }
+        _ = url.startAccessingSecurityScopedResource()
+        return url
     }
 
     static func resolve(_ sticker: StickerRecord) -> URL? {
@@ -234,5 +249,13 @@ enum ApplicationCatalog {
         let display = (plist?["CFBundleDisplayName"] as? String) ?? (plist?["CFBundleName"] as? String)
         let name = display ?? url.deletingPathExtension().lastPathComponent
         return Row(name: name, bundleIdentifier: bundleID, url: url)
+    }
+}
+
+enum FinderDesktopReader {
+    static func current() -> (iconSize: Double, textSize: Double) {
+        let value = CFPreferencesCopyAppValue("DesktopViewSettings" as CFString, "com.apple.finder" as CFString)
+        let settings = value as? [String: Any]
+        return FinderDesktop.metrics(from: settings)
     }
 }

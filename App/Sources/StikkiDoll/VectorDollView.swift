@@ -74,6 +74,10 @@ public final class VectorDollView: NSView, WKNavigationDelegate {
         webView.loadHTMLString(VectorDollPage.html, baseURL: directory)
     }
 
+    public func playOpenBounce() {
+        webView.evaluateJavaScript("window.stikki&&window.stikki.bounce()", completionHandler: nil)
+    }
+
     public func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
         self.look = look
         self.hovering = hovering
@@ -470,7 +474,7 @@ private enum VectorDollPage {
       function applyTo(root, state) {
         if (!root) return;
         var character = byId(root, 'character');
-        if (character) {
+        if (character && !character.classList.contains('open-bounce')) {
           character.style.transformBox = 'fill-box';
           character.style.transformOrigin = 'center bottom';
           character.style.transform = 'translateY(' + (-state.lift) + 'px) scale(' + state.sx + ',' + state.sy + ')';
@@ -527,6 +531,22 @@ private enum VectorDollPage {
         apply: function (state) {
           applyTo(svgRoot('layerA'), state);
           applyTo(svgRoot('layerB'), state);
+        },
+        bounce: function () {
+          ['layerA', 'layerB'].forEach(function (id) {
+            var root = document.getElementById(id);
+            if (!root) return;
+            var character = root.querySelector('#character');
+            if (!character) return;
+            character.classList.remove('open-bounce');
+            void character.offsetWidth;
+            character.classList.add('open-bounce');
+            var done = function () {
+              character.classList.remove('open-bounce');
+              character.removeEventListener('animationend', done);
+            };
+            character.addEventListener('animationend', done);
+          });
         }
       };
     })();
@@ -544,6 +564,18 @@ private enum VectorDollPage {
     .layer { opacity: 0; }
     .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
     svg[shape-rendering="crispEdges"] { \(StickerWindowStyle.crispImageCSS) }
+    @keyframes openBounce {
+      0% { transform: translateY(0) scale(1, 1); }
+      28% { transform: translateY(0) scale(1.08, 0.90); }
+      56% { transform: translateY(-6%) scale(0.94, 1.08); }
+      78% { transform: translateY(-1%) scale(1.02, 0.98); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    #character.open-bounce {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: openBounce 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     </style>
     </head>
     <body>

@@ -1,7 +1,7 @@
 import AppKit
 import StikkiCore
 
-/// One full-screen panel. It is removed when the flight ends, so a click cannot accumulate overlays.
+/// Full-screen flight. The sticker click path does not call `play`; the open animation is the CSS bounce inside the sticker.
 enum OpeningOverlay {
     private static var panel: NSPanel?
     private static var timer: Timer?

@@ -9,7 +9,7 @@ on:
       tag:
         description: Тег релиза, если его нельзя запушить из облака
         required: true
-        default: v1.1.2
+        default: v1.1.3
         type: string
 
 permissions:
