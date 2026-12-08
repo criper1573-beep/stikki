@@ -1,0 +1,242 @@
+{
+  "id": "office",
+  "name": "Офис",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "офис"
+  ],
+  "characters": [
+    "mug",
+    "stapler",
+    "paperclip",
+    "stickynote",
+    "calendar",
+    "binder",
+    "pencil",
+    "calculator",
+    "printer",
+    "lamp",
+    "clock",
+    "cactus"
+  ],
+  "characterInfo": [
+    {
+      "id": "mug",
+      "name": "Кружка",
+      "idea": "Красная кружка с кофе, ручкой справа и паром.",
+      "colors": [
+        "#F2504B",
+        "#8A1F22"
+      ],
+      "files": {
+        "idle": "mug/mug_idle.svg",
+        "happy": "mug/mug_happy.svg",
+        "bored": "mug/mug_bored.svg",
+        "sleepy": "mug/mug_sleepy.svg",
+        "alert": "mug/mug_alert.svg"
+      },
+      "preview": "mug/mug.svg",
+      "emotionsSheet": "mug/mug_emotions.png"
+    },
+    {
+      "id": "stapler",
+      "name": "Степлер",
+      "idea": "Синий степлер: верхняя лапа с лицом, тёмная база и шарнир.",
+      "colors": [
+        "#4655E6",
+        "#1B2380"
+      ],
+      "files": {
+        "idle": "stapler/stapler_idle.svg",
+        "happy": "stapler/stapler_happy.svg",
+        "bored": "stapler/stapler_bored.svg",
+        "sleepy": "stapler/stapler_sleepy.svg",
+        "alert": "stapler/stapler_alert.svg"
+      },
+      "preview": "stapler/stapler.svg",
+      "emotionsSheet": "stapler/stapler_emotions.png"
+    },
+    {
+      "id": "paperclip",
+      "name": "Скрепка",
+      "idea": "Скрепка: широкая лаймовая бирка с лицом и горизонтальная розовая проволока сверху.",
+      "colors": [
+        "#A8DC1E",
+        "#4C7A08"
+      ],
+      "files": {
+        "idle": "paperclip/paperclip_idle.svg",
+        "happy": "paperclip/paperclip_happy.svg",
+        "bored": "paperclip/paperclip_bored.svg",
+        "sleepy": "paperclip/paperclip_sleepy.svg",
+        "alert": "paperclip/paperclip_alert.svg"
+      },
+      "preview": "paperclip/paperclip.svg",
+      "emotionsSheet": "paperclip/paperclip_emotions.png"
+    },
+    {
+      "id": "stickynote",
+      "name": "Стикер",
+      "idea": "Жёлтый стикер с загнутым уголком, строчками и розовой лентой-скотчем.",
+      "colors": [
+        "#FFE23A",
+        "#A88400"
+      ],
+      "files": {
+        "idle": "stickynote/stickynote_idle.svg",
+        "happy": "stickynote/stickynote_happy.svg",
+        "bored": "stickynote/stickynote_bored.svg",
+        "sleepy": "stickynote/stickynote_sleepy.svg",
+        "alert": "stickynote/stickynote_alert.svg"
+      },
+      "preview": "stickynote/stickynote.svg",
+      "emotionsSheet": "stickynote/stickynote_emotions.png"
+    },
+    {
+      "id": "calendar",
+      "name": "Календарь",
+      "idea": "Оранжевый настенный календарь: красная шапка, два кольца и ряд дат.",
+      "colors": [
+        "#FF7A2C",
+        "#9A3A0A"
+      ],
+      "files": {
+        "idle": "calendar/calendar_idle.svg",
+        "happy": "calendar/calendar_happy.svg",
+        "bored": "calendar/calendar_bored.svg",
+        "sleepy": "calendar/calendar_sleepy.svg",
+        "alert": "calendar/calendar_alert.svg"
+      },
+      "preview": "calendar/calendar.svg",
+      "emotionsSheet": "calendar/calendar_emotions.png"
+    },
+    {
+      "id": "binder",
+      "name": "Папка-регистратор",
+      "idea": "Бирюзовая папка-регистратор: корешок, металлическая дуга и этикетка.",
+      "colors": [
+        "#12B0A0",
+        "#07605A"
+      ],
+      "files": {
+        "idle": "binder/binder_idle.svg",
+        "happy": "binder/binder_happy.svg",
+        "bored": "binder/binder_bored.svg",
+        "sleepy": "binder/binder_sleepy.svg",
+        "alert": "binder/binder_alert.svg"
+      },
+      "preview": "binder/binder.svg",
+      "emotionsSheet": "binder/binder_emotions.png"
+    },
+    {
+      "id": "pencil",
+      "name": "Карандаш",
+      "idea": "Фиолетовый карандаш остриём вниз: розовый ластик, золотая обечайка, деревянный кончик.",
+      "colors": [
+        "#9B5CF2",
+        "#52269E"
+      ],
+      "files": {
+        "idle": "pencil/pencil_idle.svg",
+        "happy": "pencil/pencil_happy.svg",
+        "bored": "pencil/pencil_bored.svg",
+        "sleepy": "pencil/pencil_sleepy.svg",
+        "alert": "pencil/pencil_alert.svg"
+      },
+      "preview": "pencil/pencil.svg",
+      "emotionsSheet": "pencil/pencil_emotions.png"
+    },
+    {
+      "id": "calculator",
+      "name": "Калькулятор",
+      "idea": "Голубой калькулятор: тёмный экран, ряды кнопок и оранжевая клавиша.",
+      "colors": [
+        "#36B7F5",
+        "#145A9A"
+      ],
+      "files": {
+        "idle": "calculator/calculator_idle.svg",
+        "happy": "calculator/calculator_happy.svg",
+        "bored": "calculator/calculator_bored.svg",
+        "sleepy": "calculator/calculator_sleepy.svg",
+        "alert": "calculator/calculator_alert.svg"
+      },
+      "preview": "calculator/calculator.svg",
+      "emotionsSheet": "calculator/calculator_emotions.png"
+    },
+    {
+      "id": "printer",
+      "name": "Принтер",
+      "idea": "Розовый принтер: бумага сверху, лист из лотка, светодиоды.",
+      "colors": [
+        "#FF5FA2",
+        "#A8245E"
+      ],
+      "files": {
+        "idle": "printer/printer_idle.svg",
+        "happy": "printer/printer_happy.svg",
+        "bored": "printer/printer_bored.svg",
+        "sleepy": "printer/printer_sleepy.svg",
+        "alert": "printer/printer_alert.svg"
+      },
+      "preview": "printer/printer.svg",
+      "emotionsSheet": "printer/printer_emotions.png"
+    },
+    {
+      "id": "lamp",
+      "name": "Лампа",
+      "idea": "Янтарная настольная лампа: абажур-купол, тонкая ножка и круглая база.",
+      "colors": [
+        "#FFB21A",
+        "#A86500"
+      ],
+      "files": {
+        "idle": "lamp/lamp_idle.svg",
+        "happy": "lamp/lamp_happy.svg",
+        "bored": "lamp/lamp_bored.svg",
+        "sleepy": "lamp/lamp_sleepy.svg",
+        "alert": "lamp/lamp_alert.svg"
+      },
+      "preview": "lamp/lamp.svg",
+      "emotionsSheet": "lamp/lamp_emotions.png"
+    },
+    {
+      "id": "clock",
+      "name": "Часы",
+      "idea": "Малиновый будильник: золотые звонки, ножки и циферблат с четырьмя метками.",
+      "colors": [
+        "#D93BC7",
+        "#7A1470"
+      ],
+      "files": {
+        "idle": "clock/clock_idle.svg",
+        "happy": "clock/clock_happy.svg",
+        "bored": "clock/clock_bored.svg",
+        "sleepy": "clock/clock_sleepy.svg",
+        "alert": "clock/clock_alert.svg"
+      },
+      "preview": "clock/clock.svg",
+      "emotionsSheet": "clock/clock_emotions.png"
+    },
+    {
+      "id": "cactus",
+      "name": "Кактус",
+      "idea": "Зелёный кактус с цветочком и руками-отростками в терракотовом горшке.",
+      "colors": [
+        "#36C45C",
+        "#14702E"
+      ],
+      "files": {
+        "idle": "cactus/cactus_idle.svg",
+        "happy": "cactus/cactus_happy.svg",
+        "bored": "cactus/cactus_bored.svg",
+        "sleepy": "cactus/cactus_sleepy.svg",
+        "alert": "cactus/cactus_alert.svg"
+      },
+      "preview": "cactus/cactus.svg",
+      "emotionsSheet": "cactus/cactus_emotions.png"
+    }
+  ]
+}

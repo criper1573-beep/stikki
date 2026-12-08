@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>mug — happy</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
+  </g>
+  <g id="character" transform="translate(250 397) rotate(0) scale(1.020 1.020) translate(-256 -405)">
+    <g id="parts">
+      <path id="handleOutline" d="M338 232 C410 222 416 336 338 334" fill="none" stroke="#8A1F22" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="handle" d="M338 232 C410 222 416 336 338 334" fill="none" stroke="#F2504B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="steamL" d="M196 148 C184 136 208 128 196 114" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+      <path id="steamR" d="M262 148 C250 136 274 128 262 114" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M120 178 A112 20 0 0 1 344 178 V370 Q344 405 309 405 H155 Q120 405 120 370 Z" fill="#F2504B"/>
+      <ellipse id="coffee" cx="232" cy="181" rx="98" ry="11" fill="#5A301C"/>
+      <path id="gloss" d="M137 226 V312" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+      <path id="bodyOutline" d="M120 178 A112 20 0 0 1 344 178 V370 Q344 405 309 405 H155 Q120 405 120 370 Z" fill="none" stroke="#8A1F22" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="160" cy="300" rx="12" ry="7" fill="#FFB4B0" opacity="0.95"/>
+      <ellipse id="cheekR" cx="304" cy="300" rx="12" ry="7" fill="#FFB4B0" opacity="0.95"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="190" cy="262" r="28.4" fill="#FFFFFF" stroke="#8A1F22" stroke-width="7"/>
+      <circle id="eyeR" cx="274" cy="262" r="28.4" fill="#FFFFFF" stroke="#8A1F22" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="190 262" data-max-travel="2.7"><circle id="pupilLDot" cx="190" cy="262.3" r="20.2" fill="#2E2438"/><circle id="pupilLGlint" cx="183.5" cy="255" r="6.9" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="274 262" data-max-travel="2.7"><circle id="pupilRDot" cx="274" cy="262.3" r="20.2" fill="#2E2438"/><circle id="pupilRGlint" cx="267.5" cy="255" r="6.9" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M177.6 236.5 A28.4 28.4 0 0 1 202.4 236.5 Z" fill="#F2504B" stroke="#8A1F22" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M164 273.3 A28.4 28.4 0 0 1 216 273.3 Z" fill="#F2504B" stroke="#8A1F22" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRTop" d="M261.6 236.5 A28.4 28.4 0 0 1 286.4 236.5 Z" fill="#F2504B" stroke="#8A1F22" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M248 273.3 A28.4 28.4 0 0 1 300 273.3 Z" fill="#F2504B" stroke="#8A1F22" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M215.2 310 L248.8 310 C247.4 336.6 216.6 336.6 215.2 310 Z" fill="#5A1418" stroke="#5A1418" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="232" cy="324.6" rx="8.4" ry="3.6" fill="#FF8F9F"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#FFD84A" stroke="#8A1F22" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#FFD84A" stroke="#8A1F22" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#FFD84A" stroke="#8A1F22" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>
