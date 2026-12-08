@@ -6,38 +6,41 @@
   </g>
   <g id="character" transform="translate(256 405) rotate(-3) scale(1.010 0.980) translate(-256 -405)">
     <g id="parts">
-      <path id="bellL" d="M138 172 A30 30 0 1 0 198 172 A30 30 0 1 0 138 172 Z" fill="#FFC83A" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
-      <path id="bellR" d="M314 172 A30 30 0 1 0 374 172 A30 30 0 1 0 314 172 Z" fill="#FFC83A" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
-      <path id="legL" d="M172 372 H180 Q194 372 194 386 V390 Q194 404 180 404 H172 Q158 404 158 390 V386 Q158 372 172 372 Z" fill="#B02AA0" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
-      <path id="legR" d="M332 372 H340 Q354 372 354 386 V390 Q354 404 340 404 H332 Q318 404 318 390 V386 Q318 372 332 372 Z" fill="#B02AA0" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
+      <path id="bellL" d="M136 168 A36 36 0 1 0 208 168 A36 36 0 1 0 136 168 Z" fill="#FFC83A" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
+      <path id="bellR" d="M304 168 A36 36 0 1 0 376 168 A36 36 0 1 0 304 168 Z" fill="#FFC83A" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
+      <path id="legL" d="M162 368 H180 Q194 368 194 382 V392 Q194 406 180 406 H162 Q148 406 148 392 V382 Q148 368 162 368 Z" fill="#B02AA0" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
+      <path id="legR" d="M332 368 H350 Q364 368 364 382 V392 Q364 406 350 406 H332 Q318 406 318 392 V382 Q318 368 332 368 Z" fill="#B02AA0" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
       
     </g>
     <g id="body">
       <path id="bodyShape" d="M134 280 A122 122 0 1 0 378 280 A122 122 0 1 0 134 280 Z" fill="#D93BC7"/>
-      <circle id="dial" cx="256" cy="280" r="98" fill="#FFF1D6" stroke="#7A1470" stroke-width="5"/>
-      <path id="tick0" d="M256 190 V202" fill="none" stroke="#7A1470" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path id="tick1" d="M256 358 V370" fill="none" stroke="#7A1470" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path id="tick2" d="M336 280 H346" fill="none" stroke="#7A1470" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path id="tick3" d="M166 280 H176" fill="none" stroke="#7A1470" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="dial" cx="256" cy="280" r="100" fill="#FFF1D6" stroke="#7A1470" stroke-width="5"/>
+      <path id="tick0" d="M256 190 V210" fill="none" stroke="#7A1470" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path id="tick1" d="M256 358 V374" fill="none" stroke="#7A1470" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path id="tick2" d="M336 280 H352" fill="none" stroke="#7A1470" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path id="tick3" d="M160 280 H176" fill="none" stroke="#7A1470" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="handH" d="M256 236 L224 208" fill="none" stroke="#3A1038" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="handM" d="M256 236 L290 200" fill="none" stroke="#3A1038" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="hub" cx="256" cy="238" r="10" fill="#FFC83A" stroke="#3A1038" stroke-width="4"/>
       <path id="bodyOutline" d="M134 280 A122 122 0 1 0 378 280 A122 122 0 1 0 134 280 Z" fill="none" stroke="#7A1470" stroke-width="11" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
-      <ellipse id="cheekL" cx="190" cy="312" rx="12" ry="7" fill="#FFB0E0" opacity="0.3"/>
-      <ellipse id="cheekR" cx="322" cy="312" rx="12" ry="7" fill="#FFB0E0" opacity="0.3"/>
+      <ellipse id="cheekL" cx="200" cy="320" rx="12" ry="7" fill="#FFB0E0" opacity="0.3"/>
+      <ellipse id="cheekR" cx="312" cy="320" rx="12" ry="7" fill="#FFB0E0" opacity="0.3"/>
     </g>
     <g id="eyes">
-      <circle id="eyeL" cx="216" cy="262" r="25" fill="#FFFFFF" stroke="#7A1470" stroke-width="7"/>
-      <circle id="eyeR" cx="296" cy="262" r="25" fill="#FFFFFF" stroke="#7A1470" stroke-width="7"/>
+      <circle id="eyeL" cx="220" cy="292" r="25" fill="#FFFFFF" stroke="#7A1470" stroke-width="7"/>
+      <circle id="eyeR" cx="292" cy="292" r="25" fill="#FFFFFF" stroke="#7A1470" stroke-width="7"/>
     </g>
     <g id="pupils">
-      <g id="pupilL" data-eye-center="216 262" data-max-travel="3.4"><circle id="pupilLDot" cx="214" cy="263" r="16.1" fill="#2E2438"/><circle id="pupilLGlint" cx="208.8" cy="257.2" r="5.5" fill="#FFFFFF"/></g>
-      <g id="pupilR" data-eye-center="296 262" data-max-travel="3.4"><circle id="pupilRDot" cx="294" cy="263" r="16.1" fill="#2E2438"/><circle id="pupilRGlint" cx="288.8" cy="257.2" r="5.5" fill="#FFFFFF"/></g>
+      <g id="pupilL" data-eye-center="220 292" data-max-travel="3.4"><circle id="pupilLDot" cx="218" cy="293" r="16.1" fill="#2E2438"/><circle id="pupilLGlint" cx="212.8" cy="287.2" r="5.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="292 292" data-max-travel="3.4"><circle id="pupilRDot" cx="290" cy="293" r="16.1" fill="#2E2438"/><circle id="pupilRGlint" cx="284.8" cy="287.2" r="5.5" fill="#FFFFFF"/></g>
     </g>
     <g id="eyelids">
-      <path id="lidLTop" d="M191.1 259.5 A25 25 0 0 1 240.9 259.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round"/>
-      <path id="lidLBottom" d="M205.1 284.5 A25 25 0 0 1 226.9 284.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <path id="lidRTop" d="M271.1 259.5 A25 25 0 0 1 320.9 259.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round"/>
-      <path id="lidRBottom" d="M285.1 284.5 A25 25 0 0 1 306.9 284.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLTop" d="M195.1 289.5 A25 25 0 0 1 244.9 289.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M209.1 314.5 A25 25 0 0 1 230.9 314.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M267.1 289.5 A25 25 0 0 1 316.9 289.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M281.1 314.5 A25 25 0 0 1 302.9 314.5 Z" fill="#FFF1D6" stroke="#7A1470" stroke-width="7" stroke-linejoin="round" opacity="0"/>
     </g>
     <g id="mouth">
-      <path id="mouthShape" d="M245.1 321 Q253.4 314 258.6 321 T267.7 319" fill="none" stroke="#7A1470" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="mouthShape" d="M245.1 335 Q253.4 328 258.6 335 T267.7 333" fill="none" stroke="#7A1470" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
   <g id="fx" transform="translate(-22 14)">

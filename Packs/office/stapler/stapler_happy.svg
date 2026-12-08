@@ -4,41 +4,42 @@
   <g id="shadow">
     <ellipse id="shadowShape" cx="256" cy="426" rx="96.8" ry="12.3" fill="#1B1B2B" opacity="0.1"/>
   </g>
-  <g id="character" transform="translate(256 397) rotate(0) scale(1.020 1.020) translate(-256 -405)">
+  <g id="character" transform="translate(246 397) rotate(0) scale(1.020 1.020) translate(-256 -405)">
     <g id="parts">
-      <path id="base" d="M132 298 H380 Q408 298 408 326 V366 Q408 394 380 394 H132 Q104 394 104 366 V326 Q104 298 132 298 Z" fill="#2B36B5" stroke="#1B2380" stroke-width="11" stroke-linejoin="round"/>
-      <path id="plate" d="M128 330 H384" fill="none" stroke="#5C6CFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><path id="slot" d="M148 366 H364" fill="none" stroke="#1B2380" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
-      <path id="anvil" d="M324 288 H368 Q374 288 374 294 V300 Q374 306 368 306 H324 Q318 306 318 300 V294 Q318 288 324 288 Z" fill="#D5DCE8" stroke="#1B2380" stroke-width="6.1" stroke-linejoin="round"/>
-      <circle id="screw" cx="136" cy="366" r="7" fill="#FFD84A" stroke="#1B2380" stroke-width="4"/>
+      <path id="base" d="M130 322 H404 Q428 322 428 346 V374 Q428 398 404 398 H130 Q106 398 106 374 V346 Q106 322 130 322 Z" fill="#FFB21A" stroke="#1B2380" stroke-width="11" stroke-linejoin="round"/>
+      <path id="hinge" d="M110 334 A18 18 0 1 0 146 334 A18 18 0 1 0 110 334 Z" fill="#FFD36A" stroke="#1B2380" stroke-width="7.7" stroke-linejoin="round"/>
+      <path id="plate" d="M170 346 H404" fill="none" stroke="#FFD36A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><path id="slot" d="M170 376 H404" fill="none" stroke="#1B2380" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+      <path id="anvil" d="M339 306 H395 Q402 306 402 313 V317 Q402 324 395 324 H339 Q332 324 332 317 V313 Q332 306 339 306 Z" fill="#E8EDF8" stroke="#1B2380" stroke-width="6.1" stroke-linejoin="round"/>
+      <circle id="screw" cx="128" cy="334" r="6" fill="#1B2380" stroke="#1B2380" stroke-width="3"/>
     </g>
     <g id="body">
-      <path id="bodyShape" d="M146 178 H350 Q392 178 392 224 V268 Q392 314 346 314 H166 Q120 314 120 268 V204 Q120 178 146 178 Z" fill="#4655E6"/>
-      <path id="gloss" d="M146 214 V244" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-      <path id="bodyOutline" d="M146 178 H350 Q392 178 392 224 V268 Q392 314 346 314 H166 Q120 314 120 268 V204 Q120 178 146 178 Z" fill="none" stroke="#1B2380" stroke-width="11" stroke-linejoin="round"/>
+      <path id="bodyShape" d="M154 176 L378 200 Q402 203 402 227 V254 Q402 280 378 281 L158 322 Q130 326 130 298 V204 Q130 176 154 176 Z" fill="#4655E6"/>
+      <path id="gloss" d="M156 206 V240" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <path id="bodyOutline" d="M154 176 L378 200 Q402 203 402 227 V254 Q402 280 378 281 L158 322 Q130 326 130 298 V204 Q130 176 154 176 Z" fill="none" stroke="#1B2380" stroke-width="11" stroke-linejoin="round"/>
     </g>
     <g id="cheeks">
-      <ellipse id="cheekL" cx="166" cy="268" rx="12" ry="7" fill="#FF9FC4" opacity="0.95"/>
-      <ellipse id="cheekR" cx="346" cy="268" rx="12" ry="7" fill="#FF9FC4" opacity="0.95"/>
+      <ellipse id="cheekL" cx="170" cy="266" rx="12" ry="7" fill="#FF9FC4" opacity="0.95"/>
+      <ellipse id="cheekR" cx="342" cy="266" rx="12" ry="7" fill="#FF9FC4" opacity="0.95"/>
     </g>
     <g id="eyes">
-      <circle id="eyeL" cx="206" cy="236" r="27.3" fill="#FFFFFF" stroke="#1B2380" stroke-width="7"/>
-      <circle id="eyeR" cx="306" cy="236" r="27.3" fill="#FFFFFF" stroke="#1B2380" stroke-width="7"/>
+      <circle id="eyeL" cx="206" cy="240" r="27.3" fill="#FFFFFF" stroke="#1B2380" stroke-width="7"/>
+      <circle id="eyeR" cx="306" cy="240" r="27.3" fill="#FFFFFF" stroke="#1B2380" stroke-width="7"/>
     </g>
     <g id="pupils">
-      <g id="pupilL" data-eye-center="206 236" data-max-travel="2.8"><circle id="pupilLDot" cx="206" cy="236.3" r="19" fill="#2E2438"/><circle id="pupilLGlint" cx="199.9" cy="229.4" r="6.5" fill="#FFFFFF"/></g>
-      <g id="pupilR" data-eye-center="306 236" data-max-travel="2.8"><circle id="pupilRDot" cx="306" cy="236.3" r="19" fill="#2E2438"/><circle id="pupilRGlint" cx="299.9" cy="229.4" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilL" data-eye-center="206 240" data-max-travel="2.8"><circle id="pupilLDot" cx="206" cy="240.3" r="19" fill="#2E2438"/><circle id="pupilLGlint" cx="199.9" cy="233.4" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 240" data-max-travel="2.8"><circle id="pupilRDot" cx="306" cy="240.3" r="19" fill="#2E2438"/><circle id="pupilRGlint" cx="299.9" cy="233.4" r="6.5" fill="#FFFFFF"/></g>
     </g>
     <g id="eyelids">
-      <path id="lidLTop" d="M194.1 211.4 A27.3 27.3 0 0 1 217.9 211.4 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <path id="lidLBottom" d="M181 246.9 A27.3 27.3 0 0 1 231 246.9 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round"/>
-      <path id="lidRTop" d="M294.1 211.4 A27.3 27.3 0 0 1 317.9 211.4 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round" opacity="0"/>
-      <path id="lidRBottom" d="M281 246.9 A27.3 27.3 0 0 1 331 246.9 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLTop" d="M194.1 215.4 A27.3 27.3 0 0 1 217.9 215.4 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidLBottom" d="M181 250.9 A27.3 27.3 0 0 1 231 250.9 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRTop" d="M294.1 215.4 A27.3 27.3 0 0 1 317.9 215.4 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRBottom" d="M281 250.9 A27.3 27.3 0 0 1 331 250.9 Z" fill="#4655E6" stroke="#1B2380" stroke-width="7" stroke-linejoin="round"/>
     </g>
     <g id="mouth">
-      <path id="mouthShape" d="M240.4 280 L271.6 280 C270.3 304.7 241.7 304.7 240.4 280 Z" fill="#7A2E32" stroke="#1B2380" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="256" cy="293.5" rx="7.8" ry="3.4" fill="#FF8F9F"/>
+      <path id="mouthShape" d="M241.6 276 L270.4 276 C269.2 298.8 242.8 298.8 241.6 276 Z" fill="#7A2E32" stroke="#1B2380" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="tongue" cx="256" cy="288.5" rx="7.2" ry="3.1" fill="#FF8F9F"/>
     </g>
   </g>
   <g id="fx" transform="translate(-22 14)">
-    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#FFD84A" stroke="#1B2380" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#FFD84A" stroke="#1B2380" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#FFD84A" stroke="#1B2380" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M404 108 Q407.6 124.4 424 128 Q407.6 131.6 404 148 Q400.4 131.6 384 128 Q400.4 124.4 404 108 Z" fill="#1B2380" stroke="#1B2380" stroke-width="4" stroke-linejoin="round"/><path d="M422 171 Q424 180 433 182 Q424 184 422 193 Q420 184 411 182 Q420 180 422 171 Z" fill="#1B2380" stroke="#1B2380" stroke-width="4" stroke-linejoin="round"/><path d="M112 137 Q114.3 147.7 125 150 Q114.3 152.3 112 163 Q109.7 152.3 99 150 Q109.7 147.7 112 137 Z" fill="#1B2380" stroke="#1B2380" stroke-width="4" stroke-linejoin="round"/>
   </g>
 </svg>

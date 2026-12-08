@@ -9,27 +9,38 @@
     </g>
     <g id="body">
       <g id="bodyShape">
-        <rect x="232" y="112" width="24" height="24" fill="#C8D8E8"/>
-        <rect x="256" y="112" width="24" height="24" fill="#7C94B8"/>
-        <rect x="208" y="136" width="24" height="24" fill="#C8D8E8"/>
-        <rect x="232" y="136" width="24" height="24" fill="#FFFFFF"/>
-        <rect x="256" y="136" width="24" height="24" fill="#C8D8E8"/>
-        <rect x="280" y="136" width="24" height="24" fill="#7C94B8"/>
-        <rect x="184" y="160" width="24" height="24" fill="#C8D8E8"/>
+        <rect x="232" y="112" width="24" height="24" fill="#B8D0E8"/>
+        <rect x="256" y="112" width="24" height="24" fill="#6F8FC0"/>
+        <rect x="208" y="136" width="24" height="24" fill="#FFFFFF"/>
+        <rect x="232" y="136" width="48" height="24" fill="#B8D0E8"/>
+        <rect x="280" y="136" width="24" height="24" fill="#6F8FC0"/>
         <rect x="208" y="160" width="24" height="24" fill="#FFFFFF"/>
-        <rect x="232" y="160" width="72" height="24" fill="#C8D8E8"/>
-        <rect x="304" y="160" width="24" height="24" fill="#7C94B8"/>
-        <rect x="160" y="184" width="192" height="24" fill="#C8D8E8"/>
-        <rect x="160" y="208" width="192" height="24" fill="#C8D8E8"/>
-        <rect x="160" y="232" width="192" height="24" fill="#C8D8E8"/>
-        <rect x="160" y="256" width="192" height="24" fill="#C8D8E8"/>
-        <rect x="160" y="280" width="168" height="24" fill="#C8D8E8"/>
-        <rect x="328" y="280" width="24" height="24" fill="#7C94B8"/>
-        <rect x="136" y="328" width="96" height="24" fill="#B87C10"/>
-        <rect x="232" y="328" width="48" height="24" fill="#F0B820"/>
-        <rect x="280" y="328" width="96" height="24" fill="#B87C10"/>
-        <rect x="232" y="352" width="24" height="24" fill="#B8602A"/>
-        <rect x="256" y="352" width="24" height="24" fill="#7A3E1A"/>
+        <rect x="232" y="160" width="48" height="24" fill="#B8D0E8"/>
+        <rect x="280" y="160" width="24" height="24" fill="#6F8FC0"/>
+        <rect x="208" y="184" width="24" height="24" fill="#FFFFFF"/>
+        <rect x="232" y="184" width="48" height="24" fill="#B8D0E8"/>
+        <rect x="280" y="184" width="24" height="24" fill="#6F8FC0"/>
+        <rect x="208" y="208" width="24" height="24" fill="#FFFFFF"/>
+        <rect x="232" y="208" width="48" height="24" fill="#B8D0E8"/>
+        <rect x="280" y="208" width="24" height="24" fill="#6F8FC0"/>
+        <rect x="208" y="232" width="72" height="24" fill="#B8D0E8"/>
+        <rect x="280" y="232" width="24" height="24" fill="#6F8FC0"/>
+        <rect x="112" y="256" width="264" height="24" fill="#E8503C"/>
+        <rect x="376" y="256" width="24" height="24" fill="#A02C2C"/>
+        <rect x="112" y="280" width="264" height="24" fill="#E8503C"/>
+        <rect x="376" y="280" width="24" height="24" fill="#A02C2C"/>
+        <rect x="112" y="304" width="24" height="24" fill="#A02C2C"/>
+        <rect x="136" y="304" width="240" height="24" fill="#E8503C"/>
+        <rect x="376" y="304" width="24" height="24" fill="#A02C2C"/>
+        <rect x="136" y="328" width="24" height="24" fill="#A02C2C"/>
+        <rect x="160" y="328" width="24" height="24" fill="#E8503C"/>
+        <rect x="184" y="328" width="24" height="24" fill="#A02C2C"/>
+        <rect x="208" y="328" width="96" height="24" fill="#E8503C"/>
+        <rect x="304" y="328" width="24" height="24" fill="#A02C2C"/>
+        <rect x="328" y="328" width="24" height="24" fill="#E8503C"/>
+        <rect x="352" y="328" width="24" height="24" fill="#A02C2C"/>
+        <rect x="232" y="352" width="24" height="24" fill="#8A4A20"/>
+        <rect x="256" y="352" width="24" height="24" fill="#5A2E12"/>
         <rect x="208" y="376" width="96" height="24" fill="#B87C10"/>
       </g>
       <g id="bodyOutline">
@@ -38,19 +49,20 @@
         <rect x="280" y="112" width="24" height="24" fill="#20181F"/>
         <rect x="184" y="136" width="24" height="24" fill="#20181F"/>
         <rect x="304" y="136" width="24" height="24" fill="#20181F"/>
-        <rect x="160" y="160" width="24" height="24" fill="#20181F"/>
-        <rect x="328" y="160" width="24" height="24" fill="#20181F"/>
-        <rect x="136" y="184" width="24" height="24" fill="#20181F"/>
-        <rect x="352" y="184" width="24" height="24" fill="#20181F"/>
-        <rect x="136" y="208" width="24" height="24" fill="#20181F"/>
-        <rect x="352" y="208" width="24" height="24" fill="#20181F"/>
-        <rect x="136" y="232" width="24" height="24" fill="#20181F"/>
-        <rect x="352" y="232" width="24" height="24" fill="#20181F"/>
-        <rect x="136" y="256" width="24" height="24" fill="#20181F"/>
-        <rect x="352" y="256" width="24" height="24" fill="#20181F"/>
-        <rect x="136" y="280" width="24" height="24" fill="#20181F"/>
-        <rect x="352" y="280" width="24" height="24" fill="#20181F"/>
-        <rect x="136" y="304" width="240" height="24" fill="#20181F"/>
+        <rect x="184" y="160" width="24" height="24" fill="#20181F"/>
+        <rect x="304" y="160" width="24" height="24" fill="#20181F"/>
+        <rect x="184" y="184" width="24" height="24" fill="#20181F"/>
+        <rect x="304" y="184" width="24" height="24" fill="#20181F"/>
+        <rect x="184" y="208" width="24" height="24" fill="#20181F"/>
+        <rect x="304" y="208" width="24" height="24" fill="#20181F"/>
+        <rect x="112" y="232" width="96" height="24" fill="#20181F"/>
+        <rect x="304" y="232" width="96" height="24" fill="#20181F"/>
+        <rect x="88" y="256" width="24" height="24" fill="#20181F"/>
+        <rect x="400" y="256" width="24" height="24" fill="#20181F"/>
+        <rect x="88" y="280" width="24" height="24" fill="#20181F"/>
+        <rect x="400" y="280" width="24" height="24" fill="#20181F"/>
+        <rect x="88" y="304" width="24" height="24" fill="#20181F"/>
+        <rect x="400" y="304" width="24" height="24" fill="#20181F"/>
         <rect x="112" y="328" width="24" height="24" fill="#20181F"/>
         <rect x="376" y="328" width="24" height="24" fill="#20181F"/>
         <rect x="136" y="352" width="96" height="24" fill="#20181F"/>
@@ -61,21 +73,21 @@
       </g>
     </g>
     <g id="cheeks">
-      <rect id="cheekL" x="160" y="256" width="24" height="24" fill="#FF7A9C" opacity="0.6"/>
-      <rect id="cheekR" x="328" y="256" width="24" height="24" fill="#FF7A9C" opacity="0.6"/>
+      <rect id="cheekL" x="160" y="328" width="24" height="24" fill="#FF7A9C" opacity="0.6"/>
+      <rect id="cheekR" x="328" y="328" width="24" height="24" fill="#FF7A9C" opacity="0.6"/>
     </g>
     <g id="eyes">
-      <rect id="eyeL" x="160" y="184" width="72" height="72" fill="#FFFFFF"/>
-      <rect id="eyeR" x="280" y="184" width="72" height="72" fill="#FFFFFF"/>
+      <rect id="eyeL" x="136" y="256" width="72" height="72" fill="#FFFFFF"/>
+      <rect id="eyeR" x="304" y="256" width="72" height="72" fill="#FFFFFF"/>
     </g>
     <g id="pupils">
-      <g id="pupilL" data-eye-center="196 220" data-max-travel="24"><rect id="pupilLDot" x="184" y="208" width="24" height="24" fill="#20181F"/></g><g id="pupilR" data-eye-center="316 220" data-max-travel="24"><rect id="pupilRDot" x="304" y="208" width="24" height="24" fill="#20181F"/></g>
+      <g id="pupilL" data-eye-center="172 292" data-max-travel="24"><rect id="pupilLDot" x="160" y="280" width="24" height="24" fill="#20181F"/></g><g id="pupilR" data-eye-center="340 292" data-max-travel="24"><rect id="pupilRDot" x="328" y="280" width="24" height="24" fill="#20181F"/></g>
     </g>
     <g id="eyelids">
-      <g id="lidLTop" opacity="0"></g><g id="lidLBottom" opacity="0"><rect x="160" y="232" width="72" height="24" fill="#C8D8E8"/></g><g id="lidRTop" opacity="0"></g><g id="lidRBottom" opacity="0"><rect x="280" y="232" width="72" height="24" fill="#C8D8E8"/></g>
+      <g id="lidLTop" opacity="0"></g><g id="lidLBottom" opacity="0"><rect x="136" y="304" width="72" height="24" fill="#E8503C"/></g><g id="lidRTop" opacity="0"></g><g id="lidRBottom" opacity="0"><rect x="304" y="304" width="72" height="24" fill="#E8503C"/></g>
     </g>
     <g id="mouth">
-      <g id="mouthShape"><rect x="232" y="256" width="24" height="24" fill="#20181F"/><rect x="256" y="256" width="24" height="24" fill="#20181F"/><rect x="232" y="280" width="24" height="24" fill="#20181F"/><rect x="256" y="280" width="24" height="24" fill="#20181F"/></g>
+      <g id="mouthShape"><rect x="232" y="304" width="24" height="24" fill="#20181F"/><rect x="256" y="304" width="24" height="24" fill="#20181F"/><rect x="232" y="328" width="24" height="24" fill="#20181F"/><rect x="256" y="328" width="24" height="24" fill="#20181F"/></g>
     </g>
   </g>
   <g id="fx">
