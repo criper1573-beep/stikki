@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>owl — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(-3) scale(0.889 0.862) translate(-256 -405)">
+    <g id="parts">
+      <path id="tuftL" d="M150 176 L128 84 L214 146 Z" fill="#D9A46E" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+      <path id="tuftR" d="M362 176 L384 84 L298 146 Z" fill="#D9A46E" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+      <ellipse id="footL" cx="214" cy="404" rx="24" ry="11" fill="#F2A33A" stroke="#4A2E2E" stroke-width="11"/><ellipse id="footR" cx="298" cy="404" rx="24" ry="11" fill="#F2A33A" stroke="#4A2E2E" stroke-width="11"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 140 C334 140 392 196 396 282 C400 360 344 405 256 405 C168 405 112 360 116 282 C120 196 178 140 256 140 Z" fill="#D9A46E"/>
+      <path id="faceDisc" d="M144 262 A112 92 0 1 0 368 262 A112 92 0 1 0 144 262 Z" fill="#F8E6C8"/>
+      <path id="belly" d="M194 372 A62 30 0 1 0 318 372 A62 30 0 1 0 194 372 Z" fill="#F8E6C8"/>
+      <path id="bellyLines" d="M226 366 Q236 374 246 366 M266 366 Q276 374 286 366" fill="none" stroke="#B9834C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="wingL" d="M126 250 C112 300 124 360 160 384 C170 340 166 290 156 252 Z" fill="#B9834C"/>
+      <path id="wingR" d="M386 250 C400 300 388 360 352 384 C342 340 346 290 356 252 Z" fill="#B9834C"/>
+      <path id="beak" d="M240 296 L272 296 L256 322 Z" fill="#F2A33A" stroke="#4A2E2E" stroke-width="6" stroke-linejoin="round"/>
+      <path id="bodyShine" d="M150 206 C158 180 176 160 202 150" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      <path id="bodyOutline" d="M256 140 C334 140 392 196 396 282 C400 360 344 405 256 405 C168 405 112 360 116 282 C120 196 178 140 256 140 Z" fill="none" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="160" cy="312" rx="18" ry="11" fill="#FF9FB2" opacity="0.3"/>
+      <ellipse id="cheekR" cx="352" cy="312" rx="18" ry="11" fill="#FF9FB2" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="252" r="36" fill="#FFFFFF" stroke="#4A2E2E" stroke-width="7"/>
+      <circle id="eyeR" cx="306" cy="252" r="36" fill="#FFFFFF" stroke="#4A2E2E" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 252" data-max-travel="8.7"><circle id="pupilLDot" cx="200.8" cy="254.6" r="21.8" fill="#3A2323"/><circle id="pupilLGlint" cx="193.8" cy="246.7" r="7.4" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 252" data-max-travel="8.7"><circle id="pupilRDot" cx="300.8" cy="254.6" r="21.8" fill="#3A2323"/><circle id="pupilRGlint" cx="293.8" cy="246.7" r="7.4" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M170.2 248.4 A36 36 0 0 1 241.8 248.4 Z" fill="#D9A46E" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M190.3 284.4 A36 36 0 0 1 221.7 284.4 Z" fill="#D9A46E" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M270.2 248.4 A36 36 0 0 1 341.8 248.4 Z" fill="#D9A46E" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M290.3 284.4 A36 36 0 0 1 321.7 284.4 Z" fill="#D9A46E" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M243.4 343 Q253 336 259 343 T269.5 341" fill="none" stroke="#4A2E2E" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#4A2E2E"/><circle cx="402" cy="120" r="6.5" fill="#4A2E2E"/><circle cx="424" cy="120" r="6.5" fill="#4A2E2E"/>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>raccoon — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(282 405) rotate(-3) scale(0.828 0.804) translate(-256 -405)">
+    <g id="parts">
+      <path id="tailOutline" d="M150 392 C80 404 60 330 96 290" fill="none" stroke="#4A2E2E" stroke-width="59.5" stroke-linecap="round" stroke-linejoin="round"/><path id="tail" d="M150 392 C80 404 60 330 96 290" fill="none" stroke="#C9BBA8" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="tailStripe1" d="M72 372 L112 356" stroke="#4B4340" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path id="tailStripe2" d="M66 330 L104 322" stroke="#4B4340" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path id="tailStripe3" d="M84 300 L104 294" stroke="#4B4340" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="earL" cx="160" cy="170" r="40" fill="#C9BBA8" stroke="#4A2E2E" stroke-width="13"/><circle id="earInnerL" cx="160" cy="172" r="21" fill="#4B4340"/>
+      <circle id="earR" cx="352" cy="170" r="40" fill="#C9BBA8" stroke="#4A2E2E" stroke-width="13"/><circle id="earInnerR" cx="352" cy="172" r="21" fill="#4B4340"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 142 C336 142 394 200 394 278 C394 356 342 405 256 405 C170 405 118 356 118 278 C118 200 176 142 256 142 Z" fill="#C9BBA8"/>
+      <path id="mask" d="M118 236 C150 214 196 212 226 236 C240 248 272 248 286 236 C316 212 362 214 394 236 L394 286 C364 306 320 308 290 286 C274 274 238 274 222 286 C192 308 148 306 118 286 Z" fill="#4B4340"/>
+      <path id="muzzle" d="M198 340 A58 40 0 1 0 314 340 A58 40 0 1 0 198 340 Z" fill="#F3EBDD"/>
+      <path id="bodyShine" d="M150 226 C156 196 176 172 206 158" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+      <path id="bodyOutline" d="M256 142 C336 142 394 200 394 278 C394 356 342 405 256 405 C170 405 118 356 118 278 C118 200 176 142 256 142 Z" fill="none" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="166" cy="322" rx="18" ry="11" fill="#FF9FB2" opacity="0.3"/>
+      <ellipse id="cheekR" cx="346" cy="322" rx="18" ry="11" fill="#FF9FB2" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="204" cy="258" r="30" fill="#FFFFFF" stroke="#4A2E2E" stroke-width="7"/>
+      <circle id="eyeR" cx="308" cy="258" r="30" fill="#FFFFFF" stroke="#4A2E2E" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="204 258" data-max-travel="5.5"><circle id="pupilLDot" cx="200.7" cy="259.6" r="19" fill="#3A2323"/><circle id="pupilLGlint" cx="194.6" cy="252.8" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="308 258" data-max-travel="5.5"><circle id="pupilRDot" cx="304.7" cy="259.6" r="19" fill="#3A2323"/><circle id="pupilRGlint" cx="298.6" cy="252.8" r="6.5" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M174.2 255 A30 30 0 0 1 233.8 255 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M190.9 285 A30 30 0 0 1 217.1 285 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M278.2 255 A30 30 0 0 1 337.8 255 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M294.9 285 A30 30 0 0 1 321.1 285 Z" fill="#4B4340" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M241.7 341 Q252.6 334 259.4 341 T271.3 339" fill="none" stroke="#4A2E2E" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#4A2E2E"/><circle cx="402" cy="120" r="6.5" fill="#4A2E2E"/><circle cx="424" cy="120" r="6.5" fill="#4A2E2E"/>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>dog — bored</title>
+  <g id="shadow">
+    <ellipse id="shadowShape" cx="256" cy="426" rx="118" ry="15" fill="#1B1B2B" opacity="0.2"/>
+  </g>
+  <g id="character" transform="translate(256 405) rotate(-3) scale(0.959 0.931) translate(-256 -405)">
+    <g id="parts">
+      <path id="earL" d="M172 150 C120 146 92 196 94 270 C96 330 112 372 146 372 C176 372 182 334 176 296 C172 262 176 214 196 176 Z" fill="#D9A05E" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+      <path id="earR" d="M 340 150 C 392 146 420 196 418 270 C 416 330 400 372 366 372 C 336 372 330 334 336 296 C 340 262 336 214 316 176 Z" fill="#D9A05E" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+      <ellipse id="footL" cx="206" cy="404" rx="30" ry="13" fill="#F2C58A" stroke="#4A2E2E" stroke-width="11"/><ellipse id="footR" cx="306" cy="404" rx="30" ry="13" fill="#F2C58A" stroke="#4A2E2E" stroke-width="11"/>
+    </g>
+    <g id="body">
+      <path id="bodyShape" d="M256 138 C340 138 396 196 396 278 C396 356 344 405 256 405 C168 405 116 356 116 278 C116 196 172 138 256 138 Z" fill="#F2C58A"/>
+      <path id="muzzle" d="M190 330 A66 46 0 1 0 322 330 A66 46 0 1 0 190 330 Z" fill="#FFF0D8"/>
+      <path id="spot" d="M284 214 A34 28 0 1 0 352 214 A34 28 0 1 0 284 214 Z" fill="#D9A05E"/>
+      <path id="bodyShine" d="M150 226 C156 196 176 172 206 158" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      <path id="nose" d="M240 300 Q256 292 272 300 Q272 314 256 320 Q240 314 240 300 Z" fill="#4A2E2E" stroke="#4A2E2E" stroke-width="4" stroke-linejoin="round"/>
+      <path id="bodyOutline" d="M256 138 C340 138 396 196 396 278 C396 356 344 405 256 405 C168 405 116 356 116 278 C116 196 172 138 256 138 Z" fill="none" stroke="#4A2E2E" stroke-width="13" stroke-linejoin="round"/>
+    </g>
+    <g id="cheeks">
+      <ellipse id="cheekL" cx="170" cy="300" rx="18" ry="11" fill="#FF9FB2" opacity="0.3"/>
+      <ellipse id="cheekR" cx="342" cy="300" rx="18" ry="11" fill="#FF9FB2" opacity="0.3"/>
+    </g>
+    <g id="eyes">
+      <circle id="eyeL" cx="206" cy="252" r="31" fill="#FFFFFF" stroke="#4A2E2E" stroke-width="7"/>
+      <circle id="eyeR" cx="306" cy="252" r="31" fill="#FFFFFF" stroke="#4A2E2E" stroke-width="7"/>
+    </g>
+    <g id="pupils">
+      <g id="pupilL" data-eye-center="206 252" data-max-travel="6.5"><circle id="pupilLDot" cx="202.1" cy="253.9" r="19" fill="#3A2323"/><circle id="pupilLGlint" cx="196" cy="247.1" r="6.5" fill="#FFFFFF"/></g>
+      <g id="pupilR" data-eye-center="306 252" data-max-travel="6.5"><circle id="pupilRDot" cx="302.1" cy="253.9" r="19" fill="#3A2323"/><circle id="pupilRGlint" cx="296" cy="247.1" r="6.5" fill="#FFFFFF"/></g>
+    </g>
+    <g id="eyelids">
+      <path id="lidLTop" d="M175.2 248.9 A31 31 0 0 1 236.8 248.9 Z" fill="#F2C58A" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidLBottom" d="M192.5 279.9 A31 31 0 0 1 219.5 279.9 Z" fill="#F2C58A" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+      <path id="lidRTop" d="M275.2 248.9 A31 31 0 0 1 336.8 248.9 Z" fill="#F2C58A" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round"/>
+      <path id="lidRBottom" d="M292.5 279.9 A31 31 0 0 1 319.5 279.9 Z" fill="#F2C58A" stroke="#4A2E2E" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+    </g>
+    <g id="mouth">
+      <path id="mouthShape" d="M241.7 347 Q252.6 340 259.4 347 T271.3 345" fill="none" stroke="#4A2E2E" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="fx" transform="translate(-22 14)">
+    <circle cx="380" cy="120" r="6.5" fill="#4A2E2E"/><circle cx="402" cy="120" r="6.5" fill="#4A2E2E"/><circle cx="424" cy="120" r="6.5" fill="#4A2E2E"/>
+  </g>
+</svg>

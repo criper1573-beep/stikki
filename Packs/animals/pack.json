@@ -1,0 +1,242 @@
+{
+  "id": "animals",
+  "name": "Зверята",
+  "version": 1,
+  "author": "Stikki",
+  "free": false,
+  "tags": [
+    "звери"
+  ],
+  "characters": [
+    "cat",
+    "dog",
+    "fox",
+    "panda",
+    "raccoon",
+    "owl",
+    "penguin",
+    "rabbit",
+    "bear",
+    "hedgehog",
+    "frog",
+    "octopus"
+  ],
+  "characterInfo": [
+    {
+      "id": "cat",
+      "name": "Кот",
+      "idea": "Серо-голубой кот: острые уши с розовой серединкой, полоски на лбу, светлое брюшко и хвост-крючок.",
+      "colors": [
+        "#B9C6D6",
+        "#FFB3C1"
+      ],
+      "files": {
+        "idle": "cat/cat_idle.svg",
+        "happy": "cat/cat_happy.svg",
+        "bored": "cat/cat_bored.svg",
+        "sleepy": "cat/cat_sleepy.svg",
+        "alert": "cat/cat_alert.svg"
+      },
+      "preview": "cat/cat.svg",
+      "emotionsSheet": "cat/cat_emotions.png"
+    },
+    {
+      "id": "dog",
+      "name": "Пёс",
+      "idea": "Золотистый пёс: длинные висячие уши по бокам, светлая мордочка, носик-пуговка и пятно на лбу.",
+      "colors": [
+        "#F2C58A",
+        "#D9A05E"
+      ],
+      "files": {
+        "idle": "dog/dog_idle.svg",
+        "happy": "dog/dog_happy.svg",
+        "bored": "dog/dog_bored.svg",
+        "sleepy": "dog/dog_sleepy.svg",
+        "alert": "dog/dog_alert.svg"
+      },
+      "preview": "dog/dog.svg",
+      "emotionsSheet": "dog/dog_emotions.png"
+    },
+    {
+      "id": "fox",
+      "name": "Лиса",
+      "idea": "Рыжая лиса: большие острые уши, белая мордочка и крупный пушистый хвост с белым кончиком.",
+      "colors": [
+        "#F5A25A",
+        "#FFF6EA"
+      ],
+      "files": {
+        "idle": "fox/fox_idle.svg",
+        "happy": "fox/fox_happy.svg",
+        "bored": "fox/fox_bored.svg",
+        "sleepy": "fox/fox_sleepy.svg",
+        "alert": "fox/fox_alert.svg"
+      },
+      "preview": "fox/fox.svg",
+      "emotionsSheet": "fox/fox_emotions.png"
+    },
+    {
+      "id": "panda",
+      "name": "Панда",
+      "idea": "Чёрно-белая панда: круглые чёрные уши, тёмные пятна вокруг глаз, чёрные лапки.",
+      "colors": [
+        "#FBF8F3",
+        "#33302E"
+      ],
+      "files": {
+        "idle": "panda/panda_idle.svg",
+        "happy": "panda/panda_happy.svg",
+        "bored": "panda/panda_bored.svg",
+        "sleepy": "panda/panda_sleepy.svg",
+        "alert": "panda/panda_alert.svg"
+      },
+      "preview": "panda/panda.svg",
+      "emotionsSheet": "panda/panda_emotions.png"
+    },
+    {
+      "id": "raccoon",
+      "name": "Енот",
+      "idea": "Серо-бурый енот: тёмная маска через глаза, светлая мордочка и полосатый хвост.",
+      "colors": [
+        "#C9BBA8",
+        "#4B4340"
+      ],
+      "files": {
+        "idle": "raccoon/raccoon_idle.svg",
+        "happy": "raccoon/raccoon_happy.svg",
+        "bored": "raccoon/raccoon_bored.svg",
+        "sleepy": "raccoon/raccoon_sleepy.svg",
+        "alert": "raccoon/raccoon_alert.svg"
+      },
+      "preview": "raccoon/raccoon.svg",
+      "emotionsSheet": "raccoon/raccoon_emotions.png"
+    },
+    {
+      "id": "owl",
+      "name": "Сова",
+      "idea": "Песочная сова: ушки-кисточки, светлый лицевой диск, клюв, крылья по бокам.",
+      "colors": [
+        "#D9A46E",
+        "#F8E6C8"
+      ],
+      "files": {
+        "idle": "owl/owl_idle.svg",
+        "happy": "owl/owl_happy.svg",
+        "bored": "owl/owl_bored.svg",
+        "sleepy": "owl/owl_sleepy.svg",
+        "alert": "owl/owl_alert.svg"
+      },
+      "preview": "owl/owl.svg",
+      "emotionsSheet": "owl/owl_emotions.png"
+    },
+    {
+      "id": "penguin",
+      "name": "Пингвин",
+      "idea": "Сине-серый пингвин: белое брюшко, оранжевый клюв и ласты по бокам.",
+      "colors": [
+        "#5F7C9E",
+        "#FFFFFF"
+      ],
+      "files": {
+        "idle": "penguin/penguin_idle.svg",
+        "happy": "penguin/penguin_happy.svg",
+        "bored": "penguin/penguin_bored.svg",
+        "sleepy": "penguin/penguin_sleepy.svg",
+        "alert": "penguin/penguin_alert.svg"
+      },
+      "preview": "penguin/penguin.svg",
+      "emotionsSheet": "penguin/penguin_emotions.png"
+    },
+    {
+      "id": "rabbit",
+      "name": "Кролик",
+      "idea": "Кремовый кролик: длинные уши с розовой серединкой и пушистый хвостик сбоку.",
+      "colors": [
+        "#F6EDE4",
+        "#FFC1CF"
+      ],
+      "files": {
+        "idle": "rabbit/rabbit_idle.svg",
+        "happy": "rabbit/rabbit_happy.svg",
+        "bored": "rabbit/rabbit_bored.svg",
+        "sleepy": "rabbit/rabbit_sleepy.svg",
+        "alert": "rabbit/rabbit_alert.svg"
+      },
+      "preview": "rabbit/rabbit.svg",
+      "emotionsSheet": "rabbit/rabbit_emotions.png"
+    },
+    {
+      "id": "bear",
+      "name": "Медведь",
+      "idea": "Коричневый медведь: круглые уши, светлая мордочка с носиком.",
+      "colors": [
+        "#C9956A",
+        "#F3DCBE"
+      ],
+      "files": {
+        "idle": "bear/bear_idle.svg",
+        "happy": "bear/bear_happy.svg",
+        "bored": "bear/bear_bored.svg",
+        "sleepy": "bear/bear_sleepy.svg",
+        "alert": "bear/bear_alert.svg"
+      },
+      "preview": "bear/bear.svg",
+      "emotionsSheet": "bear/bear_emotions.png"
+    },
+    {
+      "id": "hedgehog",
+      "name": "Ёж",
+      "idea": "Ёжик: крупные иглы зубчатым контуром и светлая мордочка.",
+      "colors": [
+        "#9C7150",
+        "#F6DFC2"
+      ],
+      "files": {
+        "idle": "hedgehog/hedgehog_idle.svg",
+        "happy": "hedgehog/hedgehog_happy.svg",
+        "bored": "hedgehog/hedgehog_bored.svg",
+        "sleepy": "hedgehog/hedgehog_sleepy.svg",
+        "alert": "hedgehog/hedgehog_alert.svg"
+      },
+      "preview": "hedgehog/hedgehog.svg",
+      "emotionsSheet": "hedgehog/hedgehog_emotions.png"
+    },
+    {
+      "id": "frog",
+      "name": "Лягушка",
+      "idea": "Зелёная лягушка: широкое приплюснутое тело и глаза-бугры сверху головы.",
+      "colors": [
+        "#A9DC7A",
+        "#DDF3B8"
+      ],
+      "files": {
+        "idle": "frog/frog_idle.svg",
+        "happy": "frog/frog_happy.svg",
+        "bored": "frog/frog_bored.svg",
+        "sleepy": "frog/frog_sleepy.svg",
+        "alert": "frog/frog_alert.svg"
+      },
+      "preview": "frog/frog.svg",
+      "emotionsSheet": "frog/frog_emotions.png"
+    },
+    {
+      "id": "octopus",
+      "name": "Осьминог",
+      "idea": "Розовый осьминог: круглая голова и пять щупалец с завитками.",
+      "colors": [
+        "#E7A6D2",
+        "#4A2E2E"
+      ],
+      "files": {
+        "idle": "octopus/octopus_idle.svg",
+        "happy": "octopus/octopus_happy.svg",
+        "bored": "octopus/octopus_bored.svg",
+        "sleepy": "octopus/octopus_sleepy.svg",
+        "alert": "octopus/octopus_alert.svg"
+      },
+      "preview": "octopus/octopus.svg",
+      "emotionsSheet": "octopus/octopus_emotions.png"
+    }
+  ]
+}
