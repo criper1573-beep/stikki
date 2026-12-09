@@ -86,18 +86,31 @@ resolve_stikki_bin() {
 }
 
 # Дописывает @executable_path/../Frameworks, если его ещё нет. Повторный запуск ничего не меняет.
+# Сравнение через [[ ]], без grep -q: при pipefail grep закрывает канал и printf ловит SIGPIPE,
+# проверка ошибочно считает, что rpath нет, и install_name_tool падает на повторном пути.
 ensure_frameworks_rpath() {
   local bin="$1"
   local otool_bin="${STIKKI_OTOOL:-otool}"
   local install_bin="${STIKKI_INSTALL_NAME_TOOL:-install_name_tool}"
-  local dump
+  local dump err
   dump="$("$otool_bin" -l "$bin" 2>/dev/null || true)"
-  if printf '%s\n' "$dump" | grep -q '@executable_path/../Frameworks'; then
+  if [[ "$dump" == *"@executable_path/../Frameworks"* ]]; then
     return 0
   fi
-  "$install_bin" -add_rpath @executable_path/../Frameworks "$bin"
+  err="$(mktemp)"
+  if ! "$install_bin" -add_rpath @executable_path/../Frameworks "$bin" 2>"$err"; then
+    if [[ "$(cat "$err")" == *"would duplicate path"* ]]; then
+      rm -f "$err"
+      return 0
+    fi
+    cat "$err" >&2
+    rm -f "$err"
+    echo "Не удалось прописать rpath @executable_path/../Frameworks в $bin" >&2
+    return 1
+  fi
+  rm -f "$err"
   dump="$("$otool_bin" -l "$bin" 2>/dev/null || true)"
-  if ! printf '%s\n' "$dump" | grep -q '@executable_path/../Frameworks'; then
+  if [[ "$dump" != *"@executable_path/../Frameworks"* ]]; then
     echo "Не удалось прописать rpath @executable_path/../Frameworks в $bin" >&2
     return 1
   fi
@@ -171,6 +184,18 @@ EOF
   count="$(wc -l < "$fakebin.added" | tr -d ' ')"
   [[ "$count" == "1" ]] || { echo "self-test: rpath добавлен $count раз" >&2; rm -rf "$tmp"; return 1; }
   grep -q '@executable_path/../Frameworks' "$fakebin.otool" || { echo "self-test: rpath не записан" >&2; rm -rf "$tmp"; return 1; }
+
+  local dupbin="$tmp/Dup" dup_install="$tmp/install_dup"
+  echo bin > "$dupbin"
+  : > "$dupbin.otool"
+  cat > "$dup_install" <<'EOF'
+#!/bin/bash
+echo "error: install_name_tool: would duplicate path, file already has LC_RPATH" >&2
+exit 1
+EOF
+  chmod +x "$dup_install"
+  STIKKI_OTOOL="$otool_sh" STIKKI_INSTALL_NAME_TOOL="$dup_install" ensure_frameworks_rpath "$dupbin" \
+    || { echo "self-test: повторный rpath не проглочен" >&2; rm -rf "$tmp"; return 1; }
 
   rm -rf "$tmp"
   echo "self-test: путь бинарника и rpath — ок"
