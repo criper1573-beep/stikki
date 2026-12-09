@@ -9,9 +9,9 @@ import RiveRuntime
 import StikkiCore
 import StikkiDoll
 
-/// Hosts either a legacy Rive view or a GIF/APNG and answers hit tests.
-/// The legacy `RiveViewModel` is what still exposes `lookX` / `hover` / `click`.
-/// The newer concurrency runtime does not set classic state-machine inputs.
+/// Hosts either a Rive view or a GIF/APNG and answers hit tests.
+/// Rive files are driven through `RiveControls`: legacy state-machine inputs, or View Model properties
+/// on the instance `enableAutoBind` bound to state machine `Life`. The artboard is always `Sticker`.
 final class StickerCanvas: NSView {
     var onDrop: (([URL]) -> Void)?
     var onDollFailed: (() -> Void)?
@@ -164,11 +164,13 @@ extension VectorDollView: CharacterSurface {}
 
 private final class RiveCharacterView: NSView, CharacterSurface {
     private let viewModel: RiveViewModel
+    private let controls: RiveControls
     private let riveView: RiveView
 
     init(frame: NSRect, data: Data) throws {
         let file = try RiveFile(data: data, loadCdn: false)
         let model = RiveModel(riveFile: file)
+        // Name, not the file default: a free-plan export may list a watermark artboard first.
         viewModel = RiveViewModel(
             model,
             stateMachineName: RiveStandard.stateMachineName,
@@ -177,6 +179,7 @@ private final class RiveCharacterView: NSView, CharacterSurface {
             autoPlay: true,
             artboardName: RiveStandard.artboardName
         )
+        controls = makeRiveControls(for: viewModel)
         riveView = viewModel.createRiveView()
         super.init(frame: frame)
         wantsLayer = true
@@ -194,11 +197,10 @@ private final class RiveCharacterView: NSView, CharacterSurface {
     required init?(coder: NSCoder) { return nil }
 
     func apply(look: LookVector, hovering: Bool, mood: Mood, click: Bool) {
-        viewModel.setInput("lookX", value: look.x)
-        viewModel.setInput("lookY", value: look.y)
-        viewModel.setInput("hover", value: hovering)
-        viewModel.setInput("mood", value: Double(mood.rawValue))
-        if click { viewModel.triggerInput("click") }
+        controls.setLook(look)
+        controls.setHover(hovering)
+        controls.setMood(mood)
+        if click { controls.click() }
     }
 
     private var playing = false

@@ -552,7 +552,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return nil
         }
         do {
-            let issues = RiveStandard.validate(machines: try RivCatalog.machines(in: data))
+            let issues = RiveStandard.validate(try RivCatalog.describe(data))
             if !issues.isEmpty {
                 Alerts.show(text: issues.map(\.description).joined(separator: "\n"))
                 return nil

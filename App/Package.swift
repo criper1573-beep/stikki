@@ -27,7 +27,10 @@ let package = Package(
                 .product(name: "RiveRuntime", package: "rive-ios"),
             ],
             path: "Sources/Stikki",
-            resources: [.copy("Resources")]
+            resources: [.copy("Resources")],
+            linkerSettings: [
+                .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"]),
+            ]
         ),
         .testTarget(
             name: "StikkiDollTests",
