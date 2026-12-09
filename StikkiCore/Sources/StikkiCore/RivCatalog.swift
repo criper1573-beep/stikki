@@ -8,10 +8,14 @@ public enum RivReadError: Error, Equatable {
     case valueTooLarge
 }
 
-/// Reads artboard names, state-machine names, and classic state-machine inputs out of a `.riv`.
+/// Reads artboard names, state-machine names, classic inputs, and View Model properties out of a `.riv`.
 /// Enough to reject a file that does not follow the character standard before the Apple runtime loads it.
 public enum RivCatalog {
     public static func machines(in data: Data) throws -> [DiscoveredMachine] {
+        try describe(data).artboards.flatMap(\.machines)
+    }
+
+    public static func describe(_ data: Data) throws -> RivDescription {
         var reader = Reader(data: data)
         let header = try reader.readHeader()
         guard header.major == 7 else { throw RivReadError.unsupportedMajor(header.major) }
@@ -21,17 +25,29 @@ public enum RivCatalog {
         let numberInput = 56
         let triggerInput = 58
         let boolInput = 59
+        let viewModel = 435
+        let viewModelInstance = 437
         let componentName = UInt16(4)
         let animationName = UInt16(55)
         let inputName = UInt16(138)
+        let propertyName = UInt16(557)
+        let artboardViewModelId = UInt16(583)
+        let instanceViewModelId = UInt16(566)
 
         var artboardName = ""
+        var artboards: [DiscoveredArtboard] = []
         var open: DiscoveredMachine?
-        var machines: [DiscoveredMachine] = []
+        var viewModels: [DiscoveredViewModel] = []
+        var sawArtboard = false
 
         func closeMachine() {
-            if let open {
-                machines.append(open)
+            guard let machine = open else { return }
+            if artboards.isEmpty {
+                artboards.append(
+                    DiscoveredArtboard(name: machine.artboardName, viewModelIndex: nil, machines: [machine])
+                )
+            } else {
+                artboards[artboards.count - 1].machines.append(machine)
             }
             open = nil
         }
@@ -41,7 +57,15 @@ public enum RivCatalog {
             switch object.type {
             case artboard:
                 closeMachine()
+                sawArtboard = true
                 artboardName = object.strings[componentName] ?? ""
+                artboards.append(
+                    DiscoveredArtboard(
+                        name: artboardName,
+                        viewModelIndex: boundViewModelIndex(object.uints[artboardViewModelId]),
+                        machines: []
+                    )
+                )
             case stateMachine:
                 closeMachine()
                 open = DiscoveredMachine(
@@ -58,12 +82,56 @@ public enum RivCatalog {
                 default: kind = .trigger
                 }
                 open?.inputs.append(DiscoveredInput(name: object.strings[inputName] ?? "", kind: kind))
+            case viewModel:
+                viewModels.append(
+                    DiscoveredViewModel(
+                        name: object.strings[propertyName] ?? "",
+                        properties: [],
+                        hasDefaultInstance: false
+                    )
+                )
+            case viewModelInstance:
+                // File-level instances are those the runtime lists before the first artboard.
+                // The first one for a View Model is `defaultInstance()`.
+                guard !sawArtboard else { continue }
+                let index = instanceViewModelIndex(object.uints[instanceViewModelId])
+                guard viewModels.indices.contains(index), !viewModels[index].hasDefaultInstance else { continue }
+                viewModels[index].hasDefaultInstance = true
             default:
-                break
+                guard let kind = viewModelPropertyKind(object.type), !viewModels.isEmpty else { continue }
+                viewModels[viewModels.count - 1].properties.append(
+                    DiscoveredInput(name: object.strings[propertyName] ?? "", kind: kind)
+                )
             }
         }
         closeMachine()
-        return machines
+        return RivDescription(artboards: artboards, viewModels: viewModels)
+    }
+}
+
+/// Artboard property 583. Absent, or the unset sentinel, means no bound View Model. Zero is the first View Model.
+private func boundViewModelIndex(_ raw: UInt64?) -> Int? {
+    guard let raw, raw != 0xFFFF_FFFF, raw <= UInt64(Int.max) else { return nil }
+    return Int(raw)
+}
+
+/// Instance property 566 defaults to 0 when the exporter omits it.
+private func instanceViewModelIndex(_ raw: UInt64?) -> Int {
+    let value = raw ?? 0
+    guard value != 0xFFFF_FFFF, value <= UInt64(Int.max) else { return -1 }
+    return Int(value)
+}
+
+/// Schema objects on a View Model. Instance values (442, 449, 501, …) are a different set and are ignored.
+private func viewModelPropertyKind(_ type: Int) -> RiveInputKind? {
+    switch type {
+    case 431: return .number
+    case 448: return .boolean
+    case 502: return .trigger
+    case 430, 434, 436, 439, 440, 443, 509, 511, 563, 564, 584, 585, 598, 1034, 1043:
+        return .other
+    default:
+        return nil
     }
 }
 
@@ -75,6 +143,7 @@ private struct RivHeader {
 private struct RivObject {
     var type: Int
     var strings: [UInt16: String]
+    var uints: [UInt16: UInt64]
 }
 
 private struct Reader {
@@ -124,6 +193,7 @@ private struct Reader {
     mutating func readObject(toc: [UInt16: RivFieldKind]) throws -> RivObject {
         let type = try Int(readVarUInt())
         var strings: [UInt16: String] = [:]
+        var uints: [UInt16: UInt64] = [:]
         while true {
             let rawKey = try readVarUInt()
             if rawKey == 0 { break }
@@ -133,7 +203,7 @@ private struct Reader {
             guard let kind else { throw RivReadError.unknownProperty(key) }
             switch kind {
             case .varuint:
-                _ = try readVarUInt()
+                uints[key] = try readVarUInt()
             case .bytes:
                 let count = try readVarUInt()
                 guard count <= 8_000_000 else { throw RivReadError.valueTooLarge }
@@ -147,7 +217,7 @@ private struct Reader {
                 try skip(1)
             }
         }
-        return RivObject(type: type, strings: strings)
+        return RivObject(type: type, strings: strings, uints: uints)
     }
 
     mutating func readVarUInt() throws -> UInt64 {

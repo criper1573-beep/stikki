@@ -223,6 +223,106 @@ final class RiveContractTests: XCTestCase {
             XCTAssertEqual(error as? RivReadError, .badHeader)
         }
     }
+
+    func testViewModelDescriptionPasses() {
+        let machine = RiveMachineSpec(
+            artboardName: "Sticker",
+            stateMachineName: "Life",
+            inputs: [],
+            viewModel: RiveViewModelSpec(
+                name: "Sticker",
+                properties: RiveStandard.inputs + [RiveInputSpec(name: "notify", kind: .trigger)]
+            )
+        )
+        XCTAssertTrue(RiveStandard.validate(machine).isEmpty)
+    }
+
+    func testMissingViewModelPropertyFails() {
+        let properties = RiveStandard.inputs.filter { $0.name != "lookY" }
+        let machine = RiveMachineSpec(
+            artboardName: "Sticker",
+            stateMachineName: "Life",
+            inputs: [],
+            viewModel: RiveViewModelSpec(name: "Sticker", properties: properties)
+        )
+        let issues = RiveStandard.validate(machine)
+        XCTAssertTrue(issues.contains(.missingProperty(name: "lookY", viewModel: "Sticker")))
+        XCTAssertTrue(issues.contains { $0.description == "У View Model «Sticker» нет свойства «lookY»." })
+        XCTAssertFalse(issues.isEmpty)
+    }
+
+    func testMoodBooleanOnViewModelFails() {
+        var properties = RiveStandard.inputs
+        properties[4] = RiveInputSpec(name: "mood", kind: .boolean)
+        let machine = RiveMachineSpec(
+            artboardName: "Sticker",
+            stateMachineName: "Life",
+            inputs: [],
+            viewModel: RiveViewModelSpec(name: "Sticker", properties: properties)
+        )
+        let issues = RiveStandard.validate(machine)
+        XCTAssertTrue(
+            issues.contains(.wrongPropertyType(name: "mood", expected: .number, actual: .boolean))
+        )
+        XCTAssertTrue(issues.contains { $0.description == "Свойство «mood» имеет тип boolean, нужен number." })
+    }
+
+    func testLegacyInputsStillNameTheMissingInput() {
+        let inputs = RiveStandard.inputs.filter { $0.name != "lookY" }
+        let machine = RiveMachineSpec(artboardName: "Sticker", stateMachineName: "Life", inputs: inputs)
+        let issues = RiveStandard.validate(machine)
+        XCTAssertTrue(issues.contains { $0.description == "У машины Life нет входа «lookY»." })
+        XCTAssertTrue(issues.contains { $0.description == "На артборде Sticker нет привязанной View Model." })
+    }
+
+    func testCompleteLegacyInputsIgnoreAMissingViewModel() {
+        let machine = RiveMachineSpec(
+            artboardName: "Sticker",
+            stateMachineName: "Life",
+            inputs: RiveStandard.inputs
+        )
+        XCTAssertTrue(RiveStandard.validate(machine).isEmpty)
+    }
+
+    func testMochiRivUsesViewModelAndExtraArtboards() throws {
+        let url = try XCTUnwrap(
+            Bundle.module.url(forResource: "mochi", withExtension: "riv", subdirectory: "Fixtures")
+        )
+        let description = try RivCatalog.describe(Data(contentsOf: url))
+        let issues = RiveStandard.validate(description)
+        XCTAssertTrue(issues.isEmpty, issues.map(\.description).joined(separator: " "))
+
+        XCTAssertEqual(
+            description.artboards.map(\.name),
+            ["Sticker", "Watermark", "NuRiveBrandmark01", "NuRiveWordmark01"]
+        )
+        let sticker = try XCTUnwrap(description.artboards.first { $0.name == "Sticker" })
+        XCTAssertEqual(sticker.viewModelIndex, 0)
+        XCTAssertEqual(sticker.machines.map(\.name), ["Life"])
+        XCTAssertTrue(sticker.machines[0].inputs.isEmpty)
+        XCTAssertNil(description.artboards.first { $0.name == "Watermark" }?.viewModelIndex)
+
+        let viewModel = try XCTUnwrap(description.viewModels.first)
+        XCTAssertEqual(viewModel.name, "Sticker")
+        XCTAssertTrue(viewModel.hasDefaultInstance)
+        XCTAssertEqual(viewModel.properties.map(\.name), ["click", "hover", "lookX", "lookY", "mood"])
+        XCTAssertEqual(viewModel.properties.map(\.kind), [.trigger, .boolean, .number, .number, .number])
+    }
+
+    func testBundledDotHasNoViewModel() throws {
+        let url = try XCTUnwrap(
+            Bundle.module.url(forResource: "Dot", withExtension: "riv", subdirectory: "Fixtures")
+        )
+        let description = try RivCatalog.describe(Data(contentsOf: url))
+        XCTAssertTrue(RiveStandard.validate(description).isEmpty)
+        XCTAssertEqual(description.artboards.map(\.name), ["Sticker"])
+        XCTAssertNil(description.artboards[0].viewModelIndex)
+        XCTAssertTrue(description.viewModels.isEmpty)
+        XCTAssertEqual(
+            description.artboards[0].machines.first?.inputs.map(\.name),
+            ["lookX", "lookY", "hover", "click", "mood"]
+        )
+    }
 }
 
 final class ConfigTests: XCTestCase {
