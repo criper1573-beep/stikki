@@ -47,7 +47,13 @@ final class LegacyInputs: RiveControls {
     }
 
     func click() {
-        viewModel.triggerInput("click")
+        // `triggerInput` is a deprecated wrapper. Its body is `getTrigger` + `fire` + `play`.
+        // Rive 6.30+ also deprecates `getTrigger`/`fire`; a legacy file such as Dot.riv has no
+        // View Model trigger, so this is the remaining way to pulse the click input.
+        if let trigger = viewModel.riveModel?.stateMachine?.getTrigger("click") {
+            trigger.fire()
+        }
+        viewModel.play()
     }
 }
 
@@ -59,6 +65,7 @@ final class ViewModelProps: RiveControls {
         self.channels = channels
     }
 
+    @discardableResult
     fileprivate func adopt(_ instance: RiveDataBindingViewModel.Instance) -> Bool {
         guard let channels = Channels(instance) else { return false }
         self.channels = channels
@@ -114,7 +121,7 @@ private final class ViewModelBindSink {
 
     func adopt(_ instance: RiveDataBindingViewModel.Instance) {
         if let props {
-            props.adopt(instance)
+            _ = props.adopt(instance)
         } else if let channels = ViewModelProps.Channels(instance) {
             props = ViewModelProps(channels: channels)
         }

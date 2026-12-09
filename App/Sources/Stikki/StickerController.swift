@@ -192,16 +192,12 @@ final class StickerController: NSObject {
     }
 
     func activateApp() {
-        canvas.apply(
-            look: LookMath.vector(
-                from: LookPoint(x: panel.frame.midX, y: panel.frame.midY),
-                to: LookPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y),
-                radius: 360
-            ),
-            hovering: true,
-            mood: .happy,
-            click: false
-        )
+        let cue = StickerCue.tap(look: LookMath.vector(
+            from: LookPoint(x: panel.frame.midX, y: panel.frame.midY),
+            to: LookPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y),
+            radius: 360
+        ))
+        canvas.apply(look: cue.look, hovering: cue.hovering, mood: cue.mood, click: cue.click)
         record.lastOpenedAt = Date()
         persist()
         owner?.openTarget(self)
