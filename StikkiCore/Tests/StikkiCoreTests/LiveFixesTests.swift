@@ -60,6 +60,68 @@ final class LiveFixesTests: XCTestCase {
         XCTAssertFalse(StikkiConfig().stickersAboveWindows)
     }
 
+    /// Old `SpeechBubble` used `NSWindow.Level.statusBar` (25), which is above normal windows (0).
+    /// macOS desktop icons sit at `CGWindowLevelForKey(.desktopIconWindow)` (-2147483603);
+    /// the wallpaper is 20 levels under that.
+    func testSpeechBubbleStaysUnderNormalWindowsAndAboveTheSticker() {
+        let normal = 0
+        let statusBar = 25
+        XCTAssertGreaterThan(statusBar, normal)
+
+        let desktopIcon = -2_147_483_603
+        let wallpaper = desktopIcon - 20
+        let phrase = SpeechBubbleLevel.resolve(
+            desktopIconLevel: desktopIcon,
+            normalWindowLevel: normal,
+            stickersAboveWindows: true,
+            stayOnTop: true,
+            peekActive: true
+        )
+        XCTAssertEqual(phrase, desktopIcon + 1)
+        XCTAssertGreaterThan(phrase, desktopIcon)
+        XCTAssertGreaterThan(phrase, wallpaper)
+        XCTAssertLessThan(phrase, normal)
+        XCTAssertNotEqual(phrase, statusBar)
+
+        for above in [false, true] {
+            for pin in [false, true] {
+                for peek in [false, true] {
+                    let level = SpeechBubbleLevel.resolve(
+                        desktopIconLevel: desktopIcon,
+                        normalWindowLevel: normal,
+                        stickersAboveWindows: above,
+                        stayOnTop: pin,
+                        peekActive: peek
+                    )
+                    XCTAssertEqual(level, phrase)
+                    if above || pin || peek {
+                        XCTAssertEqual(
+                            StickerLayer.resolve(stickersAboveWindows: above, stayOnTop: pin, peekActive: peek),
+                            .aboveWindows
+                        )
+                    }
+                    XCTAssertLessThan(level, normal)
+                }
+            }
+        }
+    }
+
+    func testSpeechBubbleLevelStaysUnderNormalWindowsEvenIfIconsAreReportedHigh() {
+        let normal = 0
+        let statusBar = 25
+        for desktopIcon in [normal, 3, statusBar, 500] {
+            let phrase = SpeechBubbleLevel.resolve(
+                desktopIconLevel: desktopIcon,
+                normalWindowLevel: normal,
+                stickersAboveWindows: true,
+                stayOnTop: true,
+                peekActive: true
+            )
+            XCTAssertLessThan(phrase, normal, "desktop \(desktopIcon)")
+            XCTAssertNotEqual(phrase, statusBar)
+        }
+    }
+
     func testFramePumpTicksWhileOccludedAndIdleKeepsMoving() {
         var pump = FramePump(framesPerSecond: 30)
         var fired = 0
