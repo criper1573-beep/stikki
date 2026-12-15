@@ -392,22 +392,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Click, drag, and the context menu start only when the mouse-down reaches the figure.
-    /// Transparent pixels still miss: `accepts` is the figure mask. A window in front of a
-    /// desktop sticker fails `StickerClick` and does not open the folder, move the sticker,
-    /// or show its menu. A sticker raised above other windows is in front of them, so the
-    /// same test still accepts the click. Levels are unchanged.
+    /// Transparent pixels still miss: `accepts` is the figure mask. The sticker ignores the
+    /// mouse, so on an open desktop the hit is Finder's desktop window at the same level.
+    /// That click still counts. A normal window above the sticker does not open the folder,
+    /// move it, or show its menu. A raised sticker sits above those windows, so the same
+    /// test still accepts the click. Levels are unchanged.
     private func interactiveSticker(at point: NSPoint) -> StickerController? {
         let topHit = NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: 0)
         let sticker = controllers.values.first(where: { $0.panel.windowNumber == topHit && $0.accepts(point) })
             ?? topSticker(at: point)
         guard let sticker else { return nil }
-        let stickerID = sticker.panel.windowNumber
-        let below = stickerID > 0
-            ? NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: stickerID)
-            : 0
-        guard StickerClick.reaches(stickerWindowID: stickerID, topHit: topHit, hitBelowSticker: below) else {
+        let stickerLevel = sticker.panel.level.rawValue
+        let topHitLevel: Int
+        if topHit == 0 || topHit == sticker.panel.windowNumber {
+            topHitLevel = stickerLevel
+        } else if let level = ClickWindowLevel.of(windowID: topHit) {
+            topHitLevel = level
+        } else {
             return nil
         }
+        guard StickerClick.reaches(
+            stickerWindowID: sticker.panel.windowNumber,
+            stickerLevel: stickerLevel,
+            topHit: topHit,
+            topHitLevel: topHitLevel
+        ) else { return nil }
         return sticker
     }
 
