@@ -343,7 +343,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             updatePassthrough(cursor)
         case .leftMouseDown:
             updatePassthrough(cursor)
-            guard let hit = topSticker(at: cursor) else { return }
+            guard let hit = interactiveSticker(at: cursor) else { return }
             pressedID = hit.record.id
             pressStart = cursor
             pressLast = cursor
@@ -368,7 +368,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 sticker.activateApp()
             }
         case .rightMouseDown:
-            guard let hit = topSticker(at: cursor) else { return }
+            updatePassthrough(cursor)
+            guard let hit = interactiveSticker(at: cursor) else { return }
             noteFront(hit)
             hit.showMenu()
         default:
@@ -388,6 +389,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if let sticker = controllers[id], sticker.accepts(point) { return sticker }
         }
         return nil
+    }
+
+    /// Click, drag, and the context menu start only when the mouse-down reaches the figure.
+    /// Transparent pixels still miss: `accepts` is the figure mask. A window in front of a
+    /// desktop sticker fails `StickerClick` and does not open the folder, move the sticker,
+    /// or show its menu. A sticker raised above other windows is in front of them, so the
+    /// same test still accepts the click. Levels are unchanged.
+    private func interactiveSticker(at point: NSPoint) -> StickerController? {
+        let topHit = NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: 0)
+        let sticker = controllers.values.first(where: { $0.panel.windowNumber == topHit && $0.accepts(point) })
+            ?? topSticker(at: point)
+        guard let sticker else { return nil }
+        let stickerID = sticker.panel.windowNumber
+        let below = stickerID > 0
+            ? NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: stickerID)
+            : 0
+        guard StickerClick.reaches(stickerWindowID: stickerID, topHit: topHit, hitBelowSticker: below) else {
+            return nil
+        }
+        return sticker
     }
 
     private func noteFront(_ sticker: StickerController) {
