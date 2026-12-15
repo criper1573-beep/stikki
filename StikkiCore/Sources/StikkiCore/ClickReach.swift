@@ -1,23 +1,19 @@
 import Foundation
 
-/// Whether a mouse-down reaches a sticker, or a window in front of it.
+/// Whether a mouse-down reaches a sticker, or a window above it.
 ///
-/// The sticker windows do not own the click. A global event monitor sees mouse-downs
-/// that macOS already delivered to another application, and the figure mask only knows
-/// that the cursor is over the character. A Finder window lying on that spot used to
-/// open the sticker's folder.
+/// The sticker panel ignores the mouse, so the window server does not report the sticker
+/// as the hit. On an open desktop the hit is Finder's desktop window, which shares the
+/// desktop-icon level with the sticker. The wallpaper behind the sticker is a different
+/// window at a lower level; comparing those two window ids drops a real click.
 ///
-/// `topHit` is the window a mouse-down at this point would hit, or `0` when nothing
-/// would take it. `hitBelowSticker` is the same search started immediately behind the
-/// sticker. Both follow the window server's z-order, so a sticker raised above other
-/// windows (stay on top, stickers above windows, peek) stands in front of a normal window,
-/// and a desktop sticker stands behind one. No window level is changed here.
+/// A normal application window is level 0, above a desktop sticker, and does block.
+/// Stay-on-top, stickers-above-windows, and peek raise the sticker above that level,
+/// so a normal window under the raised sticker does not. Window levels are not changed here.
 public enum StickerClick {
-    public static func reaches(stickerWindowID: Int, topHit: Int, hitBelowSticker: Int) -> Bool {
+    public static func reaches(stickerWindowID: Int, stickerLevel: Int, topHit: Int, topHitLevel: Int) -> Bool {
         if stickerWindowID <= 0 { return false }
         if topHit == 0 || topHit == stickerWindowID { return true }
-        // The click landed on the window that is already behind the sticker
-        // (the desktop under a figure the window server did not hit itself).
-        return topHit == hitBelowSticker
+        return topHitLevel <= stickerLevel
     }
 }
