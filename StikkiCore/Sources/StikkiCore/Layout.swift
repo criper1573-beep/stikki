@@ -207,6 +207,26 @@ public enum StickerLayer: Equatable {
     }
 }
 
+/// Window level for a chat phrase. The phrase stays on the desktop: one step above
+/// desktop icons, so it paints over its sticker and over the wallpaper, and strictly
+/// below normal application windows. Peek, stay-on-top, and stickers-above-windows
+/// raise the sticker only; the unused parameters keep that choice out of this level.
+public enum SpeechBubbleLevel {
+    public static func resolve(
+        desktopIconLevel: Int,
+        normalWindowLevel: Int = 0,
+        stickersAboveWindows _: Bool = false,
+        stayOnTop _: Bool = false,
+        peekActive _: Bool = false
+    ) -> Int {
+        let aboveIcons = desktopIconLevel + 1
+        if aboveIcons < normalWindowLevel {
+            return aboveIcons
+        }
+        return normalWindowLevel - 1
+    }
+}
+
 public enum FullScreenHeuristic {
     /// Menu bar and Dock both gone on a screen our app does not own.
     /// Also true when the user has hidden both bars, so the setting stays off unless they opt in.

@@ -178,8 +178,17 @@ enum SpeechBubble {
         panel.backgroundColor = .clear
         panel.hasShadow = false
         panel.ignoresMouseEvents = true
-        panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .stationary]
+        panel.hidesOnDeactivate = false
+        // `isFloatingPanel` overwrites `level` (true → 3, false → 0). Set it first.
+        // One above desktop icons: over the sticker and the wallpaper, under every normal window.
+        // Peek, stay-on-top, and stickers-above-windows do not raise a phrase.
+        panel.isFloatingPanel = false
+        panel.level = NSWindow.Level(rawValue: SpeechBubbleLevel.resolve(
+            desktopIconLevel: Int(CGWindowLevelForKey(.desktopIconWindow)),
+            normalWindowLevel: Int(CGWindowLevelForKey(.normalWindow))
+        ))
+        // Desktops only. `fullScreenAuxiliary` is what would carry the phrase into a fullscreen space.
+        panel.collectionBehavior = [.canJoinAllSpaces, .ignoresCycle, .stationary]
         let label = NSTextField(labelWithString: text)
         label.frame = NSRect(x: 8, y: 8, width: width - 16, height: 20)
         label.alignment = .center
