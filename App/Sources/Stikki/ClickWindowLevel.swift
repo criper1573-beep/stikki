@@ -25,7 +25,7 @@ enum ClickWindowLevel {
         case let number as Int:
             return number
         case let number as NSNumber:
-            return number.integerValue
+            return Int(number.int64Value)
         default:
             return nil
         }
